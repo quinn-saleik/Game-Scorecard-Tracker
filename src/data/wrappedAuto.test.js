@@ -1,0 +1,33 @@
+import { describe, it, expect, beforeEach } from "vitest";
+import { takeWrappedAutoOpen } from "./wrappedAuto";
+
+const store = {};
+beforeEach(() => {
+  for (const k of Object.keys(store)) delete store[k];
+  globalThis.localStorage = {
+    getItem: (k) => (k in store ? store[k] : null),
+    setItem: (k, v) => { store[k] = String(v); },
+  };
+});
+
+const open = new Date(2026, 10, 26, 9);
+
+describe("takeWrappedAutoOpen", () => {
+  it("opens once on Home, then never again that year", () => {
+    expect(takeWrappedAutoOpen("/", open)).toBe(true);
+    expect(takeWrappedAutoOpen("/", open)).toBe(false);
+    expect(takeWrappedAutoOpen("/", new Date(2026, 11, 3))).toBe(false);
+  });
+  it("does nothing before Wrapped is available", () => {
+    expect(takeWrappedAutoOpen("/", new Date(2026, 10, 25))).toBe(false);
+    expect(store["scorecard:wrapped-auto:2026"]).toBeUndefined();
+  });
+  it("doesn't hijack a deep link or a game in progress, and doesn't burn the one-time open", () => {
+    expect(takeWrappedAutoOpen("/flip7/play/abc", open)).toBe(false);
+    expect(takeWrappedAutoOpen("/", open)).toBe(true);
+  });
+  it("opens again the next year", () => {
+    expect(takeWrappedAutoOpen("/", open)).toBe(true);
+    expect(takeWrappedAutoOpen("/", new Date(2027, 11, 5))).toBe(true);
+  });
+});

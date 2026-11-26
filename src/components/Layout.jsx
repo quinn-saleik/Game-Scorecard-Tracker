@@ -1,18 +1,38 @@
-import { Suspense, useState } from "react";
-import { NavLink, Link, Outlet } from "react-router-dom";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { NavLink, Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import SettingsMenu from "./SettingsMenu";
 import WhoAmI from "./WhoAmI";
 import AppIcon from "./AppIcon";
 import FirstRunTour from "./FirstRunTour";
 import TvFinishWatcher from "./TvFinishWatcher";
 import { hasSeenTour } from "../data/tourState";
+import { takeWrappedAutoOpen } from "../data/wrappedAuto";
 
 export default function Layout() {
   // Lazy initializer (not an effect) so it auto-opens once per device on
   // whatever page someone first lands on (usually Home, but a shared deep
   // link could land anywhere) without an extra render. Layout wraps every
   // route, so this only needs to live here once.
-  const [tourOpen, setTourOpen] = useState(() => !hasSeenTour());
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  // Wrapped goes first: on the first open of the year it takes over the screen
+  // before anything else, and a brand-new device's tour waits until it closes.
+  const [autoWrapped] = useState(() => takeWrappedAutoOpen(pathname));
+  const [tourOpen, setTourOpen] = useState(() => !hasSeenTour() && !autoWrapped);
+  const tourWaiting = useRef(autoWrapped && !hasSeenTour());
+  const sawWrapped = useRef(false);
+
+  useEffect(() => {
+    if (autoWrapped) navigate("/wrapped", { replace: true });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (pathname.startsWith("/wrapped")) sawWrapped.current = true;
+    else if (sawWrapped.current && tourWaiting.current) {
+      tourWaiting.current = false;
+      setTourOpen(true);
+    }
+  }, [pathname]);
 
   return (
     <>
