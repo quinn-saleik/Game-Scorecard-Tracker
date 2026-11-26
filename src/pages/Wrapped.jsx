@@ -32,8 +32,7 @@ function buildSlides(w, december) {
   const slides = [];
   const add = (s) => slides.push({ bg: slides.length % 6, ...s });
 
-  // Opening slide. It also carries the "not signed in" nudge, so that's the
-  // first thing an unidentified viewer sees.
+  // Opening slide — always first, signed in or not.
   if (isThanksgivingToday()) {
     add({
       kicker: `Scorecard Wrapped · ${w.year}`,
@@ -41,10 +40,7 @@ function buildSlides(w, december) {
       bigText: true,
       avatar: me ? me.player : null,
       label: "I don't know about you, but I'm thankful for all the games we've played this year. Wishing I was there today!",
-      small: me
-        ? "Let's take a look at your last few months wrapped! Tap to continue →"
-        : "Let's take a look at the last few months wrapped! Pick who you are to unlock your own.",
-      action: me ? undefined : { label: "Pick who you are", to: "/me" },
+      small: `Let's take a look at ${me ? "your" : "the"} last few months wrapped! Tap to continue →`,
     });
   } else add({
     kicker: `Scorecard Wrapped · ${w.year}`,
@@ -52,9 +48,19 @@ function buildSlides(w, december) {
     bigText: true,
     avatar: me ? me.player : null,
     label: me ? "Let's take a look at your year in games." : "Let's take a look at the family's year in games.",
-    small: me ? "Tap to continue →" : "Pick who you are to unlock your own year.",
-    action: me ? undefined : { label: "Pick who you are", to: "/me" },
+    small: "Tap to continue →",
   });
+
+  // Second slide for anyone not signed in: the nudge to pick who they are.
+  if (!me) {
+    add({
+      kicker: `Scorecard Wrapped · ${w.year}`,
+      big: "You're not signed in",
+      bigText: true,
+      small: "Pick who you are to unlock your own year. For now, here's the whole family's.",
+      action: { label: "Pick who you are", to: "/me" },
+    });
+  }
 
   if (me) {
     add({
