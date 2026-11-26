@@ -22,6 +22,11 @@ function Avatar({ p }) {
 const names = (list) => list.map((p) => shortName(p)).join(" & ");
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
+// One-day greeting: the opening slide on Thanksgiving 2026 (Nov 26).
+function isThanksgivingToday(now = new Date()) {
+  return now.getFullYear() === 2026 && now.getMonth() === 10 && now.getDate() === 26;
+}
+
 function buildSlides(w, december) {
   const { family: f, me } = w;
   const slides = [];
@@ -29,7 +34,19 @@ function buildSlides(w, december) {
 
   // Opening slide. It also carries the "not signed in" nudge, so that's the
   // first thing an unidentified viewer sees.
-  add({
+  if (isThanksgivingToday()) {
+    add({
+      kicker: `Scorecard Wrapped · ${w.year}`,
+      big: "Happy Thanksgiving!",
+      bigText: true,
+      avatar: me ? me.player : null,
+      label: "I don't know about you, but I'm thankful for all the games we've played this year. Wishing I was there today!",
+      small: me
+        ? "Let's take a look at your last few months wrapped! Tap to continue →"
+        : "Let's take a look at the last few months wrapped! Pick who you are to unlock your own.",
+      action: me ? undefined : { label: "Pick who you are", to: "/me" },
+    });
+  } else add({
     kicker: `Scorecard Wrapped · ${w.year}`,
     big: december ? "It's December!" : `Your ${w.year}`,
     bigText: true,
