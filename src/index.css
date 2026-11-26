@@ -1101,7 +1101,7 @@ table.score-table td.leader {
 }
 .tv-finish-kicker { font-size: clamp(14px, 2.6vh, 26px); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #9fb0e0; }
 .tv-finish-winner { font-size: clamp(30px, 9vh, 96px); font-weight: 800; line-height: 1.05; color: #ffe27a; max-width: 92vw; }
-.tv-finish-badges { width: min(92vw, 720px); display: flex; flex-direction: column; gap: 1.6vh; padding: 2vh 3vw; border-radius: 16px; background: rgba(238, 241, 246, 0.07); }
+.tv-finish-badges { max-height: 46vh; overflow-y: auto; width: min(92vw, 720px); display: flex; flex-direction: column; gap: 1.6vh; padding: 2vh 3vw; border-radius: 16px; background: rgba(238, 241, 246, 0.07); }
 .tv-finish-badges-title { font-size: clamp(16px, 3vh, 30px); font-weight: 700; color: #f3f6ff; }
 .tv-finish-badge-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1vh 14px; }
 .tv-finish-badge-name { font-size: clamp(18px, 3.8vh, 38px); font-weight: 700; color: #f3f6ff; }
@@ -1239,3 +1239,41 @@ table.score-table.tight th {
 
 .par-good { color: var(--par-good); font-weight: 700; }
 .par-bad { color: var(--par-bad); font-weight: 700; }
+
+
+/* Achievements on Me / player pages: compact tiles, locked ones folded away */
+.ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 8px; }
+.ach-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border-radius: 10px;
+  text-align: center;
+  min-width: 0;
+  border: 2px solid var(--border-soft);
+}
+.ach-tile.earned { background: var(--card-white); border-color: var(--gold); }
+.ach-tile.locked { opacity: 0.6; }
+.ach-emoji { font-size: 24px; line-height: 1.1; }
+.ach-label { font-size: 12px; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
+.ach-short { font-size: 10.5px; line-height: 1.2; color: var(--muted); overflow-wrap: anywhere; }
+.ach-locked { margin-top: 10px; }
+.ach-locked > summary {
+  cursor: pointer;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  border: 2px solid var(--ghost-border);
+  color: var(--text-on-surface);
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+.ach-locked > summary::-webkit-details-marker { display: none; }
+.ach-locked > summary::after { content: "▾"; }
+.ach-locked[open] > summary::after { content: "▴"; }

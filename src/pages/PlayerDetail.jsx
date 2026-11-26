@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import AchievementsGrid from "../components/AchievementsGrid";
 import { useParams, Link } from "react-router-dom";
 import { subscribeToPlayers } from "../data/players";
 import { subscribeToCompletedSessions } from "../data/gameSessions";
@@ -121,30 +122,7 @@ export default function PlayerDetail() {
 
       <div className="card-surface">
         <h2>Achievements</h2>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-          {badges.map((b) => (
-            <div
-              key={b.id}
-              title={b.description}
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                width: 84,
-                padding: "10px 6px",
-                borderRadius: 10,
-                textAlign: "center",
-                background: b.earned ? "var(--card-white)" : "transparent",
-                border: `2px solid ${b.earned ? "var(--gold, var(--gold))" : "var(--border-soft)"}`,
-                opacity: b.earned ? 1 : 0.6,
-              }}
-            >
-              <span style={{ fontSize: 26 }}>{b.emoji}</span>
-              <span style={{ fontSize: 12, fontWeight: 700, marginTop: 4 }}>{b.label}</span>
-              <span style={{ fontSize: 10, color: "var(--muted)", marginTop: 2 }}>{b.description}</span>
-            </div>
-          ))}
-        </div>
+        <AchievementsGrid badges={badges} />
       </div>
 
       <div className="card-surface">

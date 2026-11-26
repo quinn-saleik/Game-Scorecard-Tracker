@@ -15,6 +15,7 @@ import {
   setPlayerFavorites,
 } from "../data/players";
 import FavoritesPopup from "../components/FavoritesPopup";
+import AchievementsGrid from "../components/AchievementsGrid";
 import { subscribeToCompletedSessions } from "../data/gameSessions";
 import { subscribeToCustomGames } from "../data/customGames";
 import { computePlayerDetail, computeAchievements, MIN_GAMES_FOR_RATING } from "../data/stats";
@@ -197,7 +198,6 @@ export default function Me() {
   const detail = computePlayerDetail(me.id, players, sessions, customGames);
   const badges = computeAchievements(me.id, players, sessions);
   const earnedCount = badges.filter((b) => b.earned).length;
-  const sortedBadges = [...badges.filter((b) => b.earned), ...badges.filter((b) => !b.earned)]; // earned first, list order kept
   const activeIds = new Set(players.filter((p) => p.active && p.id !== me.id).map((p) => p.id));
   const favCount = (me.favoriteIds || []).filter((id) => activeIds.has(id)).length;
 
@@ -368,30 +368,7 @@ export default function Me() {
 
       <div className="card-surface">
         <h2>Achievements <span style={{ color: "var(--muted)", fontSize: 14, fontWeight: 600 }}>{earnedCount} of {badges.length}</span></h2>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-          {sortedBadges.map((b) => (
-            <div
-              key={b.id}
-              title={b.description}
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                width: 84,
-                padding: "10px 6px",
-                borderRadius: 10,
-                textAlign: "center",
-                background: b.earned ? "var(--card-white)" : "transparent",
-                border: `2px solid ${b.earned ? "var(--gold, var(--gold))" : "var(--border-soft)"}`,
-                opacity: b.earned ? 1 : 0.6,
-              }}
-            >
-              <span style={{ fontSize: 26 }}>{b.emoji}</span>
-              <span style={{ fontSize: 12, fontWeight: 700, marginTop: 4 }}>{b.label}</span>
-              <span style={{ fontSize: 10, color: "var(--muted)", marginTop: 2 }}>{b.description}</span>
-            </div>
-          ))}
-        </div>
+        <AchievementsGrid badges={badges} />
       </div>
 
       <div className="card-surface">

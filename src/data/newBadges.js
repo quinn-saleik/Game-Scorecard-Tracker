@@ -22,7 +22,7 @@ export function computeNewBadges(session, players, completedSessions) {
     const player = (players || []).find((p) => p.id === sp.id) || sp;
     for (const b of computeAchievements(sp.id, players, completedSessions)) {
       if (b.earned && !had.has(b.id)) {
-        out.push({ player, badge: { id: b.id, emoji: b.emoji, label: b.label, description: b.description } });
+        out.push({ player, badge: { id: b.id, emoji: b.emoji, label: b.label, description: b.description, short: b.short } });
       }
     }
   }

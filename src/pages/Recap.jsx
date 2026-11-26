@@ -235,7 +235,7 @@ export default function Recap() {
               {badges.map((b) => (
                 <p key={b.id} style={{ margin: "2px 0 2px 20px" }}>
                   {b.emoji} <strong>{b.label}</strong>
-                  <span style={{ color: "var(--muted)" }}> — {b.description}</span>
+                  <span style={{ color: "var(--muted)" }}> — {b.short || b.description}</span>
                 </p>
               ))}
             </div>

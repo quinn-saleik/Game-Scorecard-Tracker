@@ -35,7 +35,7 @@ export default function BadgePopup({ items, onClose }) {
     >
       <div
         className="card-surface"
-        style={{ maxWidth: 420, width: "100%", margin: 0, maxHeight: "85vh", overflowY: "auto" }}
+        style={{ maxWidth: 420, width: "100%", margin: 0, maxHeight: "85vh", overflowY: "auto", overscrollBehavior: "contain" }}
         onClick={(e) => e.stopPropagation()}
       >
         <div style={{ textAlign: "center", fontSize: 44, lineHeight: 1 }}>🏅</div>
@@ -49,12 +49,12 @@ export default function BadgePopup({ items, onClose }) {
             {badges.map((b) => (
               <p key={b.id} style={{ margin: "4px 0 4px 22px", fontSize: 15 }}>
                 <span style={{ fontSize: 20 }}>{b.emoji}</span> <strong>{b.label}</strong>
-                <span style={{ color: "var(--muted)" }}> — {b.description}</span>
+                <span style={{ color: "var(--muted)" }}> — {b.short || b.description}</span>
               </p>
             ))}
           </div>
         ))}
-        <div className="btn-row" style={{ justifyContent: "center" }}>
+        <div className="btn-row" style={{ justifyContent: "center", position: "sticky", bottom: 0, paddingTop: 10, background: "var(--card-white)" }}>
           <button type="button" className="btn primary" onClick={onClose} autoFocus>
             Nice!
           </button>

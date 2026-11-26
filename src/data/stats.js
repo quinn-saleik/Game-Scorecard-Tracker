@@ -683,6 +683,42 @@ const BADGE_DEFS = [
   },
 ];
 
+// A few words per badge for tight spaces (tiles, pop-ups); `description` is the full line.
+const BADGE_SHORT = {
+  "first-win": "Won a game",
+  "hot-streak": "3 wins in a row",
+  "on-fire": "5 wins in a row",
+  "regular": "10 games played",
+  "veteran": "25 games played",
+  "legend": "50 games played",
+  "well-rounded": "5 different games",
+  "perfect-game": "Hit every bid",
+  "zero-hero": "Zero tricks all game",
+  "untouchable": "Never set in Euchre",
+  "survivor": "25+ pts in Euchre",
+  "double-trouble": "Both others set",
+  "comeback-kid": "Euchre comeback win",
+  "shutout": "2v2 Euchre shutout",
+  "skunked": "All 12 pts in a hand",
+  "big-flip": "75+ in a Flip7 round",
+  "iron-man": "3+ games in a day",
+  "clean-sweep": "Won every game in a day",
+  "camera-ready": "Full profile set",
+  "dominant": "10 wins",
+  "champion": "25 wins",
+  "underdog": "Won from last place",
+  "specialist": "5 wins, one game",
+  "master": "15 wins, one game",
+  "globetrotter": "10 different games",
+  "night-owl": "5+ games in a day",
+  "loyal": "5 days in a month",
+  "nemesis": "5 straight over one player",
+  "streak-breaker": "Ended a 3+ streak",
+  "phase-master": "Perfect Phase 10",
+  "dealers-luck": "Won after dealing first",
+  "sequence-sweep": "3 Sequence wins in a row",
+};
+
 // Every badge, flagged with whether this player has earned it — lets the
 // UI show locked ones too (greyed out) instead of just the earned list.
 // Takes the raw completedSessions list (not just the summarized detail)
@@ -697,6 +733,7 @@ export function computeAchievements(playerId, players, completedSessions) {
     emoji: b.emoji,
     label: b.label,
     description: b.description,
+    short: BADGE_SHORT[b.id] || b.description,
     earned: b.earned(detail, mySessions, completedSessions),
   }));
 }
