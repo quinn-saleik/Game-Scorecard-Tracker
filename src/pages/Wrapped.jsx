@@ -128,11 +128,15 @@ function buildSlides(w, december) {
       });
     }
     if (me.newBadges.length) {
+      const many = me.newBadges.length > 5;
       add({
         kicker: "Unlocked this year",
-        big: "🏅",
+        // A long list gets a compact two-column grid instead of a tall stack.
+        big: many ? undefined : "🏅",
+        label: many ? `${me.newBadges.length} new achievements` : undefined,
         list: me.newBadges.map((b) => `${b.emoji} ${b.label}`),
-        small: "New achievements.",
+        compact: many,
+        small: many ? undefined : "New achievements.",
       });
     }
   }
@@ -319,10 +323,10 @@ export default function Wrapped({ preview = false }) {
       <div className="wr-content" key={i}>
         <div className="wr-kicker">{s.kicker}</div>
         {s.avatar && <Avatar p={s.avatar} />}
-        <div className={`wr-big ${s.bigText ? "text" : ""}`}>{s.big}</div>
+        {s.big != null && <div className={`wr-big ${s.bigText ? "text" : ""}`}>{s.big}</div>}
         {s.label && <div className="wr-label">{s.label}</div>}
         {s.list && (
-          <ul className="wr-list">
+          <ul className={`wr-list ${s.compact ? "compact" : ""}`}>
             {s.list.map((t) => (
               <li key={t}>{t}</li>
             ))}

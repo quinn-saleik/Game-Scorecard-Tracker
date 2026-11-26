@@ -1186,6 +1186,25 @@ table.score-table td.leader {
 .wr-label { font-size: clamp(18px, 3.4vh, 28px); font-weight: 700; color: #cfd9ff; }
 .wr-small { font-size: clamp(14px, 2.4vh, 19px); color: #cfd9ff; max-width: 34ch; line-height: 1.4; }
 .wr-list { list-style: none; margin: 0; padding: 0; font-size: clamp(18px, 3.2vh, 26px); font-weight: 700; display: flex; flex-direction: column; gap: 6px; }
+.wr-list.compact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  font-size: clamp(13px, 2.1vh, 17px);
+  width: min(92vw, 420px);
+  max-height: 52vh;
+  overflow-y: auto;
+  pointer-events: auto;
+  text-align: left;
+}
+.wr-list.compact li {
+  background: rgba(238, 241, 246, 0.12);
+  border-radius: 99px;
+  padding: 5px 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .wr-avatar { width: 88px; height: 88px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 46px; border: 4px solid rgba(255, 255, 255, 0.5); object-fit: cover; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35); }
 .wr-finale { display: flex; flex-direction: column; gap: 10px; align-items: center; margin-top: 10px; }
 .wr-btn { background: #ffd23f; color: #1a1a1a; border: 0; border-radius: 14px; padding: 0.7em 1.6em; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; min-width: 210px; }
