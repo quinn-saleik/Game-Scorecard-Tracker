@@ -8,7 +8,7 @@ import { wrappedYears } from "../data/wrappedGate";
 import { shortName } from "../data/playerNames";
 
 // Scorecard Wrapped — full-screen, tap-through story slides: your year, then
-// the family's. Reachable only from Dec 1 (see data/wrappedGate.js), except
+// the family's. Reachable only from Nov 26 (see data/wrappedGate.js), except
 // the unlinked /wrapped/preview route for testing early. Colors are
 // hardcoded on purpose, like TV mode: it's always-dark, whatever the theme.
 

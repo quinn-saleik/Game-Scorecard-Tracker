@@ -63,12 +63,13 @@ describe("computeWrapped", () => {
   });
 });
 
-describe("wrappedYear (Dec 1 gate)", () => {
-  it("is hidden before Dec 1", () => {
-    expect(wrappedYear(new Date(2026, 10, 30))).toBeNull();
+describe("wrappedYear (Nov 26 gate)", () => {
+  it("is hidden before Nov 26", () => {
+    expect(wrappedYear(new Date(2026, 10, 25))).toBeNull();
     expect(wrappedYear(new Date(2026, 5, 1))).toBeNull();
   });
-  it("opens Dec 1 and stays through January, covering the year just ended", () => {
+  it("opens Nov 26 and stays through January, covering the year just ended", () => {
+    expect(wrappedYear(new Date(2026, 10, 26))).toBe(2026);
     expect(wrappedYear(new Date(2026, 11, 1))).toBe(2026);
     expect(wrappedYear(new Date(2026, 11, 31))).toBe(2026);
     expect(wrappedYear(new Date(2027, 0, 10))).toBe(2026);
@@ -77,10 +78,10 @@ describe("wrappedYear (Dec 1 gate)", () => {
 });
 
 describe("wrappedYears (archive)", () => {
-  it("is empty before the first Dec 1 and lists past years newest first afterward", () => {
-    expect(wrappedYears(new Date(2026, 10, 30))).toEqual([]);
-    expect(wrappedYears(new Date(2026, 11, 1))).toEqual([2026]);
+  it("is empty before the first Nov 26 and lists past years newest first afterward", () => {
+    expect(wrappedYears(new Date(2026, 10, 25))).toEqual([]);
+    expect(wrappedYears(new Date(2026, 10, 26))).toEqual([2026]);
     expect(wrappedYears(new Date(2027, 5, 1))).toEqual([2026]); // still reachable long after January
-    expect(wrappedYears(new Date(2027, 11, 26))).toEqual([2027, 2026]);
+    expect(wrappedYears(new Date(2027, 10, 26))).toEqual([2027, 2026]);
   });
 });
