@@ -20,6 +20,7 @@ import { subscribeToCompletedSessions } from "../data/gameSessions";
 import { subscribeToCustomGames } from "../data/customGames";
 import { computePlayerDetail, computeAchievements, MIN_GAMES_FOR_RATING } from "../data/stats";
 import { useWhoamiId, setWhoamiId } from "../data/whoami";
+import { trophyCount } from "../data/weeklyChallenge";
 import { PLAYER_COLORS } from "../data/playerColors";
 import { PLAYER_AVATARS } from "../data/playerAvatars";
 import { fileToPlayerPhoto } from "../data/photo";
@@ -360,6 +361,7 @@ export default function Me() {
               <td>Longest win streak</td>
               <td>{detail.longestStreak > 0 ? `${detail.longestStreak} game${detail.longestStreak > 1 ? "s" : ""}` : "—"}</td>
             </tr>
+            {trophyCount(sessions) > 0 && <tr><td>Family challenges won</td><td>🏆 {trophyCount(sessions)}</td></tr>}
             <tr><td>Most played</td><td>{detail.favoriteGame}</td></tr>
             <tr><td>Last played</td><td>{formatLastPlayed(detail.lastPlayedAt)}</td></tr>
           </tbody>

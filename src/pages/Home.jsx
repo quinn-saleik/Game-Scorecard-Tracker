@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import OngoingGames from "../components/OngoingGames";
+import { ChallengeLine } from "../components/ChallengeCard";
 import { subscribeToCustomGames, slugifyGameName } from "../data/customGames";
 import { subscribeToPlayers, setPlayerFavoriteGames } from "../data/players";
 import { useWhoamiId } from "../data/whoami";
@@ -220,6 +221,7 @@ export default function Home() {
           <span style={{ background: "var(--danger)", color: "#fff", borderRadius: 99, fontSize: 11, fontWeight: 700, padding: "2px 8px", letterSpacing: "0.05em" }}>NEW</span>
         )}
       </Link>
+      <ChallengeLine sessions={completedSessions} />
       <div className="game-grid">
         {/* Starred games, your most-played first. Includes the built-in games
             and any custom ones someone's made, saved so everyone sees the

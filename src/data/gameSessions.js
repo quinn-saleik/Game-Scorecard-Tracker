@@ -36,6 +36,7 @@ export async function createSession({ gameType, gameLabel, players, config, init
     status: "in_progress",
     winnerIds: [],
     startedAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
     completedAt: null,
   });
   return ref.id;
@@ -43,7 +44,8 @@ export async function createSession({ gameType, gameLabel, players, config, init
 
 export async function updateSession(sessionId, partial) {
   await authReady;
-  await updateDoc(doc(sessionsCol, sessionId), partial);
+  // updatedAt = last time anyone scored; the playing-now banner reads it.
+  await updateDoc(doc(sessionsCol, sessionId), { ...partial, updatedAt: serverTimestamp() });
 }
 
 export async function completeSession(sessionId, { winnerIds, totals }) {
@@ -74,6 +76,7 @@ export async function rematchSession(session) {
     status: "in_progress",
     winnerIds: [],
     startedAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
     completedAt: null,
   });
   return ref.id;

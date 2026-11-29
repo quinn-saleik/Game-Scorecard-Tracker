@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import confetti from "canvas-confetti";
+import { playFanfare } from "../data/fanfare";
 import { subscribeToSession, rematchSession } from "../data/gameSessions";
 import { subscribeToPlayers } from "../data/players";
 import { subscribeToCompletedSessions } from "../data/gameSessions";
@@ -82,6 +83,10 @@ export default function Recap() {
   useEffect(() => {
     if (fired || !session || session.status !== "completed") return;
     setFired(true);
+    // The winner's own fanfare, only for a game that just finished (not when
+    // someone reopens an old recap).
+    const doneAt = session.completedAt?.toDate?.();
+    if (!doneAt || Date.now() - doneAt.getTime() < 2 * 60 * 1000) playFanfare(session.winnerIds?.[0]);
     // canvas-confetti draws straight to <canvas>, so these need literal hex —
     // CSS custom properties don't resolve outside the DOM/CSSOM. Keep in
     // sync with the --gold/--wood/--red-suit/--cream tokens (Arcade Pop values) below by hand.

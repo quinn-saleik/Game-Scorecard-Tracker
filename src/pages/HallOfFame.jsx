@@ -5,6 +5,7 @@ import { subscribeToCompletedSessions } from "../data/gameSessions";
 import { computeHallOfFame } from "../data/stats";
 import { useInScope, useSessionFilter } from "../data/favoriteVisibility";
 import ScopeToggle from "../components/ScopeToggle";
+import ChallengeCard from "../components/ChallengeCard";
 import PlayerDot from "../components/PlayerDot";
 import { formatLastPlayed } from "../data/format";
 import { shortName } from "../data/playerNames";
@@ -87,6 +88,8 @@ export default function HallOfFame() {
     <div>
       <h1 className="page-title">🏆 Hall of Fame</h1>
       <ScopeToggle players={players} />
+      {/* Family-wide on purpose: the challenge counts everyone's games. */}
+      <ChallengeCard sessions={sessions} />
 
       {scopedSessions.length === 0 ? (
         <div className="card-surface">

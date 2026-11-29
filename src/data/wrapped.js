@@ -9,6 +9,7 @@ import {
   MIN_GAMES_FOR_RATING,
 } from "./stats";
 import { computeRivalry } from "./rivalry";
+import { challengeHistory } from "./weeklyChallenge";
 
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",
@@ -127,6 +128,7 @@ export function computeWrapped(year, players, allSessions, playerId = null) {
     mostGames: mostGames ? { value: mostGames.value, players: mostGames.items } : null,
     streak: streakers ? { value: streakers.value, players: streakers.items.map((s) => byId.get(s.playerId)).filter(Boolean) } : null,
     topPair,
+    challengesWon: challengeHistory(allSessions || []).filter((c) => c.done && c.weekStart.getFullYear() === year).length,
   };
 
   // ---- personal ----

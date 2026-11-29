@@ -193,6 +193,14 @@ function buildSlides(w, december) {
       small: `${plural(f.busiestDay.count, "game", "games")} in one day.`,
     });
   }
+  if (f.challengesWon > 0) {
+    add({
+      kicker: "Family challenges",
+      big: f.challengesWon,
+      label: f.challengesWon === 1 ? "weekly challenge won together" : "weekly challenges won together",
+      small: "🏆 Teamwork.",
+    });
+  }
   slides.push({ bg: slides.length % 6, finale: true, kicker: "That's a wrap", big: `See you in ${w.year + 1} 🎲`, bigText: true });
   return slides;
 }

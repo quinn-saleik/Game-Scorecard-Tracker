@@ -107,6 +107,20 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // ---- scorecard_reactions/{id} (live cheers between games) --------
+    // One-off messages: created, read by open devices, never edited or deleted.
+    match /scorecard_reactions/{id} {
+      allow create: if isAuthed()
+        && request.resource.data.keys().hasOnly(['sessionId', 'type', 'fromId', 'fromName', 'toIds', 'createdAt'])
+        && request.resource.data.type in ['celebrate', 'clap', 'fire', 'wow', 'ouch']
+        && request.resource.data.sessionId is string && request.resource.data.sessionId.size() <= 60
+        && request.resource.data.fromId is string && request.resource.data.fromId.size() <= 80
+        && request.resource.data.toIds is list && request.resource.data.toIds.size() <= 20
+        && optionalField(request.resource.data, 'fromName', 60);
+      allow read: if isAuthed();
+      allow update, delete: if false;
+    }
+
     // Everything else: no such collection exists in this app. Deny by
     // default instead of the old catch-all `{document=**}` wildcard,
     // which let anyone write to literally any path once signed in

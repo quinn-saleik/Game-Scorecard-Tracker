@@ -333,7 +333,7 @@ function totalsAfter(s, n) {
 // Royal Rum — finish-the-list games — and lives-based 31 are left out.)
 const BOARD_GAMES = new Set(["flip7", "oh-heck", "euchre-3p", "euchre-partner", "golf", "hearts", "dutch-blitz", "nertz", "other"]);
 
-function wasLastAtHalf(s, id) {
+export function wasLastAtHalf(s, id) {
   if (!BOARD_GAMES.has(s.gameType) || s.config?.winnerOnly) return false;
   const players = s.players || [];
   const n = (s.rounds || []).length;

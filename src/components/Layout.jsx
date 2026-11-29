@@ -5,6 +5,8 @@ import WhoAmI from "./WhoAmI";
 import AppIcon from "./AppIcon";
 import FirstRunTour from "./FirstRunTour";
 import TvFinishWatcher from "./TvFinishWatcher";
+import PlayingNowBanner from "./PlayingNowBanner";
+import ReactionToasts from "./ReactionToasts";
 import { hasSeenTour } from "../data/tourState";
 import { takeWrappedAutoOpen } from "../data/wrappedAuto";
 import { wrappedYear } from "../data/wrappedGate";
@@ -79,7 +81,9 @@ export default function Layout() {
       </div>
       {tourOpen && <FirstRunTour onClose={() => setTourOpen(false)} />}
       <TvFinishWatcher />
+      <ReactionToasts />
       <main className="app-main">
+        <PlayingNowBanner />
         {/* Every route except Home is code-split (see App.jsx) — this
             fallback covers the brief gap while a game's chunk downloads.
             Top bar and nav stay put so it doesn't feel like a full reload. */}

@@ -1281,3 +1281,90 @@ table.score-table.tight th {
 html.text-lg .top-bar.has-wrapped .brand span,
 html.text-xl .top-bar.has-wrapped .brand span { display: none; }
 .top-bar a.icon-btn { text-decoration: none; }
+
+/* Playing-now banner (components/PlayingNowBanner.jsx) */
+.playing-now {
+  margin: 0 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 10px 8px 12px;
+  border-color: var(--gold);
+  font-size: 14px;
+}
+.pn-text { flex: 1 1 100px; min-width: 0; }
+.pn-cheer, .pn-more, .pn-x {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 99px;
+  border: 1.5px solid var(--border-soft, rgba(0,0,0,0.2));
+  background: transparent;
+  color: inherit;
+  padding: 4px 10px;
+  line-height: 1.2;
+}
+.pn-cheer { background: var(--gold); border-color: var(--outline); font-weight: 700; }
+.pn-x { border: 0; padding: 4px 6px; color: var(--muted); font-size: 18px; }
+.pn-sent { font-weight: 700; color: var(--muted); }
+.pn-tray { flex-basis: 100%; display: flex; gap: 8px; justify-content: flex-end; }
+.pn-tray button { font-size: 22px; line-height: 1; padding: 6px 10px; border-radius: 99px; border: 1.5px solid var(--border-soft, rgba(0,0,0,0.2)); background: transparent; cursor: pointer; }
+.pn-more-games { margin: 0; font-size: 12px; color: var(--muted); text-align: center; }
+
+/* Incoming reaction banners (components/ReactionToasts.jsx) */
+.reaction-toasts {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  top: calc(64px + env(safe-area-inset-top));
+  z-index: 9000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.reaction-toast {
+  pointer-events: auto;
+  width: min(420px, 100%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 14px;
+  border: 2px solid var(--gold);
+  background: var(--felt);
+  color: var(--cream);
+  box-shadow: 3px 3px 0 var(--outline);
+  animation: rt-in 0.3s ease both;
+}
+.rt-face { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); flex: none; }
+.rt-face-fallback { display: grid; place-items: center; font-size: 22px; font-weight: 800; color: #fff; line-height: 1; }
+.rt-text { flex: 1; font-weight: 600; }
+.rt-emoji { font-size: 26px; line-height: 1; }
+@keyframes rt-in { from { transform: translateY(-12px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .reaction-toast { animation: none; } }
+
+/* Weekly family challenge (components/ChallengeCard.jsx) */
+.challenge-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  text-decoration: none;
+  color: var(--text-on-surface);
+  font-size: 14px;
+}
+.cl-text { flex: 1; min-width: 0; }
+.challenge-bar { height: 12px; border-radius: 99px; background: var(--divider); overflow: hidden; border: 1.5px solid var(--outline); }
+.challenge-bar-fill { height: 100%; background: var(--gold); transition: width 0.4s ease; }
+.challenge-weeks { display: inline-flex; gap: 2px; margin-left: 10px; letter-spacing: 1px; }

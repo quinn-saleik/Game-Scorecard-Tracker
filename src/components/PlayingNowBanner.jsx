@@ -1,0 +1,107 @@
+import { useEffect, useMemo, useState } from "react";
+import { subscribeToInProgressSessions } from "../data/gameSessions";
+import { subscribeToPlayers } from "../data/players";
+import { GAME_LABELS } from "../data/stats";
+import { activeSessions, namesLine } from "../data/playingNow";
+import { REACTIONS, sendReaction } from "../data/reactions";
+import { shortName } from "../data/playerNames";
+import { useWhoamiId } from "../data/whoami";
+
+const MAX_ROWS = 2;
+
+function gameName(session) {
+  if (session.gameType === "other") return session.config?.customName || "a game";
+  return GAME_LABELS[session.gameType] || session.gameLabel || session.gameType;
+}
+
+// "Amy & Brad are playing Oh Heck · 🎉" — shown to signed-in players for any
+// game with action in the last 5 minutes that they're not in. One tap cheers
+// them on; "⋯" opens the other reactions. See data/playingNow.js.
+export default function PlayingNowBanner() {
+  const whoamiId = useWhoamiId();
+  const [sessions, setSessions] = useState([]);
+  const [players, setPlayers] = useState([]);
+  const [tick, setTick] = useState(0);
+  const [openId, setOpenId] = useState(null);
+  const [sent, setSent] = useState({}); // sessionId -> emoji just sent
+  const [dismissed, setDismissed] = useState(() => new Set());
+
+  useEffect(() => subscribeToInProgressSessions(setSessions), []);
+  useEffect(() => subscribeToPlayers(setPlayers), []);
+  // Games go quiet after 5 minutes, so re-check on a timer.
+  useEffect(() => {
+    const t = setInterval(() => setTick((n) => n + 1), 30000);
+    return () => clearInterval(t);
+  }, []);
+
+  const me = players.find((p) => p.id === whoamiId) || null;
+  const rows = useMemo(
+    () => (whoamiId ? activeSessions(sessions, whoamiId).filter((s) => !dismissed.has(s.id)) : []),
+    [sessions, whoamiId, dismissed, tick] // eslint-disable-line react-hooks/exhaustive-deps
+  );
+  if (!whoamiId || rows.length === 0) return null;
+
+  async function react(session, reaction) {
+    setOpenId(null);
+    setSent((s) => ({ ...s, [session.id]: reaction.emoji }));
+    setTimeout(() => setSent((s) => ({ ...s, [session.id]: null })), 2500);
+    try {
+      await sendReaction(session, reaction.type, whoamiId, me ? shortName(me) : "Someone");
+    } catch (e) {
+      console.error("sending reaction failed:", e);
+    }
+  }
+
+  return (
+    <div className="playing-now" role="status">
+      {rows.slice(0, MAX_ROWS).map((s) => {
+        const names = namesLine((s.players || []).map((p) => shortName(p)));
+        const open = openId === s.id;
+        return (
+          <div key={s.id} className="card-surface pn-row">
+            <span aria-hidden="true">🎲</span>
+            <span className="pn-text">
+              <strong>{names}</strong> {(s.players || []).length > 1 ? "are" : "is"} playing {gameName(s)}
+            </span>
+            {sent[s.id] ? (
+              <span className="pn-sent">{sent[s.id]} Sent!</span>
+            ) : (
+              <>
+                <button type="button" className="pn-cheer" onClick={() => react(s, REACTIONS[0])} aria-label="Celebrate them">
+                  🎉 Cheer
+                </button>
+                <button
+                  type="button"
+                  className="pn-more"
+                  onClick={() => setOpenId(open ? null : s.id)}
+                  aria-label="More reactions"
+                  aria-expanded={open}
+                >
+                  ⋯
+                </button>
+              </>
+            )}
+            <button
+              type="button"
+              className="pn-x"
+              onClick={() => setDismissed((d) => new Set(d).add(s.id))}
+              aria-label="Hide"
+            >
+              ×
+            </button>
+            {open && (
+              <div className="pn-tray">
+                {REACTIONS.map((r) => (
+                  <button key={r.type} type="button" onClick={() => react(s, r)} aria-label={r.label} title={r.label}>
+                    {r.emoji}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })}
+      {rows.length > MAX_ROWS && <p className="pn-more-games">+{rows.length - MAX_ROWS} more games going</p>}
+    </div>
+  );
+}

@@ -1,0 +1,39 @@
+// Live reactions: tap one on someone else's game and the players in it get a
+// little banner with your avatar (and confetti for the party popper).
+// Stored in `scorecard_reactions`; each doc is a one-off message, read by the
+// devices currently open. Receivers only look at the last couple of minutes.
+import { collection, addDoc, onSnapshot, query, where, serverTimestamp, Timestamp } from "firebase/firestore";
+import { db, authReady } from "../firebase";
+
+import { REACTION_TYPES } from "./reactionsLogic";
+export * from "./reactionsLogic";
+
+export async function sendReaction(session, type, fromId, fromName) {
+  if (!REACTION_TYPES.includes(type) || !fromId) return;
+  await authReady;
+  await addDoc(collection(db, "scorecard_reactions"), {
+    sessionId: session.id,
+    type,
+    fromId,
+    fromName: String(fromName || "").slice(0, 60),
+    toIds: (session.players || []).map((p) => p.id).slice(0, 20),
+    createdAt: serverTimestamp(),
+  });
+}
+
+// Calls back with each NEW reaction as it arrives (and any from the last
+// couple of minutes when the listener first attaches; shouldShowReaction
+// drops the old ones).
+export function subscribeToNewReactions(callback) {
+  const since = Timestamp.fromMillis(Date.now() - 2 * 60 * 1000);
+  const q = query(collection(db, "scorecard_reactions"), where("createdAt", ">", since));
+  return onSnapshot(
+    q,
+    (snap) => {
+      snap.docChanges().forEach((c) => {
+        if (c.type === "added") callback({ id: c.doc.id, ...c.doc.data() });
+      });
+    },
+    (err) => console.error("subscribeToNewReactions failed:", err)
+  );
+}
