@@ -7,6 +7,7 @@ import FirstRunTour from "./FirstRunTour";
 import TvFinishWatcher from "./TvFinishWatcher";
 import { hasSeenTour } from "../data/tourState";
 import { takeWrappedAutoOpen } from "../data/wrappedAuto";
+import { wrappedYear } from "../data/wrappedGate";
 import { logAppOpen, logPageView } from "../data/usageLog";
 
 export default function Layout() {
@@ -43,15 +44,27 @@ export default function Layout() {
     }
   }, [pathname]);
 
+  const wrapped = wrappedYear();
+
   return (
     <>
-      <div className="top-bar">
+      <div className={`top-bar${wrapped ? " has-wrapped" : ""}`}>
         <Link to="/" className="brand">
           <AppIcon size={34} />
           <span>Scorecard</span>
         </Link>
         <div className="top-actions">
           <WhoAmI />
+          {wrapped && (
+            <Link
+              to="/wrapped"
+              className="icon-btn invite"
+              aria-label={`Your ${wrapped} Scorecard Wrapped`}
+              title={`Your ${wrapped} Wrapped`}
+            >
+              🌟
+            </Link>
+          )}
           <button
             type="button"
             className="icon-btn"

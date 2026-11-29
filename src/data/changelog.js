@@ -13,6 +13,7 @@ export const CHANGELOG = [
       "Home now shows \"Your ongoing games\" for the player you're signed in as. Everyone else's in-progress games are tucked under \"Everyone's ongoing games\".",
       "The NEW ribbons on Home are retired.",
       "Signed in? Usage and Feedback buttons now sit at the top of Home.",
+      "Wrapped is now the 🌟 in the top bar instead of a banner, and \"Tell me what you think!\" moved below the games.",
     ],
   },
   {

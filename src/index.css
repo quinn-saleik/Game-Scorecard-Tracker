@@ -1273,3 +1273,14 @@ table.score-table.tight th {
 .more-ongoing > summary::-webkit-details-marker { display: none; }
 .more-ongoing > summary::after { content: "▾"; margin-left: 8px; color: var(--muted); }
 .more-ongoing[open] > summary::after { content: "▴"; }
+
+/* Wrapped star in the top bar: make room for the 4th button on small phones and
+   at larger text sizes (the wordmark gives way before the buttons do). */
+@media (max-width: 420px) {
+  .top-bar.has-wrapped .top-actions { gap: 6px; }
+  .top-bar.has-wrapped .icon-btn,
+  .top-bar.has-wrapped .avatar-btn { width: 32px; height: 32px; font-size: 15px; }
+}
+html.text-lg .top-bar.has-wrapped .brand span,
+html.text-xl .top-bar.has-wrapped .brand span { display: none; }
+.top-bar a.icon-btn { text-decoration: none; }
