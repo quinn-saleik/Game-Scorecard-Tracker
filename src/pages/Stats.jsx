@@ -133,7 +133,7 @@ export default function Stats() {
       <details className="card-surface par-explainer">
         <summary>
           <span aria-hidden="true">⚖️</span>
-          <span>What is “weighted win %”?</span>
+          <span>What is “weighted %”?</span>
         </summary>
         <div className="par-explainer-body">
           <p>
@@ -141,7 +141,7 @@ export default function Stats() {
             of 2-player games, and only 1 in 10 in a 10-player game.
           </p>
           <p>
-            <strong>Weighted win %</strong> fixes that by counting table size, so a win against a big table counts for
+            <strong>Weighted %</strong> fixes that by counting table size, so a win against a big table counts for
             more.
           </p>
           <ul>
@@ -229,7 +229,7 @@ export default function Stats() {
                     <th>Player</th>
                     <th>Played</th>
                     <th>Win %</th>
-                    <th>Weighted win %</th>
+                    <th>Weighted %</th>
                     <th>Most played</th>
                   </tr>
                 </thead>

@@ -157,7 +157,7 @@ export function computePlayerStats(players, completedSessions) {
         winIndex: e.expectedWins > 0 ? Math.round((e.wins / e.expectedWins) * 100) / 100 : null,
         // The same comparison as a percentage people can read: 50% = exactly
         // what luck predicts, 75% = 1.5x luck, capped at 100% (2x luck or
-        // better). Shown as "weighted win %".
+        // better). Shown as "weighted %".
         weightedWinPct: e.expectedWins > 0 ? Math.min(100, Math.round((e.wins / e.expectedWins) * 50)) : null,
         favoriteGame: favoriteEntry ? favoriteEntry.label : "—",
         lastPlayedAt: e.lastPlayedAt,
@@ -167,7 +167,7 @@ export function computePlayerStats(players, completedSessions) {
 }
 
 // Fewer games than this and a single lucky/unlucky night swings the ratio, so
-// "weighted win %" stays blank rather than overclaim.
+// "weighted %" stays blank rather than overclaim.
 export const MIN_GAMES_FOR_RATING = 5;
 
 // Full detail for one player's page: summary numbers (reusing the same

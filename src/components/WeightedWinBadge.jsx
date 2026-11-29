@@ -1,4 +1,4 @@
-// Weighted win %, e.g. ▲ 75% (green) or ▼ 40% (red). 50% is exactly what luck
+// Weighted %, e.g. ▲ 75% (green) or ▼ 40% (red). 50% is exactly what luck
 // predicts, so 50 and up is green. The arrow carries the same meaning as the
 // color so it still reads for color-blind players. Blank until
 // MIN_GAMES_FOR_RATING games.

@@ -98,7 +98,7 @@ function buildSlides(w, december) {
     // Only when you beat luck (50% or better) — a below-luck year isn't one to celebrate.
     if (me.weightedWinPct != null && me.weightedWinPct >= 50) {
       add({
-        kicker: "Weighted win %",
+        kicker: "Weighted %",
         big: `${me.weightedWinPct}%`,
         label: "better than luck",
         small: `Table size counted, 50% is exactly luck. You won ${me.winPct}% of your games.`,

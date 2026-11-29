@@ -349,7 +349,7 @@ export default function Me() {
               <td>{detail.gamesPlayed ? `${detail.winPct}%` : "—"}</td>
             </tr>
             <tr>
-              <td>Weighted win % <span style={{ color: "var(--muted)", fontSize: 12 }}>(50% = luck)</span></td>
+              <td>Weighted % <span style={{ color: "var(--muted)", fontSize: 12 }}>(50% = luck)</span></td>
               <td>{detail.gamesPlayed >= MIN_GAMES_FOR_RATING ? <WeightedWinBadge player={detail} /> : `needs ${MIN_GAMES_FOR_RATING}+ games`}</td>
             </tr>
             <tr>
