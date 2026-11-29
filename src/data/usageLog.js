@@ -1,7 +1,6 @@
-// Private usage log: one small Firestore doc per event (app opened, page viewed,
-// signed in as someone). Write-only from the app. firestore.rules lets any
-// signed-in device CREATE an event but nobody read, change or delete one, so the
-// log can only be read in the Firebase console (Firestore > scorecard_usage).
+// Usage log: one small Firestore doc per event (app opened, page viewed, signed
+// in as someone), read back on the /usage page (data/usageRead.js). Events are
+// only ever created, never edited or deleted (see firestore.rules).
 // It is fire-and-forget: a failure is swallowed and never blocks the UI.
 import { getWhoamiId } from "./whoami";
 // Firebase is loaded on demand (inside logEvent) so that importing this file —

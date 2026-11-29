@@ -94,9 +94,8 @@ service cloud.firestore {
     }
 
     // ---- scorecard_usage/{eventId} (private usage log) ---------------
-    // Write-only from the app: any signed-in device can add an event, but no
-    // one can read, edit or delete one from the client, so players can't see
-    // it. Read it in the Firebase console (Firestore > scorecard_usage).
+    // Any signed-in device can add an event and read the log (the /usage page);
+    // events are never edited or deleted from the client.
     match /scorecard_usage/{eventId} {
       allow create: if isAuthed()
         && request.resource.data.keys().hasOnly(['type', 'detail', 'playerId', 'deviceId', 'createdAt'])
@@ -104,7 +103,8 @@ service cloud.firestore {
         && optionalField(request.resource.data, 'detail', 200)
         && optionalField(request.resource.data, 'playerId', 80)
         && optionalField(request.resource.data, 'deviceId', 40);
-      allow read, update, delete: if false;
+      allow read: if isAuthed();
+      allow update, delete: if false;
     }
 
     // Everything else: no such collection exists in this app. Deny by

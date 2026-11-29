@@ -12,6 +12,7 @@ export const CHANGELOG = [
       "Tap \"What is weighted win %?\" at the top of Stats for a quick explainer.",
       "Home now shows \"Your ongoing games\" for the player you're signed in as. Everyone else's in-progress games are tucked under \"Everyone's ongoing games\".",
       "The NEW ribbons on Home are retired.",
+      "Signed in? Usage and Feedback buttons now sit at the top of Home.",
     ],
   },
   {
