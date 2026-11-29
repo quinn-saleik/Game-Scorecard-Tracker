@@ -603,26 +603,40 @@ describe("win % vs par (table-size adjusted)", () => {
     expect(stats.e.winIndex).toBe(0);
   });
 
-  it("a 50% winner at 2-player and a 12.5% winner at 8-player are both exactly par (1.0)", () => {
+  it("team games use winners/seats (2 of 4 = par 50%)", () => {
+    const s = { ...game("team", ["a", "b", "c", "d"], "a"), winnerIds: ["a", "b"] };
+    const a = computePlayerStats(roster, [s]).find((r) => r.playerId === "a");
+    expect(a.parPct).toBe(50);
+    expect(a.winIndex).toBe(2);
+    expect(a.weightedWinPct).toBe(100);
+  });
+
+  it("weighted win % is 50 at luck: a 50% winner at 2-player and a 12.5% winner at 8-player both score 50", () => {
     const all = roster.map((p) => p.id);
     const twoP = Array.from({ length: 8 }, (_, i) => game(`t${i}`, ["a", "b"], i % 2 ? "a" : "b"));
     const eightP = Array.from({ length: 8 }, (_, i) => game(`e${i}`, all, all[i]));
     const two = computePlayerStats(roster, twoP).find((r) => r.playerId === "a");
     const eight = computePlayerStats(roster, eightP).find((r) => r.playerId === "a");
     expect(two.winPct).toBe(50);
-    expect(eight.winPct).toBe(13); // 1 win in 8 games
-    expect(two.winIndex).toBe(1);
-    expect(eight.winIndex).toBe(1);
+    expect(eight.winPct).toBe(13);
+    expect(two.weightedWinPct).toBe(50);
+    expect(eight.weightedWinPct).toBe(50);
   });
 
-  it("team games use winners/seats (2 of 4 = par 50%)", () => {
-    const s = { ...game("team", ["a", "b", "c", "d"], "a"), winnerIds: ["a", "b"] };
-    const a = computePlayerStats(roster, [s]).find((r) => r.playerId === "a");
-    expect(a.parPct).toBe(50);
-    expect(a.winIndex).toBe(2);
+  it("weighted win % scales linearly (0.5x luck -> 25, 1.5x -> 75) and caps at 100", () => {
+    const all = roster.map((p) => p.id);
+    // a plays 2-player games: expected 0.5/game. Win 3 of 4 -> 3 / 2 = 1.5x -> 75
+    const g = (n, w) => Array.from({ length: n }, (_, i) => game(`x${w}${i}`, ["a", "b"], i < w ? "a" : "b"));
+    expect(computePlayerStats(roster, g(4, 3)).find((r) => r.playerId === "a").weightedWinPct).toBe(75);
+    expect(computePlayerStats(roster, g(4, 1)).find((r) => r.playerId === "a").weightedWinPct).toBe(25);
+    // c wins 1 of 2 eight-player games: 4x luck -> capped at 100
+    const e = [game("e1", all, "c"), game("e2", all, "d")];
+    expect(computePlayerStats(roster, e).find((r) => r.playerId === "c").weightedWinPct).toBe(100);
   });
 
   it("leaves winIndex null when there are no games", () => {
-    expect(computePlayerStats(roster, []).every((r) => r.winIndex === null)).toBe(true);
+    const none = computePlayerStats(roster, []);
+    expect(none.every((r) => r.winIndex === null)).toBe(true);
+    expect(none.every((r) => r.weightedWinPct === null)).toBe(true);
   });
 });

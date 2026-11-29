@@ -24,7 +24,7 @@ import { PLAYER_COLORS } from "../data/playerColors";
 import { PLAYER_AVATARS } from "../data/playerAvatars";
 import { fileToPlayerPhoto } from "../data/photo";
 import PlayerDot from "../components/PlayerDot";
-import ParBadge from "../components/ParBadge";
+import WeightedWinBadge from "../components/WeightedWinBadge";
 import { formatLastPlayed } from "../data/format";
 import { shortName } from "../data/playerNames";
 import { wrappedYears } from "../data/wrappedGate";
@@ -345,12 +345,12 @@ export default function Me() {
           <tbody>
             <tr><td>Games played</td><td>{detail.gamesPlayed}</td></tr>
             <tr>
-              <td>Win % <span style={{ color: "var(--muted)", fontSize: 12 }}>(par {detail.parPct}%)</span></td>
+              <td>Win %</td>
               <td>{detail.gamesPlayed ? `${detail.winPct}%` : "—"}</td>
             </tr>
             <tr>
-              <td>vs par <span style={{ color: "var(--muted)", fontSize: 12 }}>(1.0× = luck)</span></td>
-              <td>{detail.gamesPlayed >= MIN_GAMES_FOR_RATING ? <ParBadge player={detail} /> : `needs ${MIN_GAMES_FOR_RATING}+ games`}</td>
+              <td>Weighted win % <span style={{ color: "var(--muted)", fontSize: 12 }}>(50% = luck)</span></td>
+              <td>{detail.gamesPlayed >= MIN_GAMES_FOR_RATING ? <WeightedWinBadge player={detail} /> : `needs ${MIN_GAMES_FOR_RATING}+ games`}</td>
             </tr>
             <tr>
               <td>Current win streak</td>

@@ -95,13 +95,13 @@ function buildSlides(w, december) {
         small: me.winRank === 1 ? "👑 Family champion" : undefined,
       });
     }
-    // Only when you beat luck — a below-par year isn't one to celebrate.
-    if (me.winIndex != null && me.winIndex >= 1) {
+    // Only when you beat luck (50% or better) — a below-luck year isn't one to celebrate.
+    if (me.weightedWinPct != null && me.weightedWinPct >= 50) {
       add({
-        kicker: "Versus par",
-        big: `${me.winIndex.toFixed(1)}×`,
+        kicker: "Weighted win %",
+        big: `${me.weightedWinPct}%`,
         label: "better than luck",
-        small: `Luck alone says ${me.parPct}%. You won ${me.winPct}%.`,
+        small: `Table size counted, 50% is exactly luck. You won ${me.winPct}% of your games.`,
       });
     }
     if (me.streak >= 2) {

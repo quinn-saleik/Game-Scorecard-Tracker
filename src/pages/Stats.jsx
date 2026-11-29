@@ -12,7 +12,7 @@ import { computePlayerStats, computeGameStats, gameGroupLabel } from "../data/st
 import { subscribeToCustomGames } from "../data/customGames";
 import { useVisiblePlayers, useInScope, useSessionFilter } from "../data/favoriteVisibility";
 import ScopeToggle from "../components/ScopeToggle";
-import ParBadge from "../components/ParBadge";
+import WeightedWinBadge from "../components/WeightedWinBadge";
 import RivalryCard from "../components/RivalryCard";
 import { useWhoamiId } from "../data/whoami";
 import PlayerDot from "../components/PlayerDot";
@@ -132,35 +132,32 @@ export default function Stats() {
       <ScopeToggle players={players} />
       <details className="card-surface par-explainer">
         <summary>
-          <span aria-hidden="true">📏</span>
-          <span>What are “par” and “vs par”?</span>
+          <span aria-hidden="true">⚖️</span>
+          <span>What is “weighted win %”?</span>
         </summary>
         <div className="par-explainer-body">
           <p>
-            <strong>Par</strong> is the win rate you’d get from luck alone. In a 2-player game that’s 50%. With 4,
-            it’s 25%, and with 8, it’s 12.5%.
+            <strong>Win %</strong> is how often you win. But it isn’t fair across games: luck alone wins you about half
+            of 2-player games, and only 1 in 10 in a 10-player game.
           </p>
           <p>
-            <strong>Vs par</strong> compares your wins to par:
+            <strong>Weighted win %</strong> fixes that by counting table size, so a win against a big table counts for
+            more.
           </p>
           <ul>
-            <li><strong>1.0×</strong> means you win exactly as often as luck predicts.</li>
-            <li><strong>2.0×</strong> means you win twice as often as luck.</li>
-            <li><strong>0.5×</strong> means you win half as often.</li>
+            <li><strong>50%</strong> means you win exactly as often as luck predicts.</li>
+            <li><strong>75%</strong> means you win one and a half times as often as luck.</li>
+            <li><strong>100%</strong> means twice as often as luck, or more (the scale stops there).</li>
+            <li><strong>25%</strong> means you win half as often as luck.</li>
           </ul>
           <p>
-            A green <span className="par-good">▲</span> means at or above par, and a red{" "}
-            <span className="par-bad">▼</span> means below.
+            A green <span className="par-good">▲</span> means better than luck, and a red{" "}
+            <span className="par-bad">▼</span> means worse. It shows once you’ve played 5 games.
           </p>
-          <h3>Why not just use win percentage?</h3>
+          <h3>Example</h3>
           <p>
-            Win % depends on how many people are playing. If you play Euchre all day, you’ll hover around 50%. In a
-            10-player game of Oh Heck, your win % will be lower, even if you’re playing just as well.
-          </p>
-          <p>
-            Winning 2 of 5 games is 40% either way. But luck alone gives you about 10% in a 10-player game of Oh
-            Heck, and 50% in Euchre. So 40% in Oh Heck is about 4× par, while 40% in Euchre is below par (0.8×). Vs
-            par shows what win % hides.
+            Winning 2 of 5 games is 40% either way. In a 10-player game of Oh Heck that’s far better than luck (weighted
+            100%). In Euchre it’s a bit worse than luck (weighted 40%).
           </p>
         </div>
       </details>
@@ -232,7 +229,7 @@ export default function Stats() {
                     <th>Player</th>
                     <th>Played</th>
                     <th>Win %</th>
-                    <th>vs par</th>
+                    <th>Weighted win %</th>
                     <th>Most played</th>
                   </tr>
                 </thead>
@@ -250,10 +247,9 @@ export default function Stats() {
                       </td>
                       <td>
                         {p.gamesPlayed ? `${p.winPct}%` : "—"}
-                        {p.gamesPlayed > 0 && <span className="cell-sub">par {p.parPct}%</span>}
                       </td>
                       <td>
-                        <ParBadge player={p} />
+                        <WeightedWinBadge player={p} />
                       </td>
                       <td>{p.favoriteGame}</td>
                     </tr>

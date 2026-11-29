@@ -53,7 +53,7 @@
      is too pale to carry white lettering as a fill. */
   --danger: #e0284f;
 
-  /* Above / below par (vs par column) — text colors for ivory cards. */
+  /* Above / below luck (weighted win % column) — text colors for ivory cards. */
   --par-good: #1a7f4b;
   --par-bad: #c8243f;
 
@@ -1068,7 +1068,7 @@ table.score-table td.leader {
 .id-remove.placeholder { text-decoration: none; cursor: default; visibility: hidden; }
 
 
-/* Stats: collapsible "What are par and vs par?" explainer */
+/* Stats: collapsible "What is weighted win %?" explainer */
 .par-explainer { padding: 0; }
 .par-explainer > summary {
   display: flex;
@@ -1234,7 +1234,7 @@ table.score-table td.leader {
   color: var(--ink);
 }
 
-/* Small second line under a table value (e.g. "par 33%") */
+/* Small second line under a table value (e.g. a secondary value) */
 .cell-sub {
   display: block;
   font-family: var(--font-body);

@@ -7,7 +7,7 @@ import { subscribeToCustomGames } from "../data/customGames";
 import { computePlayerDetail, computeAchievements, MIN_GAMES_FOR_RATING } from "../data/stats";
 import { formatLastPlayed } from "../data/format";
 import PlayerDot from "../components/PlayerDot";
-import ParBadge from "../components/ParBadge";
+import WeightedWinBadge from "../components/WeightedWinBadge";
 
 export default function PlayerDetail() {
   const { playerId } = useParams();
@@ -53,12 +53,12 @@ export default function PlayerDetail() {
           <tbody>
             <tr><td>Games played</td><td>{detail.gamesPlayed}</td></tr>
             <tr>
-              <td>Win % <span style={{ color: "var(--muted)", fontSize: 12 }}>(par {detail.parPct}%)</span></td>
+              <td>Win %</td>
               <td>{detail.gamesPlayed ? `${detail.winPct}%` : "—"}</td>
             </tr>
             <tr>
-              <td>vs par <span style={{ color: "var(--muted)", fontSize: 12 }}>(1.0× = luck)</span></td>
-              <td>{detail.gamesPlayed >= MIN_GAMES_FOR_RATING ? <ParBadge player={detail} /> : `needs ${MIN_GAMES_FOR_RATING}+ games`}</td>
+              <td>Weighted win % <span style={{ color: "var(--muted)", fontSize: 12 }}>(50% = luck)</span></td>
+              <td>{detail.gamesPlayed >= MIN_GAMES_FOR_RATING ? <WeightedWinBadge player={detail} /> : `needs ${MIN_GAMES_FOR_RATING}+ games`}</td>
             </tr>
             <tr><td>Most played</td><td>{detail.favoriteGame}</td></tr>
             <tr><td>Last played</td><td>{formatLastPlayed(detail.lastPlayedAt)}</td></tr>

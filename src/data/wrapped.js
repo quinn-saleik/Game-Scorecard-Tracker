@@ -177,6 +177,7 @@ export function computeWrapped(year, players, allSessions, playerId = null) {
       winPct: mySummary.winPct,
       parPct: mySummary.parPct,
       winIndex: mySummary.gamesPlayed >= MIN_GAMES_FOR_RATING ? mySummary.winIndex : null,
+      weightedWinPct: mySummary.gamesPlayed >= MIN_GAMES_FOR_RATING ? mySummary.weightedWinPct : null,
       differentGames: myGames.size,
       favoriteGame: fav ? { label: fav.key, count: fav.count } : null,
       bestGame: bestWins ? { label: bestWins.key, wins: bestWins.count, played: myGames.get(bestWins.key) } : null,

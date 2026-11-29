@@ -3,6 +3,16 @@
 // ships; `id` must be unique and is what the "NEW" dot compares against.
 export const CHANGELOG = [
   {
+    id: "2026-11-weighted-win",
+    date: "2026-11-29",
+    title: "Weighted win %",
+    summary: "Weighted win % replaces par, tidier achievements, Wrapped is open, star your games.",
+    items: [
+      "\"Par\" and \"vs par\" are now one number: weighted win %. It's your win rate adjusted for how many people were at the table, where 50% is exactly what luck predicts and higher is better.",
+      "Tap \"What is weighted win %?\" at the top of Stats for a quick explainer.",
+    ],
+  },
+  {
     id: "2026-11-starred-games",
     date: "2026-11-02",
     title: "Star your games",
