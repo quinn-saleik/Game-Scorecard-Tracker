@@ -398,7 +398,6 @@ h3 {
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
-
 /* "More games" dropdown on Home (games that aren't starred, see data/gameFavorites.js) */
 .more-games {
   margin-top: 16px;
@@ -406,34 +405,6 @@ h3 {
 /* A tile plus its star button in the corner. */
 .tile-wrap { position: relative; display: flex; }
 .tile-wrap > .game-tile { flex: 1; }
-/* "NEW" corner ribbon (data/newGames.js), clipped to the tile's rounded corner. */
-.tile-ribbon {
-  position: absolute;
-  top: 2.5px;
-  left: 2.5px;
-  width: 62px;
-  height: 62px;
-  overflow: hidden;
-  border-top-left-radius: 13px;
-  pointer-events: none;
-  z-index: 1;
-}
-.tile-ribbon > span {
-  position: absolute;
-  top: 11px;
-  left: -23px;
-  width: 92px;
-  transform: rotate(-45deg);
-  background: var(--danger);
-  color: #fff;
-  font-family: var(--font-display);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  line-height: 15px;
-  text-align: center;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-}
 .tile-star {
   position: absolute;
   top: 4px;
@@ -1296,3 +1267,9 @@ table.score-table.tight th {
 .ach-locked > summary::-webkit-details-marker { display: none; }
 .ach-locked > summary::after { content: "▾"; }
 .ach-locked[open] > summary::after { content: "▴"; }
+
+/* Home: other people's in-progress games, folded under "Everyone's ongoing games" */
+.more-ongoing > summary { cursor: pointer; font-weight: 700; list-style: none; }
+.more-ongoing > summary::-webkit-details-marker { display: none; }
+.more-ongoing > summary::after { content: "▾"; margin-left: 8px; color: var(--muted); }
+.more-ongoing[open] > summary::after { content: "▴"; }

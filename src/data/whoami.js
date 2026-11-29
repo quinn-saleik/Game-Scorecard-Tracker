@@ -5,6 +5,7 @@
 // whoami set at all (a fresh device, a shared/passed-around phone, or
 // someone who never bothers) — it's an opt-in default, never a gate.
 import { useState, useEffect } from "react";
+import { logEvent } from "./usageLog";
 
 const KEY = "scorecard:whoami";
 // A same-tab custom event, fired on every set. localStorage's own
@@ -26,6 +27,7 @@ export function setWhoamiId(playerId) {
   try {
     if (playerId) localStorage.setItem(KEY, playerId);
     else localStorage.removeItem(KEY);
+    logEvent(playerId ? "sign_in" : "sign_out");
   } catch {
     // Storage unavailable — the picker still works for the rest of this
     // page load via the change event below, it just won't remember

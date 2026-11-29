@@ -7,6 +7,7 @@ import FirstRunTour from "./FirstRunTour";
 import TvFinishWatcher from "./TvFinishWatcher";
 import { hasSeenTour } from "../data/tourState";
 import { takeWrappedAutoOpen } from "../data/wrappedAuto";
+import { logAppOpen, logPageView } from "../data/usageLog";
 
 export default function Layout() {
   // Lazy initializer (not an effect) so it auto-opens once per device on
@@ -25,6 +26,14 @@ export default function Layout() {
   useEffect(() => {
     if (autoWrapped) navigate("/wrapped", { replace: true });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Private usage log (data/usageLog.js): one app_open per launch, one page_view per screen.
+  useEffect(() => {
+    logAppOpen();
+  }, []);
+  useEffect(() => {
+    logPageView(pathname);
+  }, [pathname]);
 
   useEffect(() => {
     if (pathname.startsWith("/wrapped")) sawWrapped.current = true;

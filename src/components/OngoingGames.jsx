@@ -5,6 +5,7 @@ import { GAME_LABELS, LOWER_IS_BETTER } from "../data/stats";
 import { PLAY_ROUTE } from "../data/gameRoutes";
 import PlayerDot from "./PlayerDot";
 import { shortName } from "../data/playerNames";
+import { useWhoamiId } from "../data/whoami";
 
 const UNIT_LABEL = {
   flip7: "Round",
@@ -42,6 +43,11 @@ export default function OngoingGames({ gameType, customName }) {
   const [sessions, setSessions] = useState([]);
   const [busyId, setBusyId] = useState(null);
   const navigate = useNavigate();
+  const whoamiId = useWhoamiId();
+  // Home (no gameType) is split into "Your ongoing games" and "Everyone's", and
+  // only shown to someone signed in. A game's own setup screen still lists
+  // every in-progress game of that type so nothing gets lost.
+  const homeView = !gameType;
 
   useEffect(() => subscribeToInProgressSessions(setSessions), []);
 
@@ -51,6 +57,9 @@ export default function OngoingGames({ gameType, customName }) {
     .filter((s) => PLAY_ROUTE[s.gameType]); // skip game types without a play route (e.g. a removed game's leftover session)
 
   if (filtered.length === 0) return null;
+  if (homeView && !whoamiId) return null;
+  const mine = homeView ? filtered.filter((s) => (s.players || []).some((p) => p.id === whoamiId)) : filtered;
+  const others = homeView ? filtered.filter((s) => !mine.includes(s)) : [];
 
   function labelFor(session) {
     if (session.gameType === "other") return session.config?.customName || "Other";
@@ -68,10 +77,7 @@ export default function OngoingGames({ gameType, customName }) {
     }
   }
 
-  return (
-    <div className="card-surface">
-      <h2>Ongoing game{filtered.length > 1 ? "s" : ""}</h2>
-      {filtered.map((session) => {
+  const renderSession = (session) => {
         const totals = session.totals || {};
         const label = labelFor(session);
         const unit = UNIT_LABEL[session.gameType] || "Round";
@@ -115,7 +121,22 @@ export default function OngoingGames({ gameType, customName }) {
             </div>
           </div>
         );
-      })}
-    </div>
+  };
+
+  return (
+    <>
+      {mine.length > 0 && (
+        <div className="card-surface">
+          <h2>{homeView ? `Your ongoing game${mine.length > 1 ? "s" : ""}` : `Ongoing game${mine.length > 1 ? "s" : ""}`}</h2>
+          {mine.map(renderSession)}
+        </div>
+      )}
+      {others.length > 0 && (
+        <details className="card-surface more-ongoing">
+          <summary>Everyone's ongoing games ({others.length})</summary>
+          {others.map(renderSession)}
+        </details>
+      )}
+    </>
   );
 }

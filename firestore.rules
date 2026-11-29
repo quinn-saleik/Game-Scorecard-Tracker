@@ -93,6 +93,20 @@ service cloud.firestore {
       allow update: if false;
     }
 
+    // ---- scorecard_usage/{eventId} (private usage log) ---------------
+    // Write-only from the app: any signed-in device can add an event, but no
+    // one can read, edit or delete one from the client, so players can't see
+    // it. Read it in the Firebase console (Firestore > scorecard_usage).
+    match /scorecard_usage/{eventId} {
+      allow create: if isAuthed()
+        && request.resource.data.keys().hasOnly(['type', 'detail', 'playerId', 'deviceId', 'createdAt'])
+        && request.resource.data.type is string && request.resource.data.type.size() <= 40
+        && optionalField(request.resource.data, 'detail', 200)
+        && optionalField(request.resource.data, 'playerId', 80)
+        && optionalField(request.resource.data, 'deviceId', 40);
+      allow read, update, delete: if false;
+    }
+
     // Everything else: no such collection exists in this app. Deny by
     // default instead of the old catch-all `{document=**}` wildcard,
     // which let anyone write to literally any path once signed in
