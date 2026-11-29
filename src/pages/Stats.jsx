@@ -148,16 +148,15 @@ export default function Stats() {
             <li><strong>50%</strong> means you win exactly as often as luck predicts.</li>
             <li><strong>75%</strong> means you win one and a half times as often as luck.</li>
             <li><strong>100%</strong> means twice as often as luck, or more (the scale stops there).</li>
-            <li><strong>25%</strong> means you win half as often as luck.</li>
+            <li><strong>25%</strong> means you win half as often as luck, so there’s room to grow.</li>
           </ul>
           <p>
-            A green <span className="par-good">▲</span> means better than luck, and a red{" "}
-            <span className="par-bad">▼</span> means worse. It shows once you’ve played 5 games.
+            A green <span className="par-good">▲</span> means you’re beating luck. It shows once you’ve played 5 games.
           </p>
           <h3>Example</h3>
           <p>
             Winning 2 of 5 games is 40% either way. In a 10-player game of Oh Heck that’s far better than luck (weighted
-            100%). In Euchre it’s a bit worse than luck (weighted 40%).
+            100%). In Euchre it’s a little under luck (weighted 40%).
           </p>
         </div>
       </details>

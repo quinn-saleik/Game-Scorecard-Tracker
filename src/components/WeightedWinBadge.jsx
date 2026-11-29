@@ -1,15 +1,10 @@
-// Weighted %, e.g. ▲ 75% (green) or ▼ 40% (red). 50% is exactly what luck
-// predicts, so 50 and up is green. The arrow carries the same meaning as the
-// color so it still reads for color-blind players. Blank until
-// MIN_GAMES_FOR_RATING games.
+// Weighted %, e.g. ▲ 75% (green) when at or above 50%, which is exactly what luck
+// predicts. Below that it's just the plain number: no red, no down arrow, since
+// the app shouldn't make anyone feel bad. Blank until MIN_GAMES_FOR_RATING games.
 import { MIN_GAMES_FOR_RATING } from "../data/stats";
 
 export default function WeightedWinBadge({ player }) {
   if (player.gamesPlayed < MIN_GAMES_FOR_RATING || player.weightedWinPct == null) return "—";
-  const good = player.weightedWinPct >= 50;
-  return (
-    <span className={good ? "par-good" : "par-bad"}>
-      {good ? "▲" : "▼"} {player.weightedWinPct}%
-    </span>
-  );
+  if (player.weightedWinPct >= 50) return <span className="par-good">▲ {player.weightedWinPct}%</span>;
+  return <span>{player.weightedWinPct}%</span>;
 }
