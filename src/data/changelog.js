@@ -16,7 +16,7 @@ export const CHANGELOG = [
       "Undo now has a Redo: after \"Undo last round\", a Redo button appears for a minute in case it was a slip.",
       "On game screens the Save round / Undo buttons stay pinned above the bottom bar while you scroll the scores, and the keyboard's Enter key jumps to the next player.",
       "Finishing a game now opens a full-screen winner moment: big avatar, crown, confetti and that player's fanfare, then the recap.",
-      "Home is tidier: the weekly challenge and What's new share one strip, and ongoing games fold into a dropdown.",
+      "Home is tidier: the games come first, the weekly challenge stays on top until it's done, What's new sits at the bottom, and ongoing games fold into a dropdown.",
       "Stats: tap a column header to sort, and under each name a row of dots shows their last 8 results (gold = win).",
       "Bigger player pictures on scoreboards, Stats, the Hall of Fame and recaps.",
       "Small animations, with a switch in the ⚙️ menu under Feel.",

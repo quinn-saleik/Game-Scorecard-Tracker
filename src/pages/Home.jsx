@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import OngoingGames from "../components/OngoingGames";
-import HomeStrip from "../components/HomeStrip";
+import { ChallengeStrip, WhatsNewStrip } from "../components/HomeStrip";
 import { subscribeToCustomGames, slugifyGameName } from "../data/customGames";
 import { subscribeToPlayers, setPlayerFavoriteGames } from "../data/players";
 import { useWhoamiId } from "../data/whoami";
@@ -200,8 +200,8 @@ export default function Home() {
       <h1 className="page-title">
         <span className="suit black">♠</span> Pick a game
       </h1>
+      <ChallengeStrip sessions={completedSessions} />
       <OngoingGames />
-      <HomeStrip sessions={completedSessions} />
       <div className="game-grid">
         {/* Starred games, your most-played first. Includes the built-in games
             and any custom ones someone's made, saved so everyone sees the
@@ -225,11 +225,15 @@ export default function Home() {
         </details>
       )}
 
+      <div style={{ marginTop: 16 }}>
+        <WhatsNewStrip sessions={completedSessions} />
+      </div>
+
       <button
         type="button"
         className="card-surface"
         onClick={() => setFeedbackOpen(true)}
-        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", textAlign: "left", font: "inherit", cursor: "pointer", color: "var(--text-on-surface)", padding: "10px 14px", marginTop: 16 }}
+        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", textAlign: "left", font: "inherit", cursor: "pointer", color: "var(--text-on-surface)", padding: "10px 14px", marginTop: 0 }}
       >
         <span aria-hidden="true">💬</span>
         <span style={{ flex: 1, fontSize: 14 }}>
