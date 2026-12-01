@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
-import confetti from "canvas-confetti";
 import { subscribeToNewReactions, shouldShowReaction, reactionText, reactionEmoji } from "../data/reactions";
 import { subscribeToPlayers } from "../data/players";
 import { useWhoamiId } from "../data/whoami";
 import { shortName } from "../data/playerNames";
-import { motionEnabled } from "../data/preferences";
+import { playReactionEffect } from "../data/reactionEffects";
 import { useBannerSlot, BANNER_PRIORITY } from "../data/bannerSlot";
 
 const SHOW_MS = 6500;
@@ -24,8 +23,8 @@ function Face({ person, name }) {
 }
 
 // Banners for reactions other people send to the game you're in (or the game
-// on screen). One at a time, and it steps aside for the winner reveal.
-// Confetti for the party popper. Auto-dismiss, tap to close.
+// on screen). One at a time, and it steps aside for the winner reveal. Each
+// reaction has its own visual (data/reactionEffects.js). Auto-dismiss, tap to close.
 export default function ReactionToasts() {
   const whoamiId = useWhoamiId();
   const { pathname } = useLocation();
@@ -47,9 +46,7 @@ export default function ReactionToasts() {
         const { whoamiId: me, pathname: path } = live.current;
         if (!shouldShowReaction(r, me, path)) return;
         setToasts((list) => [...list.slice(-(MAX_VISIBLE - 1)), r]);
-        if (r.type === "celebrate" && motionEnabled()) {
-          confetti({ particleCount: 110, spread: 85, origin: { y: 0.25 }, colors: ["#ffd23f", "#2b4aa8", "#ff4d6d", "#f3f6ff"] });
-        }
+        playReactionEffect(r.type);
         setTimeout(() => setToasts((list) => list.filter((t) => t.id !== r.id)), SHOW_MS);
       }),
     []

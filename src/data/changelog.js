@@ -13,6 +13,8 @@ export const CHANGELOG = [
       "Home now shows \"Your ongoing games\" for the player you're signed in as. Everyone else's in-progress games are tucked under \"Everyone's ongoing games\".",
       "The NEW ribbons on Home are retired.",
       "Live cheers: when someone else is playing, a banner says who and what, with a 🎉 Cheer button (⋯ for 👏 🔥 😱 💀). The players in that game see your face and confetti.",
+      "On a game screen the banner is a small green \"2 playing\" chip. Tap it to cheer on anyone, with all five reactions labelled in one little pop-up.",
+      "Each reaction has its own show: 🎉 confetti, 👏 hands pop up, 🔥 flames rain down, 😱 faces burst out, 💀 skulls drift down. (Turn all animations off under ⚙️ Settings, Feel.)",
       "Undo now has a Redo: after \"Undo last round\", a Redo button appears for a minute in case it was a slip.",
       "On game screens the Save round / Undo buttons stay pinned above the bottom bar while you scroll the scores, and the keyboard's Enter key jumps to the next player.",
       "Finishing a game now opens a full-screen winner moment: big avatar, crown, confetti and that player's fanfare, then the recap.",

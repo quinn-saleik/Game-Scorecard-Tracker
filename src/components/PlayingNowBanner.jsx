@@ -22,7 +22,7 @@ function gameName(session) {
 // them on; "⋯" opens the other reactions. See data/playingNow.js.
 export default function PlayingNowBanner() {
   const whoamiId = useWhoamiId();
-  // Not while you are entering scores: the game screen keeps the room.
+  // On a game screen it shrinks to a small chip so scoring keeps the room.
   const onPlayScreen = useLocation().pathname.includes("/play/");
   const [sessions, setSessions] = useState([]);
   const [players, setPlayers] = useState([]);
@@ -40,12 +40,64 @@ export default function PlayingNowBanner() {
   }, []);
 
   const me = players.find((p) => p.id === whoamiId) || null;
-  const rows = useMemo(
-    () => (whoamiId ? activeSessions(sessions, whoamiId).filter((s) => !dismissed.has(s.id)) : []),
-    [sessions, whoamiId, dismissed, tick] // eslint-disable-line react-hooks/exhaustive-deps
+  const allRows = useMemo(
+    () => (whoamiId ? activeSessions(sessions, whoamiId) : []),
+    [sessions, whoamiId, tick] // eslint-disable-line react-hooks/exhaustive-deps
   );
-  const mayShow = useBannerSlot("playing", BANNER_PRIORITY.playing, !!whoamiId && rows.length > 0 && !onPlayScreen);
-  if (!whoamiId || rows.length === 0 || onPlayScreen || !mayShow) return null;
+  const rows = useMemo(() => allRows.filter((s) => !dismissed.has(s.id)), [allRows, dismissed]);
+  const [chipOpen, setChipOpen] = useState(false);
+  const wanted = !!whoamiId && (onPlayScreen ? allRows.length > 0 : rows.length > 0);
+  const mayShow = useBannerSlot("playing", BANNER_PRIORITY.playing, wanted);
+  if (!wanted || !mayShow) return null;
+
+  // On a game screen this is just a small "2 playing" chip; tapping it opens a
+  // popup with every reaction. It never takes over the scoreboard.
+  if (onPlayScreen) {
+    const shown = allRows.slice(0, 3);
+    return (
+      <div className="pn-chip-row">
+        <button type="button" className="pn-chip" aria-expanded={chipOpen} onClick={() => setChipOpen((o) => !o)}>
+          <span className="pn-live" aria-hidden="true" />
+          {allRows.length} playing
+        </button>
+        {chipOpen && (
+          <>
+            <div className="pn-catcher" onClick={() => setChipOpen(false)} />
+            <div className="card-surface pn-pop" role="dialog" aria-label="Playing now">
+              <strong className="pn-pop-title">Playing now</strong>
+              {shown.map((s) => (
+                <div key={s.id} className="pn-pop-game">
+                  <div className="pn-pop-who">
+                    <span className="pn-faces" aria-hidden="true">
+                      {(s.players || []).slice(0, 3).map((p) => (
+                        <PlayerDot key={p.id} color={p.color} avatar={p.avatar} photo={p.photo} size={26} />
+                      ))}
+                    </span>
+                    <span>
+                      <strong>{namesLine((s.players || []).map((p) => shortName(p)))}</strong> · {gameName(s)}
+                    </span>
+                  </div>
+                  {sent[s.id] ? (
+                    <p className="pn-sent pn-pop-sent">{sent[s.id]} Sent!</p>
+                  ) : (
+                    <div className="pn-pop-tray">
+                      {REACTIONS.map((r) => (
+                        <button key={r.type} type="button" onClick={() => { react(s, r); setTimeout(() => setChipOpen(false), 1200); }}>
+                          <span aria-hidden="true">{r.emoji}</span>
+                          {r.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+              {allRows.length > shown.length && <p className="pn-more-games">+{allRows.length - shown.length} more games going</p>}
+            </div>
+          </>
+        )}
+      </div>
+    );
+  }
 
   async function react(session, reaction) {
     setOpenId(null);
