@@ -89,7 +89,7 @@ export default function HallOfFame() {
       <h1 className="page-title">🏆 Hall of Fame</h1>
       <ScopeToggle players={players} />
       {/* Family-wide on purpose: the challenge counts everyone's games. */}
-      <ChallengeCard sessions={sessions} />
+      <ChallengeCard sessions={sessions} players={players} />
 
       {scopedSessions.length === 0 ? (
         <div className="card-surface">

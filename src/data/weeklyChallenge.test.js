@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { CHALLENGES, FIRST_WEEK, challengeForWeek, currentChallenge, challengeHistory, trophyCount, weekStartOf } from "./weeklyChallenge";
+import { CHALLENGES, FIRST_WEEK, challengeForWeek, currentChallenge, challengeHistory, trophyCount, weekStartOf, contributorsOf } from "./weeklyChallenge";
 
 const at = (y, m, d, h = 12) => ({ toDate: () => new Date(y, m, d, h) });
 let n = 0;
@@ -92,5 +92,40 @@ describe("individual challenges", () => {
     expect(run("fullhouse", week)).toBe(3);
     expect(run("rematch", week)).toBe(3);
     expect(run("duel", week)).toBe(3);
+  });
+});
+
+describe("who contributed", () => {
+  const week = [
+    game("flip7", ["a", "b", "c"], "a", at(2026, 11, 1)),
+    game("flip7", ["a", "b"], "b", at(2026, 11, 2)),
+    game("golf", ["a", "c"], "c", at(2026, 11, 3)),
+  ];
+  it("variety lists each game once with everyone who played it", () => {
+    const c = currentChallenge(week, NOW);
+    expect(c.entries.map((e) => e.label).sort()).toHaveLength(2);
+    expect(c.entries).toHaveLength(2);
+    const flip = c.entries[0];
+    expect(flip.detail).toBe("played 2×");
+    expect([...flip.playerIds].sort()).toEqual(["a", "b", "c"]);
+  });
+  it("counts how many counted items each player was part of", () => {
+    const c = currentChallenge(week, NOW);
+    expect(c.contributors).toEqual([
+      { playerId: "a", count: 2 },
+      { playerId: "c", count: 2 },
+      { playerId: "b", count: 1 },
+    ]);
+  });
+  it("entry count always matches progress", () => {
+    for (const ch of CHALLENGES) {
+      expect(ch.progress({ week, before: [] })).toBe(ch.entries({ week, before: [] }).length);
+    }
+  });
+  it("contributorsOf counts a player once per entry", () => {
+    expect(contributorsOf([{ playerIds: ["a", "a", "b"] }, { playerIds: ["a"] }])).toEqual([
+      { playerId: "a", count: 2 },
+      { playerId: "b", count: 1 },
+    ]);
   });
 });
