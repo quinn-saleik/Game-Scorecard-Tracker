@@ -44,3 +44,11 @@ describe("names", () => {
     expect(namesLine(["A", "B", "C", "D", "E"])).toBe("A, B & 3 others");
   });
 });
+
+import { peopleCount } from "./playingNow";
+describe("peopleCount", () => {
+  it("counts each person once across games", () => {
+    expect(peopleCount([{ players: [{ id: "a" }, { id: "b" }] }, { players: [{ id: "b" }, { id: "c" }] }])).toBe(3);
+    expect(peopleCount([])).toBe(0);
+  });
+});

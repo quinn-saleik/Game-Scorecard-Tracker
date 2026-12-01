@@ -5,7 +5,7 @@ import WhoAmI from "./WhoAmI";
 import AppIcon from "./AppIcon";
 import FirstRunTour from "./FirstRunTour";
 import TvFinishWatcher from "./TvFinishWatcher";
-import PlayingNowBanner from "./PlayingNowBanner";
+import PlayingNowBanner, { PlayingNowChip } from "./PlayingNowBanner";
 import ReactionToasts from "./ReactionToasts";
 import { hasSeenTour } from "../data/tourState";
 import { takeWrappedAutoOpen } from "../data/wrappedAuto";
@@ -63,6 +63,7 @@ export default function Layout() {
           <span>Scorecard</span>
         </Link>
         <div className="top-actions">
+          {pathname.includes("/play/") && <PlayingNowChip />}
           <WhoAmI />
           <SettingsMenu onShowTour={() => setTourOpen(true)} />
         </div>

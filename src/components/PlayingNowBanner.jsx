@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { subscribeToInProgressSessions } from "../data/gameSessions";
 import { subscribeToPlayers } from "../data/players";
 import { GAME_LABELS } from "../data/stats";
-import { activeSessions, namesLine } from "../data/playingNow";
+import { activeSessions, namesLine, peopleCount } from "../data/playingNow";
 import { REACTIONS, sendReaction } from "../data/reactions";
 import { shortName } from "../data/playerNames";
 import { useWhoamiId } from "../data/whoami";
@@ -53,11 +53,18 @@ function PlayingNow({ variant }) {
   // popup with every reaction. It never takes over the scoreboard.
   if (onPlayScreen) {
     const shown = allRows.slice(0, 3);
+    const people = peopleCount(allRows);
     return (
       <div className="pn-chip-row">
-        <button type="button" className="pn-chip" aria-expanded={chipOpen} onClick={() => setChipOpen((o) => !o)}>
-          <span className="pn-live" aria-hidden="true" />
-          {allRows.length} playing
+        <button
+          type="button"
+          className="pn-icon"
+          aria-expanded={chipOpen}
+          aria-label={`${people} ${people === 1 ? "person" : "people"} playing. Cheer them on`}
+          onClick={() => setChipOpen((o) => !o)}
+        >
+          <span aria-hidden="true">👥</span>
+          <span className="pn-badge" aria-hidden="true">{people}</span>
         </button>
         {chipOpen && (
           <>
@@ -172,7 +179,7 @@ export default function PlayingNowBanner() {
   return <PlayingNow variant="banner" />;
 }
 
-// The small "N playing" chip, shown in a game screen's header (PlayHeader).
+// The round "people playing" icon in the top bar, shown on game screens only.
 export function PlayingNowChip() {
   return <PlayingNow variant="chip" />;
 }

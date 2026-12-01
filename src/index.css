@@ -1625,3 +1625,24 @@ body { font-size: 16px; line-height: 1.4; }
 @media (max-width: 340px) {
   [data-screen="play"] form > .btn-row:last-child > .btn { font-size: 14px; padding: 8px 6px; }
 }
+
+/* "People playing" icon in the top bar (game screens only): round like the other
+   two icons, green dot + count. The popup hangs from the top bar. */
+.pn-chip-row { position: static; display: block; margin: 0; }
+.pn-icon {
+  position: relative; width: 44px; height: 44px; padding: 0; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, 0.06); border: 2px solid rgba(243, 246, 255, 0.35);
+  font-size: 19px; line-height: 1; cursor: pointer;
+}
+.pn-badge {
+  position: absolute; top: -5px; right: -5px; min-width: 20px; height: 20px; padding: 0 5px;
+  border-radius: 99px; background: #2fd27a; color: #0b2a18; border: 2px solid var(--felt);
+  font: 800 13px/16px var(--font-body, inherit); text-align: center; box-sizing: border-box;
+}
+.top-bar .pn-pop {
+  top: calc(100% + 8px);
+  right: max(12px, calc((100% - var(--page-max)) / 2 + 12px));
+  width: min(360px, calc(100% - 24px));
+  max-height: calc(100dvh - 150px); overflow-y: auto;
+}
