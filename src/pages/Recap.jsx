@@ -2,6 +2,9 @@ import { useEffect, useMemo, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import confetti from "canvas-confetti";
 import { playFanfare } from "../data/fanfare";
+import WinnerReveal from "../components/WinnerReveal";
+import { haptic } from "../data/haptics";
+import { motionEnabled } from "../data/preferences";
 import { subscribeToSession, rematchSession } from "../data/gameSessions";
 import { subscribeToPlayers } from "../data/players";
 import { subscribeToCompletedSessions } from "../data/gameSessions";
@@ -71,6 +74,7 @@ export default function Recap() {
   const [cardBusy, setCardBusy] = useState(false);
   const [shareResult, setShareResult] = useState(null);
   const [badgesOpen, setBadgesOpen] = useState(false);
+  const [revealOpen, setRevealOpen] = useState(false);
 
   useEffect(() => subscribeToSession(sessionId, setSession), [sessionId]);
   useEffect(() => subscribeToPlayers(setPlayers), []);
@@ -83,16 +87,32 @@ export default function Recap() {
   useEffect(() => {
     if (fired || !session || session.status !== "completed") return;
     setFired(true);
-    // The winner's own fanfare, only for a game that just finished (not when
-    // someone reopens an old recap).
+    // The winner reveal (with that player's own fanfare) plays once per device,
+    // and only for a game that just finished, not when someone reopens an old recap.
     const doneAt = session.completedAt?.toDate?.();
-    if (!doneAt || Date.now() - doneAt.getTime() < 2 * 60 * 1000) playFanfare(session.winnerIds?.[0]);
+    const fresh = !doneAt || Date.now() - doneAt.getTime() < 2 * 60 * 1000;
+    const revealKey = `scorecard:win-reveal:${sessionId}`;
+    let reveal = false;
+    if (fresh) {
+      try {
+        reveal = !localStorage.getItem(revealKey);
+        localStorage.setItem(revealKey, "1");
+      } catch {
+        reveal = true;
+      }
+    }
+    if (reveal && (session.winnerIds || []).length) {
+      setRevealOpen(true);
+      playFanfare(session.winnerIds[0]);
+      haptic("success");
+    }
     // canvas-confetti draws straight to <canvas>, so these need literal hex —
     // CSS custom properties don't resolve outside the DOM/CSSOM. Keep in
     // sync with the --gold/--wood/--red-suit/--cream tokens (Arcade Pop values) below by hand.
-    confetti({ particleCount: 120, spread: 80, origin: { y: 0.5 }, colors: ["#ffd23f", "#2b4aa8", "#ff4d6d", "#f3f6ff"] });
+    if (!motionEnabled()) return undefined;
+    confetti({ particleCount: 120, spread: 80, origin: { y: 0.5 }, zIndex: 9999, colors: ["#ffd23f", "#2b4aa8", "#ff4d6d", "#f3f6ff"] });
     const t = setTimeout(
-      () => confetti({ particleCount: 60, spread: 100, origin: { y: 0.4 }, colors: ["#ffd23f", "#2b4aa8", "#ff4d6d"] }),
+      () => confetti({ particleCount: 60, spread: 100, origin: { y: 0.4 }, zIndex: 9999, colors: ["#ffd23f", "#2b4aa8", "#ff4d6d"] }),
       300
     );
     return () => clearTimeout(t);
@@ -107,7 +127,7 @@ export default function Recap() {
   );
   const badgeCount = newBadges ? newBadges.length : 0;
   useEffect(() => {
-    if (!badgeCount) return undefined;
+    if (!badgeCount || revealOpen) return undefined; // wait for the winner reveal to close
     const seenKey = `scorecard:badges-seen:${sessionId}`;
     try {
       if (localStorage.getItem(seenKey)) return undefined;
@@ -118,7 +138,7 @@ export default function Recap() {
     if (doneAt && Date.now() - doneAt.getTime() > 30 * 60 * 1000) return undefined;
     const t = setTimeout(() => setBadgesOpen(true), 1200); // after the confetti
     return () => clearTimeout(t);
-  }, [badgeCount, sessionId]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [badgeCount, sessionId, revealOpen]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function closeBadges() {
     setBadgesOpen(false);
@@ -204,8 +224,13 @@ export default function Recap() {
     }
   }
 
+  const revealScore = !winnerOnly && winners.length === 1 ? totals[winners[0].id] ?? null : null;
+
   return (
     <div>
+      {revealOpen && (
+        <WinnerReveal winners={winners} gameLabel={gameLabel} score={revealScore} onClose={() => setRevealOpen(false)} />
+      )}
       <h1 className="page-title">
         <span className="suit red">🏆</span> {gameLabel} — Game over!
       </h1>
@@ -217,7 +242,7 @@ export default function Recap() {
           return (
             <div key={w.id} style={{ marginBottom: 10 }}>
               <p style={{ fontWeight: 700 }}>
-                <PlayerDot color={w.color} avatar={w.avatar} photo={w.photo} />
+                <PlayerDot color={w.color} avatar={w.avatar} photo={w.photo} size={32} />
                 {shortName(w)}
               </p>
               {callouts.map((c, i) => (
@@ -234,7 +259,7 @@ export default function Recap() {
           {groupBadgesByPlayer(newBadges).map(({ player, badges }) => (
             <div key={player.id} style={{ marginBottom: 10 }}>
               <p style={{ fontWeight: 700, margin: "0 0 4px" }}>
-                <PlayerDot color={player.color} avatar={player.avatar} photo={player.photo} />
+                <PlayerDot color={player.color} avatar={player.avatar} photo={player.photo} size={26} />
                 {shortName(player)}
               </p>
               {badges.map((b) => (

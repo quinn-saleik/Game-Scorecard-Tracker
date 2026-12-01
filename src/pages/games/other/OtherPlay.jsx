@@ -326,7 +326,7 @@ export default function OtherPlay() {
           <tbody>
             {session.players.map((p) => (
               <tr key={p.id}>
-                <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />{shortName(p)}</td>
+                <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={26} />{shortName(p)}</td>
                 <td className={(totals[p.id] || 0) === leaderTotal && leaderTotal != null ? "leader" : ""}>
                   {totals[p.id] || 0}
                 </td>

@@ -1,17 +1,18 @@
 // A small identity marker shown beside a player's name — never a color or
 // emoji/photo standing in for the name itself, always alongside the text.
-export default function PlayerDot({ color, avatar, photo }) {
+export default function PlayerDot({ color, avatar, photo, size = 18 }) {
+  const gap = size >= 26 ? 8 : 6;
   if (photo) {
     return (
-      <span style={{ display: "inline-flex", alignItems: "center", marginRight: 6, verticalAlign: "middle" }}>
+      <span style={{ display: "inline-flex", alignItems: "center", marginRight: gap, verticalAlign: "middle" }}>
         <img
           src={photo}
           alt=""
           aria-hidden="true"
           style={{
             display: "inline-block",
-            width: 18,
-            height: 18,
+            width: size,
+            height: size,
             borderRadius: "50%",
             objectFit: "cover",
             border: color ? `2px solid ${color}` : "1px solid rgba(0,0,0,0.15)",
@@ -28,19 +29,19 @@ export default function PlayerDot({ color, avatar, photo }) {
     // image). This is what makes color+avatar feel like a deliberate
     // combo instead of two separate, disconnected markers.
     return (
-      <span style={{ display: "inline-flex", alignItems: "center", marginRight: 6, verticalAlign: "middle" }}>
+      <span style={{ display: "inline-flex", alignItems: "center", marginRight: gap, verticalAlign: "middle" }}>
         <span
           aria-hidden="true"
           style={{
             display: "inline-flex",
             alignItems: "center",
             justifyContent: "center",
-            width: 18,
-            height: 18,
+            width: size,
+            height: size,
             borderRadius: "50%",
             background: color,
             border: "1px solid rgba(0,0,0,0.15)",
-            fontSize: 11,
+            fontSize: Math.round(size * 0.6),
             lineHeight: 1,
           }}
         >
@@ -51,7 +52,7 @@ export default function PlayerDot({ color, avatar, photo }) {
   }
 
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 4, marginRight: 6, verticalAlign: "middle" }}>
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 4, marginRight: gap, verticalAlign: "middle" }}>
       <span
         aria-hidden="true"
         style={{

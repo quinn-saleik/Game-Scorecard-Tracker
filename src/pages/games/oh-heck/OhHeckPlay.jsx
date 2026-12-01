@@ -189,7 +189,7 @@ export default function OhHeckPlay() {
                 .sort((a, b) => (totals[b.id] || 0) - (totals[a.id] || 0))
                 .map((p) => (
                   <tr key={p.id}>
-                    <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />{shortName(p)}</td>
+                    <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={26} />{shortName(p)}</td>
                     <td className={(totals[p.id] || 0) === maxTotal ? "leader" : ""}>{totals[p.id] || 0}</td>
                   </tr>
                 ))}
@@ -246,7 +246,7 @@ export default function OhHeckPlay() {
         <tbody>
           {session.players.map((p) => (
             <tr key={p.id}>
-              <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />{shortName(p)}{p.id === dealer.id ? " 🃏" : ""}</td>
+              <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={26} />{shortName(p)}{p.id === dealer.id ? " 🃏" : ""}</td>
               <td>{totals[p.id] || 0}</td>
             </tr>
           ))}
@@ -353,7 +353,7 @@ export default function OhHeckPlay() {
             <thead><tr><th>Player</th><th>Bid</th></tr></thead>
             <tbody>
               {bidOrder.map((p) => (
-                <tr key={p.id}><td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />{shortName(p)}</td><td>{bids[p.id]}</td></tr>
+                <tr key={p.id}><td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={26} />{shortName(p)}</td><td>{bids[p.id]}</td></tr>
               ))}
             </tbody>
           </table>
@@ -420,7 +420,7 @@ export default function OhHeckPlay() {
               <thead><tr><th>Player</th><th>Tricks won</th></tr></thead>
               <tbody>
                 {bidOrder.map((p) => (
-                  <tr key={p.id}><td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />{shortName(p)}</td><td>{results[p.id]?.tricksWon ?? 0}</td></tr>
+                  <tr key={p.id}><td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={26} />{shortName(p)}</td><td>{results[p.id]?.tricksWon ?? 0}</td></tr>
                 ))}
               </tbody>
             </table>

@@ -8,11 +8,14 @@ import {
   restoreSession,
   deleteSession,
 } from "../data/gameSessions";
-import { computePlayerStats, computeGameStats, gameGroupLabel } from "../data/stats";
+import { computePlayerStats, computeGameStats, gameGroupLabel, MIN_GAMES_FOR_RATING } from "../data/stats";
 import { subscribeToCustomGames } from "../data/customGames";
 import { useVisiblePlayers, useInScope, useSessionFilter } from "../data/favoriteVisibility";
 import ScopeToggle from "../components/ScopeToggle";
 import WeightedWinBadge from "../components/WeightedWinBadge";
+import FormDots from "../components/FormDots";
+import { recentForm } from "../data/form";
+import { sortRows, defaultDir } from "../data/tableSort";
 import RivalryCard from "../components/RivalryCard";
 import { useWhoamiId } from "../data/whoami";
 import PlayerDot from "../components/PlayerDot";
@@ -26,6 +29,7 @@ export default function Stats() {
   const [customGames, setCustomGames] = useState([]);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState(null);
+  const [sort, setSort] = useState({ key: null, dir: "desc" });
 
   useEffect(() => {
     let playersLoaded = false;
@@ -88,6 +92,26 @@ export default function Stats() {
     if (b.playerId === whoamiId) return 1;
     return 0;
   });
+
+  // Click a column header to sort by it (again to flip); the default order is wins.
+  const COLUMN_VALUE = {
+    name: (p) => shortName(p),
+    played: (p) => p.gamesPlayed,
+    winPct: (p) => (p.gamesPlayed ? p.winPct : null),
+    weighted: (p) => (p.gamesPlayed >= MIN_GAMES_FOR_RATING ? p.weightedWinPct : null),
+    most: (p) => (p.gamesPlayed ? p.favoriteGame : null),
+  };
+  const tableRows = sortRows(visiblePlayerStats, sort.key, sort.dir, COLUMN_VALUE);
+  const toggleSort = (key) =>
+    setSort((cur) => (cur.key === key ? { key, dir: cur.dir === "asc" ? "desc" : "asc" } : { key, dir: defaultDir(key) }));
+  const SortTh = ({ k, children }) => (
+    <th aria-sort={sort.key === k ? (sort.dir === "asc" ? "ascending" : "descending") : "none"}>
+      <button type="button" className="th-sort" onClick={() => toggleSort(k)}>
+        {children}
+        <span className="th-arrow" aria-hidden="true">{sort.key === k ? (sort.dir === "asc" ? "▲" : "▼") : ""}</span>
+      </button>
+    </th>
+  );
 
   async function handleDelete(session) {
     const label = gameGroupLabel(session);
@@ -225,20 +249,21 @@ export default function Stats() {
               <table className="score-table tight">
                 <thead>
                   <tr>
-                    <th>Player</th>
-                    <th>Played</th>
-                    <th>Win %</th>
-                    <th>Weighted %</th>
-                    <th>Most played</th>
+                    <SortTh k="name">Player</SortTh>
+                    <SortTh k="played">Played</SortTh>
+                    <SortTh k="winPct">Win %</SortTh>
+                    <SortTh k="weighted">Weighted %</SortTh>
+                    <SortTh k="most">Most played</SortTh>
                   </tr>
                 </thead>
                 <tbody>
-                  {visiblePlayerStats.map((p) => (
+                  {tableRows.map((p) => (
                     <tr key={p.playerId}>
                       <td>
                         <Link to={`/players/${p.playerId}`} style={{ color: "var(--text-on-surface)", fontWeight: 600 }}>
-                          <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />{shortName(p)}
+                          <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={28} />{shortName(p)}
                         </Link>
+                        <FormDots results={recentForm(p.playerId, scopedSessions)} />
                       </td>
                       <td>
                         {p.gamesPlayed}

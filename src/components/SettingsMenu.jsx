@@ -37,7 +37,7 @@ export default function SettingsMenu() {
               position: "absolute",
               right: 0,
               top: "calc(100% + 8px)",
-              width: 220,
+              width: 240,
               zIndex: 21,
               margin: 0,
             }}
@@ -68,6 +68,27 @@ export default function SettingsMenu() {
                   {label}
                 </span>
               ))}
+            </div>
+            <p style={{ fontSize: 12, color: "var(--muted)", margin: "12px 0 6px" }}>Feel</p>
+            <div className="chip-row">
+              <span
+                className={`player-chip ${prefs.motion ? "selected" : ""}`}
+                onClick={() => update({ motion: !prefs.motion })}
+                style={{ padding: "6px 12px", fontSize: 13 }}
+                role="switch"
+                aria-checked={prefs.motion}
+              >
+                ✨ Animations {prefs.motion ? "on" : "off"}
+              </span>
+              <span
+                className={`player-chip ${prefs.haptics ? "selected" : ""}`}
+                onClick={() => update({ haptics: !prefs.haptics })}
+                style={{ padding: "6px 12px", fontSize: 13 }}
+                role="switch"
+                aria-checked={prefs.haptics}
+              >
+                📳 Vibration {prefs.haptics ? "on" : "off"}
+              </span>
             </div>
           </div>
         </>

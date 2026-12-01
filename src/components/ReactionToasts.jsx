@@ -5,6 +5,7 @@ import { subscribeToNewReactions, shouldShowReaction, reactionText, reactionEmoj
 import { subscribeToPlayers } from "../data/players";
 import { useWhoamiId } from "../data/whoami";
 import { shortName } from "../data/playerNames";
+import { motionEnabled } from "../data/preferences";
 
 const SHOW_MS = 6500;
 const MAX_VISIBLE = 3;
@@ -43,7 +44,7 @@ export default function ReactionToasts() {
         const { whoamiId: me, pathname: path } = live.current;
         if (!shouldShowReaction(r, me, path)) return;
         setToasts((list) => [...list.slice(-(MAX_VISIBLE - 1)), r]);
-        if (r.type === "celebrate") {
+        if (r.type === "celebrate" && motionEnabled()) {
           confetti({ particleCount: 110, spread: 85, origin: { y: 0.25 }, colors: ["#ffd23f", "#2b4aa8", "#ff4d6d", "#f3f6ff"] });
         }
         setTimeout(() => setToasts((list) => list.filter((t) => t.id !== r.id)), SHOW_MS);

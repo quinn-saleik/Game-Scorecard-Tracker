@@ -87,7 +87,7 @@ html.dark {
   --surface-muted: #9fb0e0;
   --surface-divider: #2a3d7a;
   --surface-border: #4a62b0;
-  --surface-ghost: #6f86cf;
+  --surface-ghost: #8aa0e6;
   --par-good: #5fd08e;
   --red-suit: #ff6b86;
   --outline: #02050f;
@@ -1377,3 +1377,113 @@ html.text-xl .top-bar.has-wrapped .brand span { display: none; }
 .ce-who { color: var(--muted); text-align: right; flex: none; max-width: 45%; }
 .challenge-contrib { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 10px 0 0; font-size: 13px; }
 .cc-chip { white-space: nowrap; }
+
+/* ---- Micro-motion (Settings > Feel > Animations turns these off) ---- */
+/* Opacity only, and no lingering fill: a transform animation (even one that has finished with fill-mode forwards) makes the page a containing block for position: fixed children, which would misplace every popup and the TV-mode overlay. */
+.page-fade { animation: page-in 0.18s ease backwards; }
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+.game-grid > * { animation: tile-in 0.26s ease backwards; }
+@keyframes tile-in { from { opacity: 0; transform: translateY(8px) scale(0.97); } to { opacity: 1; transform: none; } }
+.game-grid > :nth-child(1) { animation-delay: 0ms; }
+.game-grid > :nth-child(2) { animation-delay: 28ms; }
+.game-grid > :nth-child(3) { animation-delay: 56ms; }
+.game-grid > :nth-child(4) { animation-delay: 84ms; }
+.game-grid > :nth-child(5) { animation-delay: 112ms; }
+.game-grid > :nth-child(6) { animation-delay: 140ms; }
+.game-grid > :nth-child(7) { animation-delay: 168ms; }
+.game-grid > :nth-child(8) { animation-delay: 196ms; }
+.game-grid > :nth-child(9) { animation-delay: 224ms; }
+.game-grid > :nth-child(10) { animation-delay: 252ms; }
+.game-grid > :nth-child(11) { animation-delay: 280ms; }
+.game-grid > :nth-child(12) { animation-delay: 308ms; }
+.game-tile:active { transform: scale(0.97); }
+.tile-star { transition: transform 0.15s ease; }
+.tile-star:active { transform: scale(1.35); }
+.tile-star.on { animation: star-pop 0.3s ease; }
+@keyframes star-pop { 0% { transform: scale(0.6); } 60% { transform: scale(1.3); } 100% { transform: scale(1); } }
+.num-bump { animation: num-bump 0.4s ease; }
+@keyframes num-bump { 0% { transform: translateY(0); opacity: 0.35; } 35% { transform: translateY(-4px); opacity: 1; } 100% { transform: none; opacity: 1; } }
+html.no-motion *, html.no-motion *::before, html.no-motion *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Home strip: challenge first, What's new folded in (components/HomeStrip.jsx) */
+.home-strip { padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.home-strip a { color: var(--text-on-surface); text-decoration: none; }
+.hs-only { flex-direction: row; align-items: center; gap: 10px; }
+.hs-row { display: flex; align-items: center; gap: 10px; }
+.hs-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; }
+.hs-new { position: relative; flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--border-soft); font-size: 16px; }
+.hs-dot { position: absolute; top: 1px; right: 1px; width: 9px; height: 9px; border-radius: 50%; background: var(--danger); }
+.home-strip .hs-sub { font-size: 13px; color: var(--muted); padding-top: 6px; border-top: 1px solid var(--divider); }
+.hs-badge { background: var(--danger); color: #fff; border-radius: 99px; font-size: 11px; font-weight: 700; padding: 2px 8px; letter-spacing: 0.05em; }
+
+/* Ongoing games dropdown on Home */
+.od-mine { margin-left: 8px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.od-h { margin: 12px 0 0; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.pn-faces { display: inline-flex; align-items: center; }
+.pn-faces > span { margin-right: -6px !important; }
+.pn-faces { padding-right: 6px; }
+
+/* Stats: sortable headers + form dots */
+.th-sort { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; text-align: left; }
+.th-arrow { font-size: 9px; min-width: 9px; }
+.form-dots { display: flex; gap: 3px; align-items: center; margin-top: 4px; }
+.form-dots > span { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.fd-win { background: var(--gold); border: 1.5px solid var(--outline); }
+.fd-no { border: 1.5px solid var(--muted); opacity: 0.7; }
+
+/* Winner reveal (components/WinnerReveal.jsx) */
+.winner-reveal {
+  position: fixed; inset: 0; z-index: 9500;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  padding: 24px; text-align: center; cursor: pointer; overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #1c2f6d, #0a1330 70%);
+  color: #f3f6ff; font-family: var(--font-display);
+  animation: wv-bg 0.25s ease both;
+}
+.wv-glow { position: absolute; width: 360px; height: 360px; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -62%); background: radial-gradient(circle, rgba(255, 210, 63, 0.32), transparent 68%); animation: wv-pulse 2.4s ease-in-out infinite; pointer-events: none; }
+.wv-kicker { position: relative; margin: 0; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: #a9b6df; }
+.wv-avatars { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: 26px; }
+.wv-avatar { position: relative; animation: wv-pop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.wv-crown { position: absolute; top: -34px; left: 50%; font-size: 38px; transform: translateX(-50%) rotate(-10deg); animation: wv-crown 0.5s 0.35s ease both; }
+.wv-name { position: relative; margin: 0; font-size: clamp(30px, 9vw, 54px); line-height: 1.1; color: var(--gold); text-wrap: balance; animation: wv-up 0.5s 0.3s ease both; }
+.wv-score { position: relative; margin: 0; font-size: 18px; color: #a9b6df; animation: wv-up 0.5s 0.45s ease both; }
+.wv-go { position: relative; margin-top: 8px; animation: wv-up 0.5s 0.6s ease both; }
+@keyframes wv-bg { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wv-pop { from { opacity: 0; transform: scale(0.3) rotate(-8deg); } to { opacity: 1; transform: none; } }
+@keyframes wv-crown { from { opacity: 0; transform: translate(-50%, -24px) rotate(-30deg); } to { opacity: 1; transform: translateX(-50%) rotate(-10deg); } }
+@keyframes wv-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes wv-pulse { 0%, 100% { opacity: 0.7; transform: translate(-50%, -62%) scale(1); } 50% { opacity: 1; transform: translate(-50%, -62%) scale(1.08); } }
+
+/* Redo prompt after an undo (components/RedoWatcher.jsx) */
+.redo-pill {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  top: calc(58px + env(safe-area-inset-top)); z-index: 8000;
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 8px 6px 14px; border-radius: 99px;
+  background: var(--felt); color: var(--cream);
+  border: 2px solid var(--gold); box-shadow: 3px 3px 0 var(--outline);
+  font-size: 14px; font-weight: 600; white-space: nowrap;
+  animation: rt-in 0.25s ease both;
+}
+.redo-pill .btn.small { min-height: 32px; padding: 4px 12px; }
+.rp-x { font: inherit; font-size: 18px; color: var(--on-cover-muted); background: none; border: 0; cursor: pointer; padding: 0 6px; }
+
+/* Game screens: keep the action row (Save round / Undo) pinned just above the
+   bottom nav while the player boxes scroll. The card normally clips overflow,
+   which would break "sticky", so cards holding a form let it show. */
+[data-screen="play"] .card-surface:has(> form) { overflow: visible; }
+[data-screen="play"] form > .btn-row:last-child {
+  position: sticky;
+  bottom: calc(88px + env(safe-area-inset-bottom));
+  z-index: 5;
+  margin-top: 12px;
+  padding: 10px 0 4px;
+  background: var(--card-white);
+  border-top: 1px solid var(--divider);
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+[data-screen="play"] form > .btn-row:last-child > .btn { flex: 1; min-width: 0; min-height: 44px; padding: 8px 10px; font-size: 15px; white-space: nowrap; }

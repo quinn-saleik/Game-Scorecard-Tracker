@@ -161,7 +161,7 @@ export default function Phase10Play() {
             const done = doneCounts[p.id];
             return (
               <tr key={p.id}>
-                <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />{shortName(p)}{!pendingFinish && p.id === dealer.id ? " 🃏" : ""}</td>
+                <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={26} />{shortName(p)}{!pendingFinish && p.id === dealer.id ? " 🃏" : ""}</td>
                 <td>{done >= TOTAL_PHASES ? "✅ Done" : `${done + 1} of ${TOTAL_PHASES}`}</td>
                 <td className={(totals[p.id] ?? 0) === lowestTotal ? "leader" : ""}>{totals[p.id] ?? 0}</td>
               </tr>
@@ -284,7 +284,7 @@ export default function Phase10Play() {
                 const pts = Number(pointsInput[p.id]) || 0;
                 return (
                   <tr key={p.id}>
-                    <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />{shortName(p)}</td>
+                    <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={26} />{shortName(p)}</td>
                     <td>{completedPicks[p.id] ? "✅ Completed" : "—"}</td>
                     <td>{pts}</td>
                   </tr>

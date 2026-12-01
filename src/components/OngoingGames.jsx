@@ -100,7 +100,7 @@ export default function OngoingGames({ gameType, customName }) {
               {ranked.map((p, i) => (
                 <span key={p.id}>
                   {i > 0 && "  •  "}
-                  <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />{shortName(p)}{session.config?.winnerOnly ? "" : `: ${totals[p.id] ?? 0}`}
+                  <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={24} />{shortName(p)}{session.config?.winnerOnly ? "" : `: ${totals[p.id] ?? 0}`}
                 </span>
               ))}
             </p>
@@ -123,20 +123,25 @@ export default function OngoingGames({ gameType, customName }) {
         );
   };
 
+  if (homeView) {
+    return (
+      <details className="card-surface more-ongoing">
+        <summary>
+          🎲 Ongoing games ({filtered.length})
+          {mine.length > 0 && <span className="od-mine">{mine.length} yours</span>}
+        </summary>
+        {mine.length > 0 && <p className="od-h">Your games</p>}
+        {mine.map(renderSession)}
+        {others.length > 0 && <p className="od-h">Everyone's games</p>}
+        {others.map(renderSession)}
+      </details>
+    );
+  }
+
   return (
-    <>
-      {mine.length > 0 && (
-        <div className="card-surface">
-          <h2>{homeView ? `Your ongoing game${mine.length > 1 ? "s" : ""}` : `Ongoing game${mine.length > 1 ? "s" : ""}`}</h2>
-          {mine.map(renderSession)}
-        </div>
-      )}
-      {others.length > 0 && (
-        <details className="card-surface more-ongoing">
-          <summary>Everyone's ongoing games ({others.length})</summary>
-          {others.map(renderSession)}
-        </details>
-      )}
-    </>
+    <div className="card-surface">
+      <h2>Ongoing game{mine.length > 1 ? "s" : ""}</h2>
+      {mine.map(renderSession)}
+    </div>
   );
 }

@@ -1,13 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import OngoingGames from "../components/OngoingGames";
-import { ChallengeLine } from "../components/ChallengeCard";
+import HomeStrip from "../components/HomeStrip";
 import { subscribeToCustomGames, slugifyGameName } from "../data/customGames";
 import { subscribeToPlayers, setPlayerFavoriteGames } from "../data/players";
 import { useWhoamiId } from "../data/whoami";
 import { subscribeToCompletedSessions } from "../data/gameSessions";
 import FeedbackPopup from "../components/FeedbackPopup";
-import { CHANGELOG, hasUnseenChangelog } from "../data/changelog";
 import { resolveFavoriteKeys, splitByFavorites, toggleFavoriteKey } from "../data/gameFavorites";
 
 // Starred games for a device nobody has signed in on.
@@ -208,20 +207,7 @@ export default function Home() {
         </div>
       )}
       <OngoingGames />
-      <Link
-        to="/whats-new"
-        className="card-surface"
-        style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", color: "var(--text-on-surface)", padding: "10px 14px" }}
-      >
-        <span aria-hidden="true">✨</span>
-        <span style={{ flex: 1, fontSize: 14 }}>
-          <strong>What's new:</strong> {CHANGELOG[0].summary}
-        </span>
-        {hasUnseenChangelog() && (
-          <span style={{ background: "var(--danger)", color: "#fff", borderRadius: 99, fontSize: 11, fontWeight: 700, padding: "2px 8px", letterSpacing: "0.05em" }}>NEW</span>
-        )}
-      </Link>
-      <ChallengeLine sessions={completedSessions} />
+      <HomeStrip sessions={completedSessions} />
       <div className="game-grid">
         {/* Starred games, your most-played first. Includes the built-in games
             and any custom ones someone's made, saved so everyone sees the

@@ -6,6 +6,7 @@ import { activeSessions, namesLine } from "../data/playingNow";
 import { REACTIONS, sendReaction } from "../data/reactions";
 import { shortName } from "../data/playerNames";
 import { useWhoamiId } from "../data/whoami";
+import PlayerDot from "./PlayerDot";
 
 const MAX_ROWS = 2;
 
@@ -59,7 +60,11 @@ export default function PlayingNowBanner() {
         const open = openId === s.id;
         return (
           <div key={s.id} className="card-surface pn-row">
-            <span aria-hidden="true">🎲</span>
+            <span className="pn-faces" aria-hidden="true">
+              {(s.players || []).slice(0, 3).map((p) => (
+                <PlayerDot key={p.id} color={p.color} avatar={p.avatar} photo={p.photo} size={26} />
+              ))}
+            </span>
             <span className="pn-text">
               <strong>{names}</strong> {(s.players || []).length > 1 ? "are" : "is"} playing {gameName(s)}
             </span>

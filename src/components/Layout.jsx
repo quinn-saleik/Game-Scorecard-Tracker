@@ -11,6 +11,9 @@ import { hasSeenTour } from "../data/tourState";
 import { takeWrappedAutoOpen } from "../data/wrappedAuto";
 import { wrappedYear } from "../data/wrappedGate";
 import { logAppOpen, logPageView } from "../data/usageLog";
+import { installMicroMotion } from "../data/microMotion";
+import { installPlayAssist } from "../data/playAssist";
+import RedoWatcher from "./RedoWatcher";
 
 export default function Layout() {
   // Lazy initializer (not an effect) so it auto-opens once per device on
@@ -33,6 +36,12 @@ export default function Layout() {
   // Private usage log (data/usageLog.js): one app_open per launch, one page_view per screen.
   useEffect(() => {
     logAppOpen();
+    const offMotion = installMicroMotion();
+    const offAssist = installPlayAssist();
+    return () => {
+      offMotion();
+      offAssist();
+    };
   }, []);
   useEffect(() => {
     logPageView(pathname);
@@ -82,13 +91,16 @@ export default function Layout() {
       {tourOpen && <FirstRunTour onClose={() => setTourOpen(false)} />}
       <TvFinishWatcher />
       <ReactionToasts />
-      <main className="app-main">
+      <RedoWatcher />
+      <main className="app-main" data-screen={pathname.includes("/play/") ? "play" : undefined}>
         <PlayingNowBanner />
         {/* Every route except Home is code-split (see App.jsx) — this
             fallback covers the brief gap while a game's chunk downloads.
             Top bar and nav stay put so it doesn't feel like a full reload. */}
         <Suspense fallback={<p className="empty-state">Loading…</p>}>
-          <Outlet />
+          <div key={pathname} className="page-fade">
+            <Outlet />
+          </div>
         </Suspense>
       </main>
       <nav className="nav-bar">

@@ -58,7 +58,7 @@ export default function RivalryCard({ players, sessions, defaultA }) {
         <>
           <div className="rivalry-score">
             <div className={`rivalry-side ${r.lead === "a" ? "lead" : ""}`}>
-              <PlayerDot color={a.color} avatar={a.avatar} photo={a.photo} />
+              <PlayerDot color={a.color} avatar={a.avatar} photo={a.photo} size={28} />
               <span className="rivalry-name">{nameA}</span>
               <span className="rivalry-num">{r.a}</span>
               <span className="rivalry-cap">wins</span>
@@ -68,7 +68,7 @@ export default function RivalryCard({ players, sessions, defaultA }) {
               <span className="rivalry-cap">won together</span>
             </div>
             <div className={`rivalry-side ${r.lead === "b" ? "lead" : ""}`}>
-              <PlayerDot color={b.color} avatar={b.avatar} photo={b.photo} />
+              <PlayerDot color={b.color} avatar={b.avatar} photo={b.photo} size={28} />
               <span className="rivalry-name">{nameB}</span>
               <span className="rivalry-num">{r.b}</span>
               <span className="rivalry-cap">wins</span>

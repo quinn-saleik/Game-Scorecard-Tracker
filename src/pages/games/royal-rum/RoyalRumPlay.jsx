@@ -156,7 +156,7 @@ export default function RoyalRumPlay() {
             const done = checklists[p.id];
             return (
               <tr key={p.id}>
-                <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />{shortName(p)}</td>
+                <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={26} />{shortName(p)}</td>
                 <td style={{ fontSize: 13, letterSpacing: 1 }}>
                   {GOALS.map((g) => (
                     <span key={g} style={{ opacity: done.has(g) ? 1 : 0.3, marginRight: 4 }}>
@@ -298,7 +298,7 @@ export default function RoyalRumPlay() {
                 const pts = Number(pointsInput[p.id]) || 0;
                 return (
                   <tr key={p.id}>
-                    <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />{shortName(p)}</td>
+                    <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={26} />{shortName(p)}</td>
                     <td>{g ? `✅ ${g}` : "—"}</td>
                     <td>{pts}</td>
                   </tr>

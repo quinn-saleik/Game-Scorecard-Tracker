@@ -469,7 +469,7 @@ export default function PartnerPlay() {
               )}
               {othersPlayers.map((p) => (
                 <tr key={p.id}>
-                  <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />{shortName(p)}</td>
+                  <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={26} />{shortName(p)}</td>
                   <td>—</td>
                   <td>{othersVal >= 0 ? `+${othersVal}` : othersVal}</td>
                 </tr>

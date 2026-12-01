@@ -28,7 +28,7 @@ const tiedEach = (players) => (players.length > 1 ? " each" : "");
 function PlayerLink({ player }) {
   return (
     <Link to={`/players/${player.id}`} style={{ color: "var(--text-on-surface)", fontWeight: 600 }}>
-      <PlayerDot color={player.color} avatar={player.avatar} photo={player.photo} />
+      <PlayerDot color={player.color} avatar={player.avatar} photo={player.photo} size={26} />
       {shortName(player)}
     </Link>
   );

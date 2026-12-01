@@ -74,7 +74,7 @@ export default function ChallengeCard({ sessions, players = [] }) {
                 if (!p) return null;
                 return (
                   <span key={x.playerId} className="cc-chip">
-                    <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />
+                    <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={24} />
                     {shortName(p)} <strong>{x.count}</strong>
                   </span>
                 );

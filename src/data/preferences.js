@@ -21,6 +21,10 @@ export function getPreferences() {
   return {
     theme: stored.theme === "dark" ? "dark" : "light",
     textSize: TEXT_SIZES.includes(stored.textSize) ? stored.textSize : "normal",
+    // Feel: small animations and (where the phone supports it) vibration.
+    // On unless someone turned them off.
+    motion: stored.motion !== false,
+    haptics: stored.haptics !== false,
   };
 }
 
@@ -39,7 +43,20 @@ export function savePreferences(prefs) {
 export function applyPreferences(prefs) {
   const html = document.documentElement;
   html.classList.toggle("dark", prefs.theme === "dark");
+  html.classList.toggle("no-motion", prefs.motion === false);
   html.classList.remove("text-lg", "text-xl");
   if (prefs.textSize === "large") html.classList.add("text-lg");
   if (prefs.textSize === "xlarge") html.classList.add("text-xl");
+}
+
+// Is the app allowed to animate (the setting, and the phone's own reduce-motion)?
+// For JS-driven effects like confetti; CSS animations check the same two things.
+export function motionEnabled() {
+  try {
+    if (getPreferences().motion === false) return false;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  } catch {
+    // fall through: animate
+  }
+  return true;
 }
