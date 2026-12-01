@@ -3,6 +3,7 @@ import { subscribeToPlayers } from "../data/players";
 import { subscribeToCompletedSessions } from "../data/gameSessions";
 import { computeAchievements } from "../data/stats";
 import { shortName } from "../data/playerNames";
+import SkeletonPage from "../components/Skeleton";
 
 // Unlinked admin view (#/badges-audit): every achievement, who has earned it,
 // and which ones nobody has. Handy for deciding which badges to keep, tune or
@@ -34,7 +35,7 @@ export default function BadgeAudit() {
     return [...byBadge.values()];
   }, [players, sessions]);
 
-  if (!rows) return <p className="empty-state">Loading…</p>;
+  if (!rows) return <SkeletonPage />;
 
   const nobody = rows.filter((r) => r.earnedBy.length === 0);
   const some = rows.filter((r) => r.earnedBy.length > 0).sort((a, b) => a.earnedBy.length - b.earnedBy.length);

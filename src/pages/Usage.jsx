@@ -4,6 +4,7 @@ import { subscribeToPlayers } from "../data/players";
 import { summarizeUsage } from "../data/usageSummary";
 import { formatLastPlayed } from "../data/format";
 import { useIsOwner } from "../data/useIsOwner";
+import SkeletonPage from "../components/Skeleton";
 
 // Who opens the app and what they use. Owner only: reached from the Me tab.
 export default function Usage() {
@@ -16,7 +17,7 @@ export default function Usage() {
 
   const s = useMemo(() => (events ? summarizeUsage(events, players) : null), [events, players]);
 
-  if (owner === undefined) return <p className="empty-state">Loading…</p>;
+  if (owner === undefined) return <SkeletonPage />;
   if (!owner) return <p className="empty-state">This page is only for the app owner.</p>;
 
   return (
@@ -25,7 +26,7 @@ export default function Usage() {
         <span className="suit black">📈</span> Usage
       </h1>
 
-      {events === undefined && <p className="empty-state">Loading…</p>}
+      {events === undefined && <SkeletonPage />}
       {events === null && (
         <div className="card-surface">
           <p className="empty-state">Couldn't read the usage log. The Firestore rules for scorecard_usage need to allow reads.</p>

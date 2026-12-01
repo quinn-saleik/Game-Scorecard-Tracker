@@ -8,6 +8,7 @@ import { computePlayerDetail, computeAchievements, MIN_GAMES_FOR_RATING } from "
 import { formatLastPlayed } from "../data/format";
 import PlayerDot from "../components/PlayerDot";
 import WeightedWinBadge from "../components/WeightedWinBadge";
+import SkeletonPage from "../components/Skeleton";
 
 export default function PlayerDetail() {
   const { playerId } = useParams();
@@ -26,7 +27,7 @@ export default function PlayerDetail() {
     return () => { unsub1(); unsub2(); unsub3(); };
   }, []);
 
-  if (loading) return <p className="empty-state">Loading…</p>;
+  if (loading) return <SkeletonPage />;
 
   const detail = computePlayerDetail(playerId, players, sessions, customGames);
   const badges = computeAchievements(playerId, players, sessions);

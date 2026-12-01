@@ -10,6 +10,7 @@ import { shortName } from "../../../data/playerNames";
 import RoundHistory from "../../../components/RoundHistory";
 import TvMode from "../../../components/TvMode";
 import { recomputeTotals } from "../../../data/rounds";
+import SkeletonPage from "../../../components/Skeleton";
 
 const TOTAL_POINTS = 12; // a hand is always 12 tricks/points, split between the two players
 const MIN_MADE_POINTS = 7;
@@ -53,7 +54,7 @@ export default function TwoPlayerPlay() {
     return () => clearTimeout(timer);
   }, [session?.rounds?.length]);
 
-  if (!session) return <p className="empty-state">Loading game…</p>;
+  if (!session) return <SkeletonPage />;
 
   if (session.status === "completed") {
     const winners = session.players.filter((p) => session.winnerIds.includes(p.id));

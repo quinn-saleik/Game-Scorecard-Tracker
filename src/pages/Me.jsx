@@ -30,6 +30,7 @@ import { formatLastPlayed } from "../data/format";
 import { shortName } from "../data/playerNames";
 import { wrappedYears } from "../data/wrappedGate";
 import { isOwnerPlayer, readOwnerFlag } from "../data/ownerLogic";
+import SkeletonPage from "../components/Skeleton";
 
 // One of the three big Identity tiles: tap the circle to set/change it,
 // "Remove" appears underneath once it's set. The photo tile is a <label>
@@ -82,7 +83,7 @@ export default function Me() {
     return () => { unsub1(); unsub2(); unsub3(); };
   }, []);
 
-  if (loading) return <p className="empty-state">Loading…</p>;
+  if (loading) return <SkeletonPage />;
 
   const active = players.filter((p) => p.active);
   const me = players.find((p) => p.id === whoamiId) || null;
@@ -204,7 +205,7 @@ export default function Me() {
   const favCount = (me.favoriteIds || []).filter((id) => activeIds.has(id)).length;
 
   return (
-    <div>
+    <div className="me-page">
       <h1 className="page-title">
         <PlayerDot color={me.color} avatar={me.avatar} photo={me.photo} />
         {me.name}

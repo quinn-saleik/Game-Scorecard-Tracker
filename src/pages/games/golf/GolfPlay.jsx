@@ -10,6 +10,7 @@ import { shortName } from "../../../data/playerNames";
 import RoundHistory from "../../../components/RoundHistory";
 import TvMode from "../../../components/TvMode";
 import { recomputeTotals } from "../../../data/rounds";
+import SkeletonPage from "../../../components/Skeleton";
 
 export default function GolfPlay() {
   const { sessionId } = useParams();
@@ -55,7 +56,7 @@ export default function GolfPlay() {
   }, [session?.rounds?.length]);
 
   if (!session) {
-    return <p className="empty-state">Loading game…</p>;
+    return <SkeletonPage />;
   }
 
   if (session.status === "completed") {

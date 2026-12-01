@@ -18,6 +18,7 @@ import { fileToPlayerPhoto } from "../data/photo";
 import PlayerDot from "../components/PlayerDot";
 import { formatLastPlayed } from "../data/format";
 import { shortName } from "../data/playerNames";
+import SkeletonPage from "../components/Skeleton";
 
 export default function Players() {
   const [players, setPlayers] = useState([]);
@@ -209,7 +210,7 @@ export default function Players() {
           add a photo — a photo takes over from the emoji wherever they show up in the app.
         </p>
         {loading ? (
-          <p className="empty-state">Loading…</p>
+          <SkeletonPage />
         ) : active.length === 0 ? (
           <p className="empty-state">No active players yet.</p>
         ) : (

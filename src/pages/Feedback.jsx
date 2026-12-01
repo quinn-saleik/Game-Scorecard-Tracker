@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { subscribeToFeedback, deleteFeedback } from "../data/feedback";
 import { formatLastPlayed } from "../data/format";
 import { useIsOwner } from "../data/useIsOwner";
+import SkeletonPage from "../components/Skeleton";
 
 // Owner only: reads what people typed into the feedback box on Home. Reached
 // from the Me tab (the page itself also checks, so a typed-in address does not
@@ -30,7 +31,7 @@ export default function Feedback() {
     }
   }
 
-  if (owner === undefined) return <p className="empty-state">Loading…</p>;
+  if (owner === undefined) return <SkeletonPage />;
   if (!owner) return <p className="empty-state">This page is only for the app owner.</p>;
 
   return (
@@ -41,7 +42,7 @@ export default function Feedback() {
 
       <div className="card-surface">
         {loading ? (
-          <p className="empty-state">Loading…</p>
+          <SkeletonPage />
         ) : items.length === 0 ? (
           <p className="empty-state">Nothing submitted yet.</p>
         ) : (

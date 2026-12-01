@@ -10,6 +10,7 @@ import { shortName } from "../../../data/playerNames";
 import RoundHistory from "../../../components/RoundHistory";
 import TvMode from "../../../components/TvMode";
 import { recomputeTotals } from "../../../data/rounds";
+import SkeletonPage from "../../../components/Skeleton";
 
 export default function SkipBoPlay() {
   const { sessionId } = useParams();
@@ -19,7 +20,7 @@ export default function SkipBoPlay() {
 
   useEffect(() => subscribeToSession(sessionId, setSession), [sessionId]);
 
-  if (!session) return <p className="empty-state">Loading game…</p>;
+  if (!session) return <SkeletonPage />;
 
   if (session.status === "completed") {
     return (

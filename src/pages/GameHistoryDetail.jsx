@@ -5,6 +5,7 @@ import { getInitialTotals, getRoundDelta } from "../data/rounds";
 import { gameGroupLabel } from "../data/stats";
 import PlayerDot from "../components/PlayerDot";
 import { shortName } from "../data/playerNames";
+import SkeletonPage from "../components/Skeleton";
 
 // Compare two winnerId arrays as sets — order shouldn't matter for "did
 // this actually change" (used to gate the Save button so re-picking the
@@ -56,7 +57,7 @@ export default function GameHistoryDetail() {
     }
   }, [session, notesLoaded]);
 
-  if (!session) return <p className="empty-state">Loading…</p>;
+  if (!session) return <SkeletonPage />;
 
   async function saveNotes() {
     setSavingNotes(true);

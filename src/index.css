@@ -1559,3 +1559,47 @@ body { font-size: 16px; line-height: 1.4; }
 }
 .pn-pop-tray button span { font-size: 24px; line-height: 1.1; }
 .pn-pop-sent { margin: 0; text-align: center; padding: 10px 0; }
+
+/* ---- Home: the panel under the games (What's new, feedback, finished challenge) ---- */
+.home-extras { padding: 0; margin-top: 16px; overflow: hidden; }
+.hx-row {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 8px 16px;
+  font: inherit; font-size: 14px; text-align: left; text-decoration: none; cursor: pointer;
+  color: var(--text-on-surface); background: none; border: 0; border-top: 1px solid var(--divider);
+}
+.hx-row:first-child { border-top: 0; }
+.hx-icon { flex: none; width: 22px; text-align: center; font-size: 17px; }
+.hx-text { flex: 1; min-width: 0; }
+.hx-go { flex: none; color: var(--muted); font-size: 18px; }
+.hx-row:active { background: color-mix(in srgb, var(--text-on-surface) 6%, transparent); }
+
+/* Ongoing games dropdown: slimmer when closed */
+.more-ongoing { padding: 0 var(--card-pad); margin-bottom: 10px; }
+.more-ongoing[open] { padding-bottom: 12px; }
+.more-ongoing > summary { min-height: 44px; }
+
+/* Stats: form dots sit centred under the name */
+.form-dots { justify-content: center; }
+
+/* Me tab: tighter cards, less empty space */
+.me-page .card-surface { padding: 12px 14px; margin-bottom: 10px; }
+.me-page .card-surface > h2 { margin: 0 0 8px; font-size: 18px; }
+.me-page .page-title { margin: 4px 0 10px; }
+.me-page table.score-table th, .me-page table.score-table td { padding: 5px 6px; }
+.me-page .id-tiles { align-items: flex-start; padding: 4px 0 0; gap: 6px; }
+.me-page .id-circle { max-width: 64px; }
+.me-page .id-remove { margin-top: -10px; }
+.me-page .id-remove.placeholder { min-height: 0; height: 0; padding: 0; margin: 0; }
+.me-page .ach-grid { gap: 6px; }
+
+/* Quiet loading placeholders (components/Skeleton.jsx) */
+@keyframes skel-fade { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.skel-line, .skel-title, .skel-tile {
+  background: color-mix(in srgb, var(--text-on-surface) 12%, transparent);
+  border-radius: 8px;
+  animation: skel-fade 1.6s ease-in-out infinite;
+}
+.skel-line { height: 14px; margin: 10px 0; }
+.skel-title { height: 28px; width: 46%; margin: 8px 0 18px; }
+.skel-tile { min-height: 100px; border-radius: 16px; }
+.skel .card-surface { box-shadow: none; }

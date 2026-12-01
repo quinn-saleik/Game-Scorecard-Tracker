@@ -21,6 +21,7 @@ import { useWhoamiId } from "../data/whoami";
 import PlayerDot from "../components/PlayerDot";
 import { formatLastPlayed } from "../data/format";
 import { shortName } from "../data/playerNames";
+import SkeletonPage from "../components/Skeleton";
 
 export default function Stats() {
   const [players, setPlayers] = useState([]);
@@ -191,7 +192,7 @@ export default function Stats() {
       </details>
 
       {loading ? (
-        <p className="empty-state">Loading…</p>
+        <SkeletonPage />
       ) : (
         <>
           {trashed.length > 0 && (

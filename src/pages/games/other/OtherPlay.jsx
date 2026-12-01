@@ -11,6 +11,7 @@ import RoundHistory from "../../../components/RoundHistory";
 import TvMode from "../../../components/TvMode";
 import { recomputeTotals } from "../../../data/rounds";
 import { signedValue, toggleSign, isNegative } from "../../../data/scoreInput";
+import SkeletonPage from "../../../components/Skeleton";
 
 export default function OtherPlay() {
   const { sessionId } = useParams();
@@ -27,7 +28,7 @@ export default function OtherPlay() {
   useEffect(() => subscribeToSession(sessionId, setSession), [sessionId]);
 
   if (!session) {
-    return <p className="empty-state">Loading game…</p>;
+    return <SkeletonPage />;
   }
 
   const gameName = session.config?.customName || session.gameLabel || "Other";

@@ -14,6 +14,7 @@ import { PLAY_ROUTE } from "../data/gameRoutes";
 import PlayerDot from "../components/PlayerDot";
 import { shortName } from "../data/playerNames";
 import { generateRecapCardBlob, shareOrDownloadImage } from "../data/recapCard";
+import SkeletonPage from "../components/Skeleton";
 
 // A single standout line for the share card: reuse the same "first win /
 // win streak / personal best" callouts already computed for the page
@@ -147,7 +148,7 @@ export default function Recap() {
     }
   }
 
-  if (!session) return <p className="empty-state">Loading…</p>;
+  if (!session) return <SkeletonPage />;
 
   if (session.status !== "completed") {
     // Landed here directly without finishing — send them back to the game.

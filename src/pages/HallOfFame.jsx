@@ -9,6 +9,7 @@ import ChallengeCard from "../components/ChallengeCard";
 import PlayerDot from "../components/PlayerDot";
 import { formatLastPlayed } from "../data/format";
 import { shortName } from "../data/playerNames";
+import SkeletonPage from "../components/Skeleton";
 
 function Trophy({ icon, title, empty, children }) {
   return (
@@ -75,7 +76,7 @@ export default function HallOfFame() {
   const playerInScope = useInScope(players);
 
   if (loading) {
-    return <p className="empty-state">Loading…</p>;
+    return <SkeletonPage />;
   }
 
   const scopedSessions = sessions.filter(sessionInScope);

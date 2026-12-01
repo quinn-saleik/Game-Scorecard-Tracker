@@ -25,6 +25,8 @@ export const CHANGELOG = [
       "Win celebrations now play a short fanfare, a different tune for each player.",
       "Weekly family challenge: a new shared goal every Monday, with a progress line on Home and trophies in the Hall of Fame. First one starts Nov 30.",
       "Wrapped now lives on the Me tab, and \"Tell me what you think!\" moved below the games. The guided tour is in the ⚙️ menu.",
+      "Under the games, What's new and \"Tell me what you think!\" now share one tidy panel. The ongoing-games dropdown is slimmer, the Me tab is more compact, and the dots under names on Stats are centred.",
+      "Loading screens show quiet grey placeholders instead of the word \"Loading\".",
       "Easier to read and tap: bigger text, bigger buttons, and the main button on each screen stands out from the rest.",
       "One pop-up at a time: cheers, Redo and \"is playing\" banners now take turns instead of stacking.",
       "Stats starts simple: Player, Played, Win % and Weighted %. Tap \"More columns\" for the rest, and \"Edit list\" to delete a game.",

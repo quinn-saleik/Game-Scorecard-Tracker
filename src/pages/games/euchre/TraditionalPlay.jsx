@@ -10,6 +10,7 @@ import { shortName } from "../../../data/playerNames";
 import RoundHistory from "../../../components/RoundHistory";
 import TvMode from "../../../components/TvMode";
 import { recomputeTotals } from "../../../data/rounds";
+import SkeletonPage from "../../../components/Skeleton";
 
 function TeamNames({ players }) {
   return players.map((p, i) => (
@@ -30,7 +31,7 @@ export default function TraditionalPlay() {
 
   useEffect(() => subscribeToSession(sessionId, setSession), [sessionId]);
 
-  if (!session) return <p className="empty-state">Loading game…</p>;
+  if (!session) return <SkeletonPage />;
 
   if (session.status === "completed") {
     const winners = session.players.filter((p) => session.winnerIds.includes(p.id));

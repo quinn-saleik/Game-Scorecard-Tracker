@@ -10,6 +10,7 @@ import { shortName } from "../../../data/playerNames";
 import RoundHistory from "../../../components/RoundHistory";
 import TvMode from "../../../components/TvMode";
 import { recomputeTotals } from "../../../data/rounds";
+import SkeletonPage from "../../../components/Skeleton";
 
 const NO_PARTNER = "none"; // sentinel: bidder went alone
 
@@ -82,7 +83,7 @@ export default function PartnerPlay() {
     return () => clearTimeout(timer);
   }, [session?.rounds?.length]);
 
-  if (!session) return <p className="empty-state">Loading game…</p>;
+  if (!session) return <SkeletonPage />;
 
   if (session.status === "completed") {
     const winners = session.players.filter((p) => session.winnerIds.includes(p.id));

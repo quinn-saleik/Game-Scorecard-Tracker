@@ -17,6 +17,7 @@ import OngoingGames from "../../../components/OngoingGames";
 import PlayerDot from "../../../components/PlayerDot";
 import { shortName } from "../../../data/playerNames";
 import GameInstructions from "../../../components/GameInstructions";
+import SkeletonPage from "../../../components/Skeleton";
 
 const GAME_ICONS = ["🃏", "🎲", "🎯", "🀄", "♟️", "🎳", "🧩", "🎱", "🎮", "🀫", "🤴", "👑"];
 
@@ -265,7 +266,7 @@ export default function OtherSetup() {
       </GameInstructions>
 
       {loading ? (
-        <p className="empty-state">Loading…</p>
+        <SkeletonPage />
       ) : (
         <>
           {!gameId && (

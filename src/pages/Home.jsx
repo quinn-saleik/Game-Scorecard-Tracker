@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import OngoingGames from "../components/OngoingGames";
-import { ChallengeStrip, WhatsNewStrip } from "../components/HomeStrip";
+import { ChallengeStrip, HomeExtras } from "../components/HomeStrip";
+import { SkeletonTiles } from "../components/Skeleton";
 import { subscribeToCustomGames, slugifyGameName } from "../data/customGames";
 import { subscribeToPlayers, setPlayerFavoriteGames } from "../data/players";
 import { useWhoamiId } from "../data/whoami";
@@ -51,8 +52,31 @@ export default function Home() {
   const whoamiId = useWhoamiId();
 
   useEffect(() => subscribeToCustomGames(setCustomGames), []);
-  useEffect(() => subscribeToPlayers(setPlayers), []);
-  useEffect(() => subscribeToCompletedSessions(setCompletedSessions), []);
+  // Hold the grid (as quiet placeholders) until the first data arrives, so the
+  // tiles don't jump around when favorites and play counts come in. A short
+  // timeout shows them anyway if the connection is slow.
+  const [loaded, setLoaded] = useState({ players: false, sessions: false, late: false });
+  useEffect(() => {
+    const t = setTimeout(() => setLoaded((l) => ({ ...l, late: true })), 2500);
+    return () => clearTimeout(t);
+  }, []);
+  useEffect(
+    () =>
+      subscribeToPlayers((list) => {
+        setPlayers(list);
+        setLoaded((l) => ({ ...l, players: true }));
+      }),
+    []
+  );
+  useEffect(
+    () =>
+      subscribeToCompletedSessions((list) => {
+        setCompletedSessions(list);
+        setLoaded((l) => ({ ...l, sessions: true }));
+      }),
+    []
+  );
+  const ready = (loaded.players && loaded.sessions) || loaded.late;
 
   // Most-played first. Ties (including everyone at 0 plays, e.g. right
   // after adding new games — "understanding there's no play data yet") keep
@@ -202,7 +226,10 @@ export default function Home() {
       </h1>
       <ChallengeStrip sessions={completedSessions} />
       <OngoingGames />
-      <div className="game-grid">
+      {!ready ? (
+        <SkeletonTiles />
+      ) : (
+        <div className="game-grid">
         {/* Starred games, your most-played first. Includes the built-in games
             and any custom ones someone's made, saved so everyone sees the
             same tile with the same rules. "New game" is always here. */}
@@ -213,34 +240,20 @@ export default function Home() {
             <span>New game</span>
           </Link>
         </div>
-      </div>
-      {!Array.isArray(storedFavs) && (
+        </div>
+      )}
+      {ready && !Array.isArray(storedFavs) && (
         <p className="star-hint">☆ Tap a star to pin a game up here. These are your most played to start.</p>
       )}
 
-      {moreTiles.length > 0 && (
+      {ready && moreTiles.length > 0 && (
         <details className="more-games">
           <summary>More games ({moreTiles.length})</summary>
           <div className="game-grid">{moreTiles.map(renderTile)}</div>
         </details>
       )}
 
-      <div style={{ marginTop: 16 }}>
-        <WhatsNewStrip sessions={completedSessions} />
-      </div>
-
-      <button
-        type="button"
-        className="card-surface"
-        onClick={() => setFeedbackOpen(true)}
-        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", textAlign: "left", font: "inherit", cursor: "pointer", color: "var(--text-on-surface)", padding: "10px 14px", marginTop: 0 }}
-      >
-        <span aria-hidden="true">💬</span>
-        <span style={{ flex: 1, fontSize: 14 }}>
-          <strong>Tell me what you think!</strong>
-        </span>
-        <span aria-hidden="true" style={{ color: "var(--muted)" }}>›</span>
-      </button>
+      {ready && <HomeExtras sessions={completedSessions} onFeedback={() => setFeedbackOpen(true)} />}
       {feedbackOpen && <FeedbackPopup onClose={() => setFeedbackOpen(false)} />}
     </div>
   );

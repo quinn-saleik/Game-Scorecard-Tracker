@@ -7,6 +7,7 @@ import {
 import PlayerDot from "../../../components/PlayerDot";
 import { shortName } from "../../../data/playerNames";
 import TvMode from "../../../components/TvMode";
+import SkeletonPage from "../../../components/Skeleton";
 
 export default function SecretHitlerPlay() {
   const { sessionId } = useParams();
@@ -17,7 +18,7 @@ export default function SecretHitlerPlay() {
 
   useEffect(() => subscribeToSession(sessionId, setSession), [sessionId]);
 
-  if (!session) return <p className="empty-state">Loading game…</p>;
+  if (!session) return <SkeletonPage />;
 
   if (session.status === "completed") {
     const winnerPlayers = session.players.filter((p) => session.winnerIds.includes(p.id));
