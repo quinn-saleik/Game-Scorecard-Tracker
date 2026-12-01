@@ -2,10 +2,11 @@
 // little banner with your avatar (and confetti for the party popper).
 // Stored in `scorecard_reactions`; each doc is a one-off message, read by the
 // devices currently open. Receivers only look at the last couple of minutes.
-import { collection, addDoc, onSnapshot, query, where, serverTimestamp, Timestamp } from "firebase/firestore";
+import { collection, addDoc, query, where, serverTimestamp, Timestamp } from "firebase/firestore";
 import { db, authReady } from "../firebase";
 
 import { REACTION_TYPES } from "./reactionsLogic";
+import { onSnapshotAuthed } from "./authedSnapshot";
 export * from "./reactionsLogic";
 
 export async function sendReaction(session, type, fromId, fromName) {
@@ -27,7 +28,7 @@ export async function sendReaction(session, type, fromId, fromName) {
 export function subscribeToNewReactions(callback) {
   const since = Timestamp.fromMillis(Date.now() - 2 * 60 * 1000);
   const q = query(collection(db, "scorecard_reactions"), where("createdAt", ">", since));
-  return onSnapshot(
+  return onSnapshotAuthed(
     q,
     (snap) => {
       snap.docChanges().forEach((c) => {

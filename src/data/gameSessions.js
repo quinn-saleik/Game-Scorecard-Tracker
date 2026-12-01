@@ -7,7 +7,6 @@ import {
   addDoc,
   updateDoc,
   deleteDoc,
-  onSnapshot,
   query,
   where,
   orderBy,
@@ -15,6 +14,7 @@ import {
 } from "firebase/firestore";
 import { db, authReady } from "../firebase";
 import { getInitialTotals } from "./rounds";
+import { onSnapshotAuthed } from "./authedSnapshot";
 
 const sessionsCol = collection(db, "gameSessions");
 
@@ -106,7 +106,7 @@ export async function restoreSession(sessionId) {
 }
 
 export function subscribeToSession(sessionId, callback) {
-  return onSnapshot(
+  return onSnapshotAuthed(
     doc(sessionsCol, sessionId),
     (snap) => {
       callback(snap.exists() ? { id: snap.id, ...snap.data() } : null);
@@ -129,7 +129,7 @@ export function subscribeToCompletedSessions(callback) {
     where("status", "==", "completed"),
     orderBy("completedAt", "desc")
   );
-  return onSnapshot(
+  return onSnapshotAuthed(
     q,
     (snap) => {
       callback(
@@ -157,7 +157,7 @@ export function subscribeToTrashedSessions(callback) {
     where("status", "==", "completed"),
     orderBy("completedAt", "desc")
   );
-  return onSnapshot(
+  return onSnapshotAuthed(
     q,
     (snap) => {
       const trashed = snap.docs
@@ -175,7 +175,7 @@ export function subscribeToTrashedSessions(callback) {
 
 export function subscribeToInProgressSessions(callback) {
   const q = query(sessionsCol, where("status", "==", "in_progress"));
-  return onSnapshot(
+  return onSnapshotAuthed(
     q,
     (snap) => {
       callback(snap.docs.map((d) => ({ id: d.id, ...d.data() })));

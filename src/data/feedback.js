@@ -10,13 +10,13 @@ import {
   deleteDoc,
   doc,
   getDoc,
-  onSnapshot,
   orderBy,
   query,
   serverTimestamp,
 } from "firebase/firestore";
 import { db, authReady } from "../firebase";
 import { getWhoamiId } from "./whoami";
+import { onSnapshotAuthed } from "./authedSnapshot";
 
 // Named "scorecard_notes", not "feedback" — the Firestore collection name
 // becomes part of the literal request URL
@@ -94,7 +94,7 @@ export async function deleteFeedback(id) {
 
 export function subscribeToFeedback(callback) {
   const q = query(feedbackCol, orderBy("createdAt", "desc"));
-  return onSnapshot(
+  return onSnapshotAuthed(
     q,
     (snap) => callback(snap.docs.map((d) => ({ id: d.id, ...d.data() }))),
     (err) => {

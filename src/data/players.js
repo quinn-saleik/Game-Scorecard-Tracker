@@ -12,7 +12,6 @@ import {
   setDoc,
   updateDoc,
   deleteDoc,
-  onSnapshot,
   query,
   where,
   orderBy,
@@ -21,6 +20,7 @@ import {
 } from "firebase/firestore";
 import { db, authReady } from "../firebase";
 import { getWhoamiId } from "./whoami";
+import { onSnapshotAuthed } from "./authedSnapshot";
 
 const playersCol = collection(db, "players");
 
@@ -184,7 +184,7 @@ export async function setPlayerPhoto(playerId, photo) {
 
 export function subscribeToPlayers(callback) {
   const q = query(playersCol, orderBy("name"));
-  return onSnapshot(
+  return onSnapshotAuthed(
     q,
     (snap) => {
       callback(snap.docs.map((d) => ({ id: d.id, ...d.data() })));

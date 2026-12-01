@@ -15,12 +15,12 @@ import {
   getDoc,
   setDoc,
   deleteDoc,
-  onSnapshot,
   orderBy,
   query,
   serverTimestamp,
 } from "firebase/firestore";
 import { db, authReady } from "../firebase";
+import { onSnapshotAuthed } from "./authedSnapshot";
 
 const customGamesCol = collection(db, "customGames");
 
@@ -117,7 +117,7 @@ export function withBuiltinGames(saved) {
 
 export function subscribeToCustomGames(callback) {
   const q = query(customGamesCol, orderBy("name"));
-  return onSnapshot(
+  return onSnapshotAuthed(
     q,
     (snap) => callback(withBuiltinGames(snap.docs.map((d) => ({ id: d.id, ...d.data() })))),
     (err) => {
