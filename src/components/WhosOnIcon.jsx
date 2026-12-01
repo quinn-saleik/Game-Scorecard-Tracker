@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { subscribeToInProgressSessions } from "../data/gameSessions";
 import { subscribeToPlayers } from "../data/players";
-import { subscribeToPresence } from "../data/presence";
+import { usePresenceDocs } from "../data/presence";
 import { whoIsOn, areaText } from "../data/presenceLogic";
 import { namesLine } from "../data/playingNow";
 import { GAME_LABELS } from "../data/stats";
@@ -29,14 +29,13 @@ export default function WhosOnIcon() {
   const whoamiId = useWhoamiId();
   const [sessions, setSessions] = useState([]);
   const [players, setPlayers] = useState([]);
-  const [presence, setPresence] = useState([]);
+  const presence = usePresenceDocs() || [];
   const [tick, setTick] = useState(0);
   const [open, setOpen] = useState(false);
   const [sent, setSent] = useState({}); // row key -> emoji just sent
 
   useEffect(() => subscribeToInProgressSessions(setSessions), []);
   useEffect(() => subscribeToPlayers(setPlayers), []);
-  useEffect(() => subscribeToPresence(setPresence), []);
   // People drift off after a couple of minutes, so re-check on a timer.
   useEffect(() => {
     const t = setInterval(() => setTick((n) => n + 1), 30000);

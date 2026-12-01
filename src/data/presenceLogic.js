@@ -1,13 +1,16 @@
 // Who is on the app right now, for the people icon in the top bar. Pure
 // helpers (no Firebase) so they can be unit tested; see presence.js for the
 // heartbeat that writes it. A device that is open and visible stamps its
-// player's presence doc about once a minute; anyone seen in the last 2.5
-// minutes counts as "on the app". Games with recent scoring (playingNow.js)
+// player's presence doc every couple of minutes (BEAT_MS); anyone seen within
+// PRESENCE_MS counts as "on the app". Games with recent scoring (playingNow.js)
 // count too, since the phone scoring a game may be signed in as someone else.
 import { activeSessions } from "./playingNow";
 
-export const PRESENCE_MS = 150 * 1000;
-export const BEAT_MS = 60 * 1000;
+// Firestore bills a read for every heartbeat delivered to every open device, so
+// beats are sparse: one every 2.5 min, and someone counts as online for a bit
+// over two beats (so one missed beat does not drop them).
+export const BEAT_MS = 150 * 1000;
+export const PRESENCE_MS = 330 * 1000;
 
 // A coarse "where are they" from the route. Never the exact page.
 export function areaFromPath(path) {

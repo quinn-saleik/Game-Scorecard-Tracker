@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { subscribeToPlayers } from "../data/players";
-import { subscribeToPresence } from "../data/presence";
+import { usePresenceDocs } from "../data/presence";
 import { onlineDocs, newArrivals, arrivalText } from "../data/presenceLogic";
 import { shortName } from "../data/playerNames";
 import { useWhoamiId } from "../data/whoami";
@@ -16,14 +16,13 @@ const SHOW_MS = 4500;
 export default function JoinToast() {
   const whoamiId = useWhoamiId();
   const [players, setPlayers] = useState([]);
-  const [presence, setPresence] = useState(null); // null until the first snapshot
+  const presence = usePresenceDocs(); // null until the first snapshot
   const [tick, setTick] = useState(0);
   const [pending, setPending] = useState([]); // player ids to greet
   const prev = useRef(null);
   const announced = useRef(new Map());
 
   useEffect(() => subscribeToPlayers(setPlayers), []);
-  useEffect(() => subscribeToPresence(setPresence), []);
   useEffect(() => {
     const t = setInterval(() => setTick((n) => n + 1), 30000);
     return () => clearInterval(t);
