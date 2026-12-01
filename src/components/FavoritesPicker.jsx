@@ -53,7 +53,7 @@ export default function FavoritesPicker({ player, players }) {
         <button type="button" className="btn ghost small" disabled={busy || current.length === 0} onClick={() => save([])}>
           Clear
         </button>
-        <span style={{ fontSize: 12, color: "var(--muted)" }}>
+        <span style={{ fontSize: 13, color: "var(--muted)" }}>
           {current.length === 0 ? "None picked — shows everyone." : `${current.length} picked.`}
         </span>
       </div>

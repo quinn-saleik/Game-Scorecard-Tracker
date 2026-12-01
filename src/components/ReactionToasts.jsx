@@ -6,9 +6,10 @@ import { subscribeToPlayers } from "../data/players";
 import { useWhoamiId } from "../data/whoami";
 import { shortName } from "../data/playerNames";
 import { motionEnabled } from "../data/preferences";
+import { useBannerSlot, BANNER_PRIORITY } from "../data/bannerSlot";
 
 const SHOW_MS = 6500;
-const MAX_VISIBLE = 3;
+const MAX_VISIBLE = 1; // one banner at a time: the newest cheer replaces the last
 
 // The sender's face: photo, else emoji on their color, else initial.
 function Face({ person, name }) {
@@ -23,7 +24,8 @@ function Face({ person, name }) {
 }
 
 // Banners for reactions other people send to the game you're in (or the game
-// on screen). Confetti for the party popper. Auto-dismiss, tap to close.
+// on screen). One at a time, and it steps aside for the winner reveal.
+// Confetti for the party popper. Auto-dismiss, tap to close.
 export default function ReactionToasts() {
   const whoamiId = useWhoamiId();
   const { pathname } = useLocation();
@@ -35,6 +37,7 @@ export default function ReactionToasts() {
   live.current = { whoamiId, pathname };
 
   useEffect(() => subscribeToPlayers(setPlayers), []);
+  const mayShow = useBannerSlot("reaction", BANNER_PRIORITY.reaction, toasts.length > 0);
 
   useEffect(
     () =>
@@ -52,7 +55,7 @@ export default function ReactionToasts() {
     []
   );
 
-  if (toasts.length === 0) return null;
+  if (toasts.length === 0 || !mayShow) return null;
   return (
     <div className="reaction-toasts" aria-live="polite">
       {toasts.map((t) => {

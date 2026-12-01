@@ -29,6 +29,7 @@ import WeightedWinBadge from "../components/WeightedWinBadge";
 import { formatLastPlayed } from "../data/format";
 import { shortName } from "../data/playerNames";
 import { wrappedYears } from "../data/wrappedGate";
+import { isOwnerPlayer, readOwnerFlag } from "../data/ownerLogic";
 
 // One of the three big Identity tiles: tap the circle to set/change it,
 // "Remove" appears underneath once it's set. The photo tile is a <label>
@@ -211,6 +212,18 @@ export default function Me() {
 
       {favOpen && <FavoritesPopup player={me} players={players} onClose={() => setFavOpen(false)} />}
 
+      {wrappedYears().length > 0 && (
+        <div className="card-surface">
+          <h2>🎁 Scorecard Wrapped</h2>
+          <p className="card-note">Your year of games, in review.</p>
+          <div className="btn-row">
+            {wrappedYears().map((y) => (
+              <Link key={y} className="btn primary" to={`/wrapped/${y}`}>{y} Wrapped →</Link>
+            ))}
+          </div>
+        </div>
+      )}
+
       <div className="card-surface">
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
           <h2 style={{ margin: 0 }}>Identity</h2>
@@ -307,7 +320,7 @@ export default function Me() {
                   }}
                 >
                   <span style={{ width: 22, height: 22, borderRadius: "50%", background: c.hex, border: "1px solid rgba(0,0,0,0.15)" }} />
-                  <span style={{ fontSize: 11, color: "var(--muted)" }}>{takenBy ? `${c.name} (${shortName(takenBy)})` : c.name}</span>
+                  <span style={{ fontSize: 13, color: "var(--muted)" }}>{takenBy ? `${c.name} (${shortName(takenBy)})` : c.name}</span>
                 </button>
               );
             })}
@@ -350,7 +363,7 @@ export default function Me() {
               <td>{detail.gamesPlayed ? `${detail.winPct}%` : "—"}</td>
             </tr>
             <tr>
-              <td>Weighted % <span style={{ color: "var(--muted)", fontSize: 12 }}>(50% = luck)</span></td>
+              <td>Weighted % <span style={{ color: "var(--muted)", fontSize: 13 }}>(50% = luck)</span></td>
               <td>{detail.gamesPlayed >= MIN_GAMES_FOR_RATING ? <WeightedWinBadge player={detail} /> : `needs ${MIN_GAMES_FOR_RATING}+ games`}</td>
             </tr>
             <tr>
@@ -397,13 +410,12 @@ export default function Me() {
         )}
       </div>
 
-      {wrappedYears().length > 0 && (
+      {isOwnerPlayer(me, readOwnerFlag()) && (
         <div className="card-surface">
-          <h2>🎁 Scorecard Wrapped</h2>
+          <h2>Owner tools</h2>
           <div className="btn-row">
-            {wrappedYears().map((y) => (
-              <Link key={y} className="btn ghost" to={`/wrapped/${y}`}>{y} →</Link>
-            ))}
+            <Link className="btn ghost" to="/usage">📈 Usage</Link>
+            <Link className="btn ghost" to="/feedback">💬 Feedback</Link>
           </div>
         </div>
       )}

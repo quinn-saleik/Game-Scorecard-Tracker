@@ -391,7 +391,7 @@ h3 {
   text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
 }
 .game-tile .soon {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -456,8 +456,8 @@ h3 {
 .whatsnew-title { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .whatsnew-title strong { font-family: var(--font-display); font-size: 18px; color: var(--heading-on-surface); }
 .whatsnew-sum { font-size: 14px; color: var(--muted); }
-.whatsnew-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; font-size: 12px; color: var(--muted); white-space: nowrap; }
-.whatsnew-latest { background: var(--danger); color: #fff; border-radius: 99px; padding: 1px 8px; font-weight: 700; letter-spacing: 0.05em; font-size: 11px; }
+.whatsnew-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.whatsnew-latest { background: var(--danger); color: #fff; border-radius: 99px; padding: 1px 8px; font-weight: 700; letter-spacing: 0.05em; font-size: 13px; }
 .whatsnew-chev { font-size: 18px; transition: transform 0.15s ease; }
 .whatsnew-chev.open { transform: rotate(180deg); }
 .whatsnew-body { padding: 0 16px 16px; border-top: 1px solid var(--divider); }
@@ -491,7 +491,7 @@ h3 {
   color: var(--text-on-surface);
   opacity: 0.72;
   text-decoration: none;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   display: flex;
   flex-direction: column;
@@ -1018,7 +1018,7 @@ table.score-table td.leader {
   border-radius: 10px;
   background: var(--gold);
   color: #1b1f2a;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   line-height: 20px;
   text-align: center;
@@ -1029,7 +1029,7 @@ table.score-table td.leader {
   border: none;
   padding: 2px 6px;
   font: inherit;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   text-decoration: underline;
   cursor: pointer;
@@ -1110,7 +1110,7 @@ table.score-table td.leader {
 .rivalry-name { font-weight: 700; font-size: 14px; text-align: center; overflow-wrap: anywhere; }
 .rivalry-num { font-family: var(--font-mono); font-weight: 700; font-size: 38px; line-height: 1.1; }
 .rivalry-num.small { font-size: 26px; color: var(--muted); }
-.rivalry-cap { font-size: 12px; color: var(--muted); }
+.rivalry-cap { font-size: 13px; color: var(--muted); }
 .rivalry-mid { justify-content: center; background: none; }
 .rivalry-summary { text-align: center; color: var(--muted); font-size: 13px; margin: 6px 0 12px; }
 .rivalry-recent-title { margin: 14px 0 6px; font-size: 15px; }
@@ -1118,7 +1118,7 @@ table.score-table td.leader {
 .rivalry-recent li { display: flex; gap: 10px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--divider); font-size: 14px; }
 .rivalry-recent li > :first-child { font-weight: 600; }
 .rivalry-recent-res { margin-left: auto; text-align: right; }
-.rivalry-recent-date { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.rivalry-recent-date { color: var(--muted); font-size: 13px; white-space: nowrap; }
 
 
 /* Scorecard Wrapped (pages/Wrapped.jsx) — always-dark story slides */
@@ -1143,7 +1143,7 @@ table.score-table td.leader {
 .wr-progress { position: absolute; top: max(10px, env(safe-area-inset-top)); left: 14px; right: 62px; display: flex; gap: 4px; }
 .wr-progress span { flex: 1; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.25); }
 .wr-progress span.on { background: #ffd23f; }
-.wr-preview-tag { position: absolute; bottom: 12px; left: 0; right: 0; font-size: 11px; letter-spacing: 0.2em; color: rgba(255, 255, 255, 0.5); }
+.wr-preview-tag { position: absolute; bottom: 12px; left: 0; right: 0; font-size: 13px; letter-spacing: 0.2em; color: rgba(255, 255, 255, 0.5); }
 .wr-tap { position: absolute; top: 56px; bottom: 0; background: none; border: 0; padding: 0; cursor: pointer; z-index: 2; -webkit-tap-highlight-color: transparent; }
 .wr-tap-back { left: 0; width: 30%; }
 .wr-tap-next { right: 0; width: 70%; }
@@ -1207,7 +1207,7 @@ table.score-table td.leader {
 .cell-sub {
   display: block;
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.2;
   color: var(--muted);
@@ -1222,7 +1222,7 @@ table.score-table.tight td {
   padding-right: 3px;
 }
 table.score-table.tight th {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .par-good { color: var(--par-good); font-weight: 700; }
@@ -1244,8 +1244,8 @@ table.score-table.tight th {
 .ach-tile.earned { background: var(--card-white); border-color: var(--gold); }
 .ach-tile.locked { opacity: 0.6; }
 .ach-emoji { font-size: 24px; line-height: 1.1; }
-.ach-label { font-size: 12px; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
-.ach-short { font-size: 10.5px; line-height: 1.2; color: var(--muted); overflow-wrap: anywhere; }
+.ach-label { font-size: 13px; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
+.ach-short { font-size: 13px; line-height: 1.2; color: var(--muted); overflow-wrap: anywhere; }
 .ach-locked { margin-top: 10px; }
 .ach-locked > summary {
   cursor: pointer;
@@ -1271,15 +1271,6 @@ table.score-table.tight th {
 .more-ongoing > summary::after { content: "▾"; margin-left: 8px; color: var(--muted); }
 .more-ongoing[open] > summary::after { content: "▴"; }
 
-/* Wrapped star in the top bar: make room for the 4th button on small phones and
-   at larger text sizes (the wordmark gives way before the buttons do). */
-@media (max-width: 420px) {
-  .top-bar.has-wrapped .top-actions { gap: 6px; }
-  .top-bar.has-wrapped .icon-btn,
-  .top-bar.has-wrapped .avatar-btn { width: 32px; height: 32px; font-size: 15px; }
-}
-html.text-lg .top-bar.has-wrapped .brand span,
-html.text-xl .top-bar.has-wrapped .brand span { display: none; }
 .top-bar a.icon-btn { text-decoration: none; }
 
 /* Playing-now banner (components/PlayingNowBanner.jsx) */
@@ -1315,14 +1306,14 @@ html.text-xl .top-bar.has-wrapped .brand span { display: none; }
 .pn-sent { font-weight: 700; color: var(--muted); }
 .pn-tray { flex-basis: 100%; display: flex; gap: 8px; justify-content: flex-end; }
 .pn-tray button { font-size: 22px; line-height: 1; padding: 6px 10px; border-radius: 99px; border: 1.5px solid var(--border-soft, rgba(0,0,0,0.2)); background: transparent; cursor: pointer; }
-.pn-more-games { margin: 0; font-size: 12px; color: var(--muted); text-align: center; }
+.pn-more-games { margin: 0; font-size: 13px; color: var(--muted); text-align: center; }
 
 /* Incoming reaction banners (components/ReactionToasts.jsx) */
 .reaction-toasts {
   position: fixed;
   left: 12px;
   right: 12px;
-  top: calc(64px + env(safe-area-inset-top));
+  top: calc(72px + env(safe-area-inset-top));
   z-index: 9000;
   display: flex;
   flex-direction: column;
@@ -1417,18 +1408,18 @@ html.no-motion *, html.no-motion *::before, html.no-motion *::after { animation:
 .hs-new { position: relative; flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--border-soft); font-size: 16px; }
 .hs-dot { position: absolute; top: 1px; right: 1px; width: 9px; height: 9px; border-radius: 50%; background: var(--danger); }
 .home-strip .hs-sub { font-size: 13px; color: var(--muted); padding-top: 6px; border-top: 1px solid var(--divider); }
-.hs-badge { background: var(--danger); color: #fff; border-radius: 99px; font-size: 11px; font-weight: 700; padding: 2px 8px; letter-spacing: 0.05em; }
+.hs-badge { background: var(--danger); color: #fff; border-radius: 99px; font-size: 13px; font-weight: 700; padding: 2px 8px; letter-spacing: 0.05em; }
 
 /* Ongoing games dropdown on Home */
-.od-mine { margin-left: 8px; font-size: 12px; font-weight: 600; color: var(--muted); }
-.od-h { margin: 12px 0 0; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.od-mine { margin-left: 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.od-h { margin: 12px 0 0; font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 .pn-faces { display: inline-flex; align-items: center; }
 .pn-faces > span { margin-right: -6px !important; }
 .pn-faces { padding-right: 6px; }
 
 /* Stats: sortable headers + form dots */
 .th-sort { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; text-align: left; }
-.th-arrow { font-size: 9px; min-width: 9px; }
+.th-arrow { font-size: 13px; min-width: 9px; }
 .form-dots { display: flex; gap: 3px; align-items: center; margin-top: 4px; }
 .form-dots > span { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 .fd-win { background: var(--gold); border: 1.5px solid var(--outline); }
@@ -1460,7 +1451,7 @@ html.no-motion *, html.no-motion *::before, html.no-motion *::after { animation:
 /* Redo prompt after an undo (components/RedoWatcher.jsx) */
 .redo-pill {
   position: fixed; left: 50%; transform: translateX(-50%);
-  top: calc(58px + env(safe-area-inset-top)); z-index: 8000;
+  top: calc(70px + env(safe-area-inset-top)); z-index: 8000;
   display: flex; align-items: center; gap: 10px;
   padding: 6px 8px 6px 14px; border-radius: 99px;
   background: var(--felt); color: var(--cream);
@@ -1487,3 +1478,61 @@ html.no-motion *, html.no-motion *::before, html.no-motion *::after { animation:
   gap: 8px;
 }
 [data-screen="play"] form > .btn-row:last-child > .btn { flex: 1; min-width: 0; min-height: 44px; padding: 8px 10px; font-size: 15px; white-space: nowrap; }
+
+/* ======================================================================
+   Simplicity pass (keeps the app calm for newer / older users).
+   House rules, also enforced by src/data/uiGuardrails.test.js:
+   - no text under 13px, body text 16px
+   - every tap target at least 44x44
+   - one primary (gold) button per screen; everything else is ghost
+   - one banner at a time (data/bannerSlot.js)
+   - cards share one radius, padding and gap; secondary cards sit flat
+   ====================================================================== */
+:root {
+  --card-radius: 14px;
+  --card-pad: 16px;
+  --card-pad-tight: 12px 16px;
+  --stack-gap: 12px;
+}
+body { font-size: 16px; line-height: 1.4; }
+.card-note { margin: 4px 0 10px; font-size: 14px; line-height: 1.4; color: var(--muted); }
+
+/* Shared card rhythm: main cards keep the arcade shadow, secondary strips sit flat. */
+.card-surface { border-radius: var(--card-radius); margin-bottom: var(--stack-gap); }
+.home-strip, .pn-row, .challenge-line, .more-ongoing {
+  padding: var(--card-pad-tight);
+  box-shadow: none;
+  margin-bottom: var(--stack-gap);
+}
+.pn-row { margin-bottom: 0; }
+.reaction-toast, .redo-pill { border-radius: var(--card-radius); }
+.redo-pill { border-radius: 99px; }
+
+/* Tap targets: 44px minimum. */
+.icon-btn, .avatar-btn { width: 44px; height: 44px; font-size: 18px; }
+.btn.small { min-height: 44px; }
+.player-chip { min-height: 44px; }
+.tile-star { width: 44px; height: 44px; }
+.hs-new { width: auto; height: 44px; padding: 0 14px; gap: 6px; display: inline-flex; align-items: center; border-radius: 99px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.id-remove { min-height: 44px; padding: 8px 12px; font-size: 14px; }
+.th-sort { min-height: 44px; }
+.scope-toggle button { min-height: 44px; }
+.pn-cheer, .pn-more, .pn-x, .pn-tray button { min-height: 44px; min-width: 44px; }
+.pn-x { font-size: 14px; padding: 4px 8px; }
+.redo-pill .btn.small { min-height: 44px; }
+.rp-x { min-width: 44px; min-height: 44px; font-size: 22px; }
+.more-games > summary,
+.more-ongoing > summary,
+.challenge-detail > summary,
+.ach-locked > summary,
+.par-explainer > summary { min-height: 44px; display: flex; align-items: center; }
+.nav-bar a { min-height: 56px; }
+
+/* One primary action per screen: ghost buttons recede, the primary leads. */
+.btn.ghost { border-width: 1.5px; font-weight: 600; }
+.btn.primary { font-weight: 800; }
+[data-screen="play"] form > .btn-row:last-child > .btn.primary { flex: 2; }
+[data-screen="play"] form > .btn-row:last-child > .btn.ghost { flex: 1; }
+@media (max-width: 420px) {
+  .pn-text { flex-basis: 100%; }
+}

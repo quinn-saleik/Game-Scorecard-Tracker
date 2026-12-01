@@ -30,6 +30,11 @@ export default function Stats() {
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState(null);
   const [sort, setSort] = useState({ key: null, dir: "desc" });
+  // Keep the first look simple: four columns, the latest games, no delete buttons.
+  const [moreCols, setMoreCols] = useState(false);
+  const [showAllGames, setShowAllGames] = useState(false);
+  const [editGames, setEditGames] = useState(false);
+  const RECENT_LIMIT = 8;
 
   useEffect(() => {
     let playersLoaded = false;
@@ -192,7 +197,7 @@ export default function Stats() {
           {trashed.length > 0 && (
             <div className="card-surface">
               <h2>Trash ({trashed.length})</h2>
-              <p style={{ color: "var(--muted)", fontSize: 13 }}>
+              <p className="card-note">
                 Deleted games land here first. Restore one to bring it back into everyone's
                 stats, or delete it forever to actually remove it.
               </p>
@@ -253,7 +258,7 @@ export default function Stats() {
                     <SortTh k="played">Played</SortTh>
                     <SortTh k="winPct">Win %</SortTh>
                     <SortTh k="weighted">Weighted %</SortTh>
-                    <SortTh k="most">Most played</SortTh>
+                    {moreCols && <SortTh k="most">Most played</SortTh>}
                   </tr>
                 </thead>
                 <tbody>
@@ -275,11 +280,21 @@ export default function Stats() {
                       <td>
                         <WeightedWinBadge player={p} />
                       </td>
-                      <td>{p.favoriteGame}</td>
+                      {moreCols && <td>{p.favoriteGame}</td>}
                     </tr>
                   ))}
                 </tbody>
               </table>
+            )}
+            {visiblePlayerStats.length > 0 && (
+              <>
+                <p className="card-note">
+                  Dots under a name are the last 5 games (gold = win). Weighted %: 50 is what luck predicts.
+                </p>
+                <button type="button" className="btn ghost small" onClick={() => setMoreCols((v) => !v)}>
+                  {moreCols ? "Fewer columns" : "More columns"}
+                </button>
+              </>
             )}
           </div>
 
@@ -291,22 +306,24 @@ export default function Stats() {
               <p className="empty-state">No completed games yet — finish a game and it'll show up here.</p>
             ) : (
               <>
-                <p style={{ color: "var(--muted)", fontSize: 13 }}>
-                  Tap a game to see its full scorepad. Delete a logged game if it was test data —
-                  it drops out of everyone's stats right away, but lands in the Trash above so
-                  it's not gone for good.
-                </p>
+                <p className="card-note">Tap a game to see its full scorepad.</p>
+                {editGames && (
+                  <p className="card-note">
+                    Delete a game if it was test data. It drops out of everyone's stats right away, but lands in the
+                    Trash above so it's not gone for good.
+                  </p>
+                )}
                 <table className="score-table">
                   <thead>
                     <tr>
                       <th>Date</th>
                       <th>Game</th>
                       <th>Winner</th>
-                      <th></th>
+                      {editGames && <th></th>}
                     </tr>
                   </thead>
                   <tbody>
-                    {scopedSessions.map((s) => {
+                    {(showAllGames ? scopedSessions : scopedSessions.slice(0, RECENT_LIMIT)).map((s) => {
                       const winners = (s.players || []).filter((p) => (s.winnerIds || []).includes(p.id));
                       return (
                         <tr key={s.id}>
@@ -321,20 +338,32 @@ export default function Stats() {
                             </Link>
                           </td>
                           <td>{winners.map((p) => shortName(p)).join(" & ") || "—"}</td>
-                          <td>
-                            <button
-                              className="btn danger small"
-                              onClick={() => handleDelete(s)}
-                              disabled={busyId === s.id}
-                            >
-                              {busyId === s.id ? "Moving…" : "🗑️ Delete"}
-                            </button>
-                          </td>
+                          {editGames && (
+                            <td>
+                              <button
+                                className="btn danger small"
+                                onClick={() => handleDelete(s)}
+                                disabled={busyId === s.id}
+                              >
+                                {busyId === s.id ? "Moving…" : "🗑️ Delete"}
+                              </button>
+                            </td>
+                          )}
                         </tr>
                       );
                     })}
                   </tbody>
                 </table>
+                <div className="btn-row" style={{ marginTop: 10 }}>
+                  {scopedSessions.length > RECENT_LIMIT && (
+                    <button type="button" className="btn ghost small" onClick={() => setShowAllGames((v) => !v)}>
+                      {showAllGames ? "Show fewer" : `Show all ${scopedSessions.length}`}
+                    </button>
+                  )}
+                  <button type="button" className="btn ghost small" onClick={() => setEditGames((v) => !v)}>
+                    {editGames ? "Done editing" : "✎ Edit list"}
+                  </button>
+                </div>
               </>
             )}
           </div>

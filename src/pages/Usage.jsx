@@ -3,17 +3,21 @@ import { subscribeToUsage } from "../data/usageRead";
 import { subscribeToPlayers } from "../data/players";
 import { summarizeUsage } from "../data/usageSummary";
 import { formatLastPlayed } from "../data/format";
+import { useIsOwner } from "../data/useIsOwner";
 
-// Who opens the app and what they use. Not in the nav: reached from the buttons
-// at the top of Home for anyone signed in (same open model as /feedback).
+// Who opens the app and what they use. Owner only: reached from the Me tab.
 export default function Usage() {
   const [events, setEvents] = useState(undefined); // undefined = loading, null = couldn't read
   const [players, setPlayers] = useState([]);
+  const owner = useIsOwner();
 
   useEffect(() => subscribeToUsage(setEvents), []);
   useEffect(() => subscribeToPlayers(setPlayers), []);
 
   const s = useMemo(() => (events ? summarizeUsage(events, players) : null), [events, players]);
+
+  if (owner === undefined) return <p className="empty-state">Loading…</p>;
+  if (!owner) return <p className="empty-state">This page is only for the app owner.</p>;
 
   return (
     <div>

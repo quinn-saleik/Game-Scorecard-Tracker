@@ -72,7 +72,7 @@ export default function WhoAmI() {
             )}
             {me && (
               <p
-                style={{ fontSize: 12, color: "var(--muted)", marginTop: 10, marginBottom: 0, cursor: "pointer" }}
+                style={{ fontSize: 13, color: "var(--muted)", marginTop: 10, marginBottom: 0, cursor: "pointer" }}
                 onClick={() => pick(me.id)}
               >
                 Not {shortName(me)}? Tap to clear.

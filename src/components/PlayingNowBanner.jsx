@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { subscribeToInProgressSessions } from "../data/gameSessions";
 import { subscribeToPlayers } from "../data/players";
 import { GAME_LABELS } from "../data/stats";
@@ -7,6 +8,7 @@ import { REACTIONS, sendReaction } from "../data/reactions";
 import { shortName } from "../data/playerNames";
 import { useWhoamiId } from "../data/whoami";
 import PlayerDot from "./PlayerDot";
+import { useBannerSlot, BANNER_PRIORITY } from "../data/bannerSlot";
 
 const MAX_ROWS = 2;
 
@@ -20,6 +22,8 @@ function gameName(session) {
 // them on; "⋯" opens the other reactions. See data/playingNow.js.
 export default function PlayingNowBanner() {
   const whoamiId = useWhoamiId();
+  // Not while you are entering scores: the game screen keeps the room.
+  const onPlayScreen = useLocation().pathname.includes("/play/");
   const [sessions, setSessions] = useState([]);
   const [players, setPlayers] = useState([]);
   const [tick, setTick] = useState(0);
@@ -40,7 +44,8 @@ export default function PlayingNowBanner() {
     () => (whoamiId ? activeSessions(sessions, whoamiId).filter((s) => !dismissed.has(s.id)) : []),
     [sessions, whoamiId, dismissed, tick] // eslint-disable-line react-hooks/exhaustive-deps
   );
-  if (!whoamiId || rows.length === 0) return null;
+  const mayShow = useBannerSlot("playing", BANNER_PRIORITY.playing, !!whoamiId && rows.length > 0 && !onPlayScreen);
+  if (!whoamiId || rows.length === 0 || onPlayScreen || !mayShow) return null;
 
   async function react(session, reaction) {
     setOpenId(null);
@@ -82,7 +87,7 @@ export default function PlayingNowBanner() {
                   aria-label="More reactions"
                   aria-expanded={open}
                 >
-                  ⋯
+                  More
                 </button>
               </>
             )}
@@ -90,9 +95,9 @@ export default function PlayingNowBanner() {
               type="button"
               className="pn-x"
               onClick={() => setDismissed((d) => new Set(d).add(s.id))}
-              aria-label="Hide"
+              aria-label="Hide this banner"
             >
-              ×
+              Hide
             </button>
             {open && (
               <div className="pn-tray">

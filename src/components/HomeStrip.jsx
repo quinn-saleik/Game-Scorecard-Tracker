@@ -36,7 +36,7 @@ export default function HomeStrip({ sessions }) {
           )}
         </Link>
         <Link to="/whats-new" className="hs-new" aria-label={unseen ? "What's new (something new)" : "What's new"} title="What's new">
-          ✨{unseen && <span className="hs-dot" aria-hidden="true" />}
+          <span aria-hidden="true">✨</span> What's new{unseen && <span className="hs-dot" aria-hidden="true" />}
         </Link>
       </div>
       {unseen && (

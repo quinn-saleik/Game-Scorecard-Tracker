@@ -232,7 +232,7 @@ export default function GameHistoryDetail() {
                       return (
                         <td key={p.id} style={{ whiteSpace: "nowrap" }}>
                           <span style={{ fontWeight: 600 }}>{delta >= 0 ? `+${delta}` : delta}</span>
-                          <span style={{ color: "var(--muted)", fontSize: 12, marginLeft: 6 }}>
+                          <span style={{ color: "var(--muted)", fontSize: 13, marginLeft: 6 }}>
                             ({row.cumulative[p.id] || 0})
                           </span>
                         </td>

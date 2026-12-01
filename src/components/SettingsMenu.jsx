@@ -3,7 +3,7 @@ import { getPreferences, savePreferences, applyPreferences } from "../data/prefe
 
 const TEXT_SIZE_LABELS = { normal: "Normal", large: "Large", xlarge: "Extra large" };
 
-export default function SettingsMenu() {
+export default function SettingsMenu({ onShowTour }) {
   const [open, setOpen] = useState(false);
   const [prefs, setPrefs] = useState(getPreferences);
 
@@ -20,7 +20,7 @@ export default function SettingsMenu() {
         type="button"
         className="icon-btn"
         onClick={() => setOpen((o) => !o)}
-        aria-label="Display settings"
+        aria-label="Settings"
       >
         ⚙️
       </button>
@@ -42,8 +42,8 @@ export default function SettingsMenu() {
               margin: 0,
             }}
           >
-            <h2 style={{ fontSize: 15 }}>Display</h2>
-            <p style={{ fontSize: 12, color: "var(--muted)", marginTop: -6 }}>Theme</p>
+            <h2 style={{ fontSize: 16 }}>Settings</h2>
+            <p style={{ fontSize: 13, color: "var(--muted)", marginTop: -6 }}>Theme</p>
             <div className="chip-row" style={{ marginBottom: 12 }}>
               {["light", "dark"].map((t) => (
                 <span
@@ -56,7 +56,7 @@ export default function SettingsMenu() {
                 </span>
               ))}
             </div>
-            <p style={{ fontSize: 12, color: "var(--muted)", marginTop: 0 }}>Text size</p>
+            <p style={{ fontSize: 13, color: "var(--muted)", marginTop: 0 }}>Text size</p>
             <div className="chip-row">
               {Object.entries(TEXT_SIZE_LABELS).map(([size, label]) => (
                 <span
@@ -69,7 +69,7 @@ export default function SettingsMenu() {
                 </span>
               ))}
             </div>
-            <p style={{ fontSize: 12, color: "var(--muted)", margin: "12px 0 6px" }}>Feel</p>
+            <p style={{ fontSize: 13, color: "var(--muted)", margin: "12px 0 6px" }}>Feel</p>
             <div className="chip-row">
               <span
                 className={`player-chip ${prefs.motion ? "selected" : ""}`}
@@ -81,6 +81,19 @@ export default function SettingsMenu() {
                 ✨ Animations {prefs.motion ? "on" : "off"}
               </span>
             </div>
+            {onShowTour && (
+              <button
+                type="button"
+                className="btn ghost small"
+                style={{ marginTop: 14, width: "100%" }}
+                onClick={() => {
+                  setOpen(false);
+                  onShowTour();
+                }}
+              >
+                ❓ Show the guided tour
+              </button>
+            )}
           </div>
         </>
       )}

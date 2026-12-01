@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
 import { subscribeToFeedback, deleteFeedback } from "../data/feedback";
 import { formatLastPlayed } from "../data/format";
+import { useIsOwner } from "../data/useIsOwner";
 
-// Not linked from the nav bar anywhere — this is the "backdoor" for reading
-// what people typed into the feedback box on Home. Reachable at /feedback
-// for anyone who knows to look, same open-by-default security model as the
-// rest of the app (no separate admin login exists here).
+// Owner only: reads what people typed into the feedback box on Home. Reached
+// from the Me tab (the page itself also checks, so a typed-in address does not
+// open it for anyone else).
 export default function Feedback() {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState(null);
+  const owner = useIsOwner();
 
   useEffect(
     () =>
@@ -28,6 +29,9 @@ export default function Feedback() {
       setBusyId(null);
     }
   }
+
+  if (owner === undefined) return <p className="empty-state">Loading…</p>;
+  if (!owner) return <p className="empty-state">This page is only for the app owner.</p>;
 
   return (
     <div>
@@ -55,7 +59,7 @@ export default function Feedback() {
             >
               <div>
                 <p style={{ margin: 0, whiteSpace: "pre-wrap" }}>{item.text}</p>
-                <p style={{ margin: "4px 0 0", fontSize: 12, color: "var(--muted)" }}>
+                <p style={{ margin: "4px 0 0", fontSize: 13, color: "var(--muted)" }}>
                   <strong>{item.fromName || "Anonymous"}</strong> · {formatLastPlayed(item.createdAt?.toDate?.() || null)}
                   {item.path ? ` · ${item.path}` : ""}
                 </p>

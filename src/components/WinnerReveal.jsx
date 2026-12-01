@@ -2,12 +2,15 @@ import { useEffect } from "react";
 import Avatar from "./Avatar";
 import { shortName } from "../data/playerNames";
 import { joinNames } from "../data/playingNow";
+import { useBannerSlot, BANNER_PRIORITY } from "../data/bannerSlot";
 
 const AUTO_CLOSE_MS = 6000;
 
 // Full-screen "and the winner is…" moment shown once when a game finishes,
 // before the recap underneath. Tap anywhere, press Esc, or wait to continue.
 export default function WinnerReveal({ winners, gameLabel, score, onClose }) {
+  // Highest priority: while this is up, cheers and other prompts wait.
+  useBannerSlot("reveal", BANNER_PRIORITY.reveal, true);
   useEffect(() => {
     const t = setTimeout(onClose, AUTO_CLOSE_MS);
     const onKey = (e) => e.key === "Escape" && onClose();

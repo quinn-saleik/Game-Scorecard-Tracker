@@ -313,7 +313,7 @@ export default function Recap() {
               Generates a shareable image with the final score and winner — drop it straight
               into the family group chat.
             </p>
-            <button className="btn primary" onClick={makeCard} disabled={cardBusy}>
+            <button className="btn ghost" onClick={makeCard} disabled={cardBusy}>
               {cardBusy ? "Generating…" : "🖼️ Create shareable recap card"}
             </button>
           </>
@@ -325,7 +325,7 @@ export default function Recap() {
               style={{ maxWidth: 260, width: "100%", borderRadius: 12, boxShadow: "var(--shadow)", display: "block", margin: "0 auto 14px" }}
             />
             <div className="btn-row" style={{ justifyContent: "center" }}>
-              <button className="btn primary" onClick={shareCard}>📤 Share</button>
+              <button className="btn ghost" onClick={shareCard}>📤 Share</button>
               <a className="btn ghost" href={cardUrl} download={`${gameLabel.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}-recap.png`}>
                 ⬇️ Download image
               </a>

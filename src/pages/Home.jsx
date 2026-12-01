@@ -200,12 +200,6 @@ export default function Home() {
       <h1 className="page-title">
         <span className="suit black">♠</span> Pick a game
       </h1>
-      {whoamiId && (
-        <div className="btn-row" style={{ marginBottom: 12 }}>
-          <Link className="btn ghost small" to="/usage">📈 Usage</Link>
-          <Link className="btn ghost small" to="/feedback">💬 Feedback</Link>
-        </div>
-      )}
       <OngoingGames />
       <HomeStrip sessions={completedSessions} />
       <div className="game-grid">

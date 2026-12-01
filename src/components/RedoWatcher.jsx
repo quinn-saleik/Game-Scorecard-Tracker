@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import { subscribeToSession, updateSession } from "../data/gameSessions";
 import { recomputeTotals } from "../data/rounds";
 import { diffRounds } from "../data/undoRedo";
+import { useBannerSlot, BANNER_PRIORITY } from "../data/bannerSlot";
 
 const SHOW_MS = 60 * 1000;
 
@@ -43,7 +44,8 @@ export default function RedoWatcher() {
     return () => clearTimeout(t);
   }, [redo]);
 
-  if (!redo || !session || session.status === "completed") return null;
+  const mayShow = useBannerSlot("redo", BANNER_PRIORITY.redo, !!redo && !!session && session.status !== "completed");
+  if (!redo || !session || session.status === "completed" || !mayShow) return null;
 
   async function doRedo() {
     setBusy(true);

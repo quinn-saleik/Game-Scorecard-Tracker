@@ -307,7 +307,7 @@ export default function Players() {
                             onClick={() => clearPhoto(p.id)}
                             disabled={busy}
                             title="Remove photo"
-                            style={{ background: "none", border: "none", cursor: "pointer", fontSize: 11, color: "var(--muted)", display: "block", padding: 0 }}
+                            style={{ background: "none", border: "none", cursor: "pointer", fontSize: 13, color: "var(--muted)", display: "block", padding: 0 }}
                           >
                             ✕
                           </button>
@@ -326,7 +326,7 @@ export default function Players() {
                             setAvatarPickerFor(null);
                           }}
                           title="Fix spelling / rename"
-                          style={{ background: "none", border: "none", cursor: "pointer", fontSize: 12, color: "var(--muted)", marginLeft: 6 }}
+                          style={{ background: "none", border: "none", cursor: "pointer", fontSize: 13, color: "var(--muted)", marginLeft: 6 }}
                         >
                           ✎
                         </button>
@@ -341,7 +341,7 @@ export default function Players() {
                             setNameEditFor(null);
                           }}
                           title="Set favorites"
-                          style={{ background: "none", border: "none", padding: 4, cursor: "pointer", fontSize: 12, color: "var(--muted)" }}
+                          style={{ background: "none", border: "none", padding: 4, cursor: "pointer", fontSize: 13, color: "var(--muted)" }}
                         >
                           ⭐{favCount(p) > 0 ? ` ${favCount(p)}` : ""}
                         </button>
@@ -416,7 +416,7 @@ export default function Players() {
                                       border: "1px solid rgba(0,0,0,0.15)",
                                     }}
                                   />
-                                  <span style={{ fontSize: 11, color: "var(--muted)" }}>
+                                  <span style={{ fontSize: 13, color: "var(--muted)" }}>
                                     {takenBy ? `${c.name} (${shortName(takenBy)})` : c.name}
                                   </span>
                                 </button>
@@ -488,7 +488,7 @@ export default function Players() {
                                 }
                               }}
                             />
-                            <span style={{ fontSize: 12, color: "var(--muted)" }}>
+                            <span style={{ fontSize: 13, color: "var(--muted)" }}>
                               Tap in, then use your keyboard's emoji button (🌐 / 😀) for any emoji — not just the picks above.
                             </span>
                           </div>
@@ -532,7 +532,7 @@ export default function Players() {
                               Cancel
                             </button>
                           </div>
-                          <p style={{ color: "var(--muted)", fontSize: 12, margin: "0 4px 6px" }}>
+                          <p style={{ color: "var(--muted)", fontSize: 13, margin: "0 4px 6px" }}>
                             Past games keep the name they were played under — this only changes
                             how {p.name} shows up going forward.
                           </p>
@@ -562,7 +562,7 @@ export default function Players() {
                   <span onClick={() => toggleActive(p)} title={`Tap to restore ${p.name}`} style={{ cursor: "pointer" }}>
                     {shortName(p)} ↺
                     {removedAt && (
-                      <span style={{ fontSize: 11, color: "var(--muted)" }}> ({formatLastPlayed(removedAt)})</span>
+                      <span style={{ fontSize: 13, color: "var(--muted)" }}> ({formatLastPlayed(removedAt)})</span>
                     )}
                   </span>
                   <span onClick={() => handleDelete(p)} title="Delete permanently" style={{ cursor: "pointer" }}>

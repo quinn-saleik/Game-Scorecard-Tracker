@@ -218,7 +218,7 @@ export default function OtherSetup() {
           value={GAME_ICONS.includes(icon) ? "" : icon}
           onChange={(e) => setIcon(e.target.value)}
         />
-        <span style={{ fontSize: 12, color: "var(--muted)" }}>
+        <span style={{ fontSize: 13, color: "var(--muted)" }}>
           Or tap in and use your keyboard's emoji button (🌐 / 😀) for any emoji.
         </span>
       </div>
