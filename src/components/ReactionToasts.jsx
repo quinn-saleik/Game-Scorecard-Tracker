@@ -11,7 +11,7 @@ const SHOW_MS = 6500;
 const MAX_VISIBLE = 1; // one banner at a time: the newest cheer replaces the last
 
 // The sender's face: photo, else emoji on their color, else initial.
-function Face({ person, name }) {
+export function Face({ person, name }) {
   if (person?.photo) {
     return <img className="rt-face" src={person.photo} alt="" aria-hidden="true" style={{ borderColor: person.color || undefined }} />;
   }

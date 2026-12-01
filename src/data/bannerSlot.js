@@ -1,10 +1,9 @@
 // One banner at a time. Anything that wants to pop up over the app (the winner
-// reveal, a cheer from another player, the "Redo" prompt, the "X is playing"
-// banner) claims a slot with a priority; only the highest-priority claim is
+// reveal, a cheer from another player, the "Redo" prompt, a "Amy's here!" greeting) claims a slot with a priority; only the highest-priority claim is
 // allowed to show, and the others wait their turn instead of stacking.
 import { useEffect, useSyncExternalStore } from "react";
 
-export const BANNER_PRIORITY = { reveal: 4, reaction: 3, redo: 2, playing: 1 };
+export const BANNER_PRIORITY = { reveal: 4, reaction: 3, redo: 2, join: 1 };
 
 const claims = new Map(); // id -> priority
 const listeners = new Set();

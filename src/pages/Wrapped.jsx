@@ -193,7 +193,18 @@ function buildSlides(w, december) {
       small: `${plural(f.busiestDay.count, "game", "games")} in one day.`,
     });
   }
-  if (f.challengesWon > 0) {
+  // With a player picked, only their own part counts; the family version is for
+  // devices where nobody has picked who they are.
+  if (me) {
+    if (me.challengesHelped > 0) {
+      add({
+        kicker: "Family challenges",
+        big: me.challengesHelped,
+        label: me.challengesHelped === 1 ? "weekly challenge you helped win" : "weekly challenges you helped win",
+        small: f.challengesWon > me.challengesHelped ? `🏆 The family won ${f.challengesWon} in all.` : "🏆 Teamwork.",
+      });
+    }
+  } else if (f.challengesWon > 0) {
     add({
       kicker: "Family challenges",
       big: f.challengesWon,

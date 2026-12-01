@@ -129,3 +129,22 @@ describe("who contributed", () => {
     ]);
   });
 });
+
+describe("trophiesHelped", () => {
+  it("credits only players who were in the games that counted", async () => {
+    const { trophiesHelped } = await import("./weeklyChallenge");
+    const mk = (i, ids) => ({
+      id: `g${i}`, gameType: "flip7", status: "completed", winnerIds: [ids[0]],
+      players: ids.map((id) => ({ id })),
+      completedAt: { toDate: () => new Date(2026, 11, 1, 10 + i) },
+    });
+    // Busy Week isn't first; Variety Pack (5 different games) is. Build 5 different games for week 1.
+    const types = ["flip7", "golf", "nertz", "skip-bo", "phase-10"];
+    const games = types.map((t, i) => ({ ...mk(i, i < 4 ? ["a", "b"] : ["a", "c"]), gameType: t }));
+    const now = new Date(2026, 11, 3);
+    expect(trophiesHelped(games, "a", now)).toBe(1);
+    expect(trophiesHelped(games, "c", now)).toBe(1);
+    expect(trophiesHelped(games, "zed", now)).toBe(0);
+    expect(trophiesHelped(games, null, now)).toBe(0);
+  });
+});

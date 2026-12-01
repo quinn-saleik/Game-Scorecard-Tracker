@@ -70,3 +70,23 @@ export function whoIsOn({ sessions, presence, meId, now = Date.now() }) {
   everyone.delete(meId);
   return { games, also, people: everyone.size };
 }
+
+// Someone who left and came back within this long is not announced again, so a
+// phone that sleeps and wakes does not spam "Amy's here!".
+export const REJOIN_QUIET_MS = 10 * 60 * 1000;
+
+// Who just showed up. prevIds is who was online at the last check (null on the
+// very first check, when people already here are not announced). lastAnnounced
+// maps id -> when they were last announced.
+export function newArrivals(prevIds, currentIds, lastAnnounced, now = Date.now()) {
+  if (!prevIds) return [];
+  return [...currentIds].filter((id) => !prevIds.has(id) && now - (lastAnnounced.get(id) || 0) > REJOIN_QUIET_MS);
+}
+
+// "Amy's here!" / "Amy & Brad are here!" / "Amy, Brad & Jess are here!"
+export function arrivalText(names) {
+  if (names.length === 0) return "";
+  if (names.length === 1) return `${names[0]}'s here!`;
+  const head = names.slice(0, -1).join(", ");
+  return `${head} & ${names[names.length - 1]} are here!`;
+}

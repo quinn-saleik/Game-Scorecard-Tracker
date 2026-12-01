@@ -225,3 +225,11 @@ export function challengeHistory(completed, now = new Date()) {
 export function trophyCount(completed, now = new Date()) {
   return challengeHistory(completed, now).filter((w) => w.done).length;
 }
+
+// Completed weeks this player helped with: they were in at least one of the
+// games that counted toward the goal. A trophy is family-wide, but only the
+// people who contributed get credit for it (Me tab, Wrapped).
+export function trophiesHelped(completed, playerId, now = new Date()) {
+  if (!playerId) return 0;
+  return challengeHistory(completed, now).filter((w) => w.done && w.contributors.some((c) => c.playerId === playerId)).length;
+}

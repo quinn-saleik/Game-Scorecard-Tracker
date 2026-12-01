@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { areaFromPath, areaText, onlineDocs, whoIsOn, PRESENCE_MS } from "./presenceLogic";
+import { areaFromPath, areaText, onlineDocs, whoIsOn, PRESENCE_MS, newArrivals, arrivalText, REJOIN_QUIET_MS } from "./presenceLogic";
 
 const ts = (ms) => ({ toMillis: () => ms });
 const NOW = 1_000_000_000;
@@ -56,5 +56,26 @@ describe("whoIsOn", () => {
   it("ignores games with no recent scoring", () => {
     const r = whoIsOn({ sessions: [session("s1", ["a"], 10 * 60_000)], presence: [], meId: "me", now: NOW });
     expect(r.people).toBe(0);
+  });
+});
+
+describe("arrivals", () => {
+  it("announces only people who were not online at the last check", () => {
+    expect(newArrivals(new Set(["a"]), new Set(["a", "b"]), new Map(), NOW)).toEqual(["b"]);
+  });
+  it("announces nobody on the first check", () => {
+    expect(newArrivals(null, new Set(["a", "b"]), new Map(), NOW)).toEqual([]);
+  });
+  it("stays quiet for someone announced recently", () => {
+    const last = new Map([["b", NOW - 60_000]]);
+    expect(newArrivals(new Set(), new Set(["b"]), last, NOW)).toEqual([]);
+    const old = new Map([["b", NOW - REJOIN_QUIET_MS - 1]]);
+    expect(newArrivals(new Set(), new Set(["b"]), old, NOW)).toEqual(["b"]);
+  });
+  it("words the greeting", () => {
+    expect(arrivalText(["Amy"])).toBe("Amy's here!");
+    expect(arrivalText(["Amy", "Brad"])).toBe("Amy & Brad are here!");
+    expect(arrivalText(["Amy", "Brad", "Jess"])).toBe("Amy, Brad & Jess are here!");
+    expect(arrivalText([])).toBe("");
   });
 });

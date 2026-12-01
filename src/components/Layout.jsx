@@ -5,7 +5,7 @@ import WhoAmI from "./WhoAmI";
 import AppIcon from "./AppIcon";
 import FirstRunTour from "./FirstRunTour";
 import TvFinishWatcher from "./TvFinishWatcher";
-import PlayingNowBanner from "./PlayingNowBanner";
+import JoinToast from "./JoinToast";
 import WhosOnIcon from "./WhosOnIcon";
 import { usePresenceHeartbeat } from "../data/presence";
 import { useWhoamiId } from "../data/whoami";
@@ -75,9 +75,9 @@ export default function Layout() {
       {tourOpen && <FirstRunTour onClose={() => setTourOpen(false)} />}
       <TvFinishWatcher />
       <ReactionToasts />
+      <JoinToast />
       <RedoWatcher />
       <main className="app-main" data-screen={pathname.includes("/play/") ? "play" : undefined}>
-        {!pathname.includes("/play/") && <PlayingNowBanner />}
         {/* Every route except Home is code-split (see App.jsx) — this
             fallback covers the brief gap while a game's chunk downloads.
             Top bar and nav stay put so it doesn't feel like a full reload. */}

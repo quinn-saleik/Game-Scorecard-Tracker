@@ -189,6 +189,10 @@ export function computeWrapped(year, players, allSessions, playerId = null) {
       newBadges: newBadges.map((b) => ({ id: b.id, emoji: b.emoji, label: b.label, description: b.description })),
       winRank: rank,
       rankOf: stats.length,
+      // Weeks of this year's family challenges they were part of (not everyone gets credit).
+      challengesHelped: challengeHistory(allSessions || []).filter(
+        (c) => c.done && c.weekStart.getFullYear() === year && c.contributors.some((x) => x.playerId === playerId)
+      ).length,
     };
   }
 
