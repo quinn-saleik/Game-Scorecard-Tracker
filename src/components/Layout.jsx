@@ -5,7 +5,10 @@ import WhoAmI from "./WhoAmI";
 import AppIcon from "./AppIcon";
 import FirstRunTour from "./FirstRunTour";
 import TvFinishWatcher from "./TvFinishWatcher";
-import PlayingNowBanner, { PlayingNowChip } from "./PlayingNowBanner";
+import PlayingNowBanner from "./PlayingNowBanner";
+import WhosOnIcon from "./WhosOnIcon";
+import { usePresenceHeartbeat } from "../data/presence";
+import { useWhoamiId } from "../data/whoami";
 import ReactionToasts from "./ReactionToasts";
 import { hasSeenTour } from "../data/tourState";
 import { takeWrappedAutoOpen } from "../data/wrappedAuto";
@@ -28,6 +31,7 @@ export default function Layout() {
   const [tourOpen, setTourOpen] = useState(() => !hasSeenTour() && !autoWrapped);
   const tourWaiting = useRef(autoWrapped && !hasSeenTour());
   const sawWrapped = useRef(false);
+  usePresenceHeartbeat(useWhoamiId(), pathname);
 
   useEffect(() => {
     if (autoWrapped) navigate("/wrapped", { replace: true });
@@ -63,7 +67,7 @@ export default function Layout() {
           <span>Scorecard</span>
         </Link>
         <div className="top-actions">
-          {pathname.includes("/play/") && <PlayingNowChip />}
+          <WhosOnIcon />
           <WhoAmI />
           <SettingsMenu onShowTour={() => setTourOpen(true)} />
         </div>

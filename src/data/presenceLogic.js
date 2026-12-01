@@ -1,0 +1,72 @@
+// Who is on the app right now, for the people icon in the top bar. Pure
+// helpers (no Firebase) so they can be unit tested; see presence.js for the
+// heartbeat that writes it. A device that is open and visible stamps its
+// player's presence doc about once a minute; anyone seen in the last 2.5
+// minutes counts as "on the app". Games with recent scoring (playingNow.js)
+// count too, since the phone scoring a game may be signed in as someone else.
+import { activeSessions } from "./playingNow";
+
+export const PRESENCE_MS = 150 * 1000;
+export const BEAT_MS = 60 * 1000;
+
+// A coarse "where are they" from the route. Never the exact page.
+export function areaFromPath(path) {
+  const p = (path || "/").split("?")[0].split("#")[0];
+  if (p.includes("/play/")) return "game";
+  if (p.includes("/setup")) return "setup";
+  if (p.includes("/recap") || p.includes("/history")) return "recap";
+  if (p.startsWith("/wrapped")) return "wrapped";
+  if (p.startsWith("/stats")) return "stats";
+  if (p.startsWith("/hall")) return "fame";
+  if (p.startsWith("/me") || p.startsWith("/players")) return "me";
+  if (p === "/" || p === "") return "home";
+  return "other";
+}
+
+export const AREAS = ["home", "stats", "fame", "me", "game", "recap", "wrapped", "setup", "other"];
+
+const AREA_TEXT = {
+  home: "Picking a game",
+  stats: "Checking the stats",
+  fame: "In the Hall of Fame",
+  me: "On their Me tab",
+  game: "Scoring a game",
+  recap: "Looking at a recap",
+  wrapped: "Watching Wrapped",
+  setup: "Setting up a game",
+  other: "On the app",
+};
+
+export function areaText(area) {
+  return AREA_TEXT[area] || AREA_TEXT.other;
+}
+
+function millis(ts) {
+  return ts?.toMillis ? ts.toMillis() : null;
+}
+
+// Presence docs seen within PRESENCE_MS, excluding me. A just-written server
+// timestamp reads as null for a moment, so only other people's docs matter here.
+export function onlineDocs(docs, meId, now = Date.now()) {
+  return (docs || []).filter((d) => {
+    if (!d || d.id === meId) return false;
+    const at = millis(d.seenAt);
+    return at != null && now - at <= PRESENCE_MS;
+  });
+}
+
+// games: recently-scored games I'm not in. also: people on the app who are not
+// in one of those games. people: everyone else who is around, counted once.
+export function whoIsOn({ sessions, presence, meId, now = Date.now() }) {
+  const games = activeSessions(sessions || [], meId, now);
+  const inGames = new Set();
+  for (const s of games) for (const p of s.players || []) inGames.add(p.id);
+  const online = onlineDocs(presence, meId, now);
+  const also = online
+    .filter((d) => !inGames.has(d.id))
+    .map((d) => ({ id: d.id, area: d.area || "other" }));
+  const everyone = new Set(inGames);
+  for (const d of online) everyone.add(d.id);
+  everyone.delete(meId);
+  return { games, also, people: everyone.size };
+}

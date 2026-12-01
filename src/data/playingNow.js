@@ -32,10 +32,3 @@ export function namesLine(names, max = 3) {
   const rest = names.length - (max - 1);
   return `${names.slice(0, max - 1).join(", ")} & ${rest} others`;
 }
-
-// How many different people are in these games ("3" for Amy, Brad and Jess).
-export function peopleCount(sessions) {
-  const ids = new Set();
-  for (const s of sessions) for (const p of s.players || []) ids.add(p.id);
-  return ids.size;
-}

@@ -8,7 +8,7 @@ export const CHANGELOG = [
     title: "Cheers, challenges & winner moments",
     summary: "Live cheers, a weekly family challenge, winner celebrations and Redo.",
     items: [
-      "Live cheers: when someone else is playing, you'll see who and what, and can send a 🎉 👏 🔥 😱 or 💀. The players in that game see your face and a different little show for each one.",
+      "Live cheers: tap the 👥 at the top to see who's on the app or playing right now, and send them a 🎉 👏 🔥 😱 or 💀. They see your face and a different little show for each one.",
       "Weekly family challenge: a new shared goal every Monday, with progress on Home and trophies in the Hall of Fame.",
       "Finishing a game opens a full-screen winner moment with a crown, confetti and a fanfare for that player.",
       "Redo: after \"Undo last round\", a Redo button appears for a minute in case it was a slip.",

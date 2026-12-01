@@ -22,6 +22,20 @@ export async function sendReaction(session, type, fromId, fromName) {
   });
 }
 
+// A reaction to one person who is on the app but not in a game (no session).
+export async function sendReactionToPlayer(toId, type, fromId, fromName) {
+  if (!REACTION_TYPES.includes(type) || !fromId || !toId) return;
+  await authReady;
+  await addDoc(collection(db, "scorecard_reactions"), {
+    sessionId: "",
+    type,
+    fromId,
+    fromName: String(fromName || "").slice(0, 60),
+    toIds: [toId],
+    createdAt: serverTimestamp(),
+  });
+}
+
 // Calls back with each NEW reaction as it arrives (and any from the last
 // couple of minutes when the listener first attaches; shouldShowReaction
 // drops the old ones).

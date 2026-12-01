@@ -107,6 +107,18 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // ---- scorecard_presence/{playerId} (who is on the app right now) ----
+    // One doc per player, rewritten about once a minute while the app is open.
+    // Never deleted; a stale seenAt just means "not here any more".
+    match /scorecard_presence/{playerId} {
+      allow create, update: if isAuthed()
+        && request.resource.data.keys().hasOnly(['playerId', 'area', 'seenAt'])
+        && request.resource.data.playerId == playerId
+        && request.resource.data.area in ['home', 'stats', 'fame', 'me', 'game', 'recap', 'wrapped', 'setup', 'other'];
+      allow read: if isAuthed();
+      allow delete: if false;
+    }
+
     // ---- scorecard_reactions/{id} (live cheers between games) --------
     // One-off messages: created, read by open devices, never edited or deleted.
     match /scorecard_reactions/{id} {
