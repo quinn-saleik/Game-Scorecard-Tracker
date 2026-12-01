@@ -8,6 +8,7 @@ import PlayerDot from "../../../components/PlayerDot";
 import { shortName } from "../../../data/playerNames";
 import TvMode from "../../../components/TvMode";
 import SkeletonPage from "../../../components/Skeleton";
+import PlayHeader from "../../../components/PlayHeader";
 
 export default function SecretHitlerPlay() {
   const { sessionId } = useParams();
@@ -63,10 +64,7 @@ export default function SecretHitlerPlay() {
 
   return (
     <div>
-      <h1 className="page-title" style={{ justifyContent: "space-between" }}>
-        <span><span className="suit black">🎭</span> Secret Hitler</span>
-        <TvMode gameName="Secret Hitler" icon="🎭" statusLine="Who's playing" rows={tvRows} />
-      </h1>
+      <PlayHeader suit="black" icon="🎭" title="Secret Hitler" tv={<TvMode gameName="Secret Hitler" icon="🎭" statusLine="Who's playing" rows={tvRows} />} />
 
       <div className="card-surface">
         <h2>Who was on the winning side?</h2>

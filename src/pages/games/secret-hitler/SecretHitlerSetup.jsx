@@ -9,6 +9,7 @@ import OngoingGames from "../../../components/OngoingGames";
 import PlayerDot from "../../../components/PlayerDot";
 import { shortName } from "../../../data/playerNames";
 import GameInstructions from "../../../components/GameInstructions";
+import PlayHeader from "../../../components/PlayHeader";
 
 export default function SecretHitlerSetup() {
   const [players, setPlayers] = useState([]);
@@ -55,9 +56,7 @@ export default function SecretHitlerSetup() {
 
   return (
     <div>
-      <h1 className="page-title">
-        <span className="suit black">🎭</span> Secret Hitler — Who's playing?
-      </h1>
+      <PlayHeader suit="black" icon="🎭" title="Secret Hitler" subtitle="Who's playing?" />
       <OngoingGames gameType="secret-hitler" />
 
       <GameInstructions players="5-10 players">

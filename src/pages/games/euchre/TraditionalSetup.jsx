@@ -9,6 +9,7 @@ import OngoingGames from "../../../components/OngoingGames";
 import PlayerDot from "../../../components/PlayerDot";
 import { shortName } from "../../../data/playerNames";
 import GameInstructions from "../../../components/GameInstructions";
+import PlayHeader from "../../../components/PlayHeader";
 
 export default function TraditionalSetup() {
   const [players, setPlayers] = useState([]);
@@ -72,9 +73,7 @@ export default function TraditionalSetup() {
 
   return (
     <div>
-      <h1 className="page-title">
-        <span className="suit black">🌽</span> Euchre (traditional) — Teams
-      </h1>
+      <PlayHeader suit="black" icon="🌽" title="Euchre (traditional)" subtitle="Teams" />
       <OngoingGames gameType="euchre-traditional" />
 
       <GameInstructions players="Exactly 4 players (2 teams of 2)">

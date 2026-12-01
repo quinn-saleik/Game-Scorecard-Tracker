@@ -9,6 +9,7 @@ import OngoingGames from "../../../components/OngoingGames";
 import PlayerDot from "../../../components/PlayerDot";
 import { shortName } from "../../../data/playerNames";
 import GameInstructions from "../../../components/GameInstructions";
+import PlayHeader from "../../../components/PlayHeader";
 
 export default function Euchre15Setup() {
   const [players, setPlayers] = useState([]);
@@ -72,9 +73,7 @@ export default function Euchre15Setup() {
 
   return (
     <div>
-      <h1 className="page-title">
-        <span className="suit black">🃏</span> Euchre (15-card) — Teams
-      </h1>
+      <PlayHeader suit="black" icon="🃏" title="Euchre (15-card)" subtitle="Teams" />
       <OngoingGames gameType="euchre-15card" />
 
       <GameInstructions players="Exactly 4 players (2 teams of 2)">

@@ -9,6 +9,7 @@ import OngoingGames from "../../../components/OngoingGames";
 import PlayerDot from "../../../components/PlayerDot";
 import { shortName } from "../../../data/playerNames";
 import GameInstructions from "../../../components/GameInstructions";
+import PlayHeader from "../../../components/PlayHeader";
 
 export default function CodenamesSetup() {
   const [players, setPlayers] = useState([]);
@@ -72,9 +73,7 @@ export default function CodenamesSetup() {
 
   return (
     <div>
-      <h1 className="page-title">
-        <span className="suit black">🕵️</span> Codenames — Teams
-      </h1>
+      <PlayHeader suit="black" icon="🕵️" title="Codenames" subtitle="Teams" />
       <OngoingGames gameType="codenames" />
 
       <GameInstructions players="4+ players (2 teams, any size)">

@@ -9,6 +9,7 @@ import OngoingGames from "../../../components/OngoingGames";
 import PlayerDot from "../../../components/PlayerDot";
 import { shortName } from "../../../data/playerNames";
 import GameInstructions from "../../../components/GameInstructions";
+import PlayHeader from "../../../components/PlayHeader";
 
 export default function RoyalRumSetup() {
   const [players, setPlayers] = useState([]);
@@ -55,9 +56,7 @@ export default function RoyalRumSetup() {
 
   return (
     <div>
-      <h1 className="page-title">
-        <span className="suit black">👑</span> Royal Rum — Who's playing?
-      </h1>
+      <PlayHeader suit="black" icon="👑" title="Royal Rum" subtitle="Who's playing?" />
       <OngoingGames gameType="royal-rum" />
 
       <GameInstructions players="2+ players">

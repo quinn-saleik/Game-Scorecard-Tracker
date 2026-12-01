@@ -11,6 +11,7 @@ import RoundHistory from "../../../components/RoundHistory";
 import TvMode from "../../../components/TvMode";
 import { recomputeTotals } from "../../../data/rounds";
 import SkeletonPage from "../../../components/Skeleton";
+import PlayHeader from "../../../components/PlayHeader";
 
 const TOTAL_POINTS = 12; // a hand is always 12 tricks/points, split between the two players
 const MIN_MADE_POINTS = 7;
@@ -167,10 +168,7 @@ export default function TwoPlayerPlay() {
 
   return (
     <div>
-      <h1 className="page-title" style={{ justifyContent: "space-between" }}>
-        <span><span className="suit black">🌽</span> Euchre — Hand {rounds.length + 1}</span>
-        <TvMode gameName="Euchre" icon="🌽" statusLine={`Hand ${rounds.length + 1} · first to ${threshold}`} rows={tvRows} />
-      </h1>
+      <PlayHeader suit="black" icon="🌽" title="Euchre" subtitle={`Hand ${rounds.length + 1}`} tv={<TvMode gameName="Euchre" icon="🌽" statusLine={`Hand ${rounds.length + 1} · first to ${threshold}`} rows={tvRows} />} />
       {conflictNotice && <div className="warning-banner">{conflictNotice}</div>}
 
       <div className="card-surface">

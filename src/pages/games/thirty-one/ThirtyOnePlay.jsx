@@ -11,6 +11,7 @@ import RoundHistory from "../../../components/RoundHistory";
 import TvMode from "../../../components/TvMode";
 import { recomputeTotals } from "../../../data/rounds";
 import SkeletonPage from "../../../components/Skeleton";
+import PlayHeader from "../../../components/PlayHeader";
 
 export default function ThirtyOnePlay() {
   const { sessionId } = useParams();
@@ -153,10 +154,7 @@ export default function ThirtyOnePlay() {
   if (pendingFinish) {
     return (
       <div>
-        <h1 className="page-title" style={{ justifyContent: "space-between" }}>
-          <span><span className="suit red">🂱</span> 31 — Round {rounds.length + 1}</span>
-          <TvMode gameName="31" icon="🂱" statusLine={`Round ${rounds.length + 1} · most lives wins`} rows={tvRows} unitLabel="❤️" />
-        </h1>
+        <PlayHeader suit="red" icon="🂱" title="31" subtitle={`Round ${rounds.length + 1}`} tv={<TvMode gameName="31" icon="🂱" statusLine={`Round ${rounds.length + 1} · most lives wins`} rows={tvRows} unitLabel="❤️" />} />
         {scoreTable}
         <div className="card-surface">
           <h2>🏆 {potentialWinners.map((p) => shortName(p)).join(" & ")} {potentialWinners.length > 1 ? "are" : "is"} last standing!</h2>
@@ -179,10 +177,7 @@ export default function ThirtyOnePlay() {
 
   return (
     <div>
-      <h1 className="page-title" style={{ justifyContent: "space-between" }}>
-        <span><span className="suit red">🂱</span> 31 — Round {rounds.length + 1}</span>
-        <TvMode gameName="31" icon="🂱" statusLine={`Round ${rounds.length + 1} · most lives wins`} rows={tvRows} unitLabel="❤️" />
-      </h1>
+      <PlayHeader suit="red" icon="🂱" title="31" subtitle={`Round ${rounds.length + 1}`} tv={<TvMode gameName="31" icon="🂱" statusLine={`Round ${rounds.length + 1} · most lives wins`} rows={tvRows} unitLabel="❤️" />} />
       {scoreTable}
 
       <div className="card-surface">

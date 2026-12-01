@@ -11,6 +11,7 @@ import RoundHistory from "../../../components/RoundHistory";
 import TvMode from "../../../components/TvMode";
 import { recomputeTotals } from "../../../data/rounds";
 import SkeletonPage from "../../../components/Skeleton";
+import PlayHeader from "../../../components/PlayHeader";
 
 export default function NertzPlay() {
   const { sessionId } = useParams();
@@ -122,10 +123,7 @@ export default function NertzPlay() {
 
   return (
     <div>
-      <h1 className="page-title" style={{ justifyContent: "space-between" }}>
-        <span><span className="suit red">⚡</span> Nertz — Hand {rounds.length + 1}</span>
-        <TvMode gameName="Nertz" icon="⚡" statusLine={`Hand ${rounds.length + 1} · first to ${threshold}`} rows={tvRows} />
-      </h1>
+      <PlayHeader suit="red" icon="⚡" title="Nertz" subtitle={`Hand ${rounds.length + 1}`} tv={<TvMode gameName="Nertz" icon="⚡" statusLine={`Hand ${rounds.length + 1} · first to ${threshold}`} rows={tvRows} />} />
 
       <div className="card-surface">
         <h2>Scores (first to {threshold})</h2>

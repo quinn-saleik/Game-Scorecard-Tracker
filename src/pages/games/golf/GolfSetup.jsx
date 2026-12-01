@@ -9,6 +9,7 @@ import OngoingGames from "../../../components/OngoingGames";
 import PlayerDot from "../../../components/PlayerDot";
 import { shortName } from "../../../data/playerNames";
 import GameInstructions from "../../../components/GameInstructions";
+import PlayHeader from "../../../components/PlayHeader";
 
 const HOLE_OPTIONS = [6, 9, 18];
 
@@ -58,9 +59,7 @@ export default function GolfSetup() {
 
   return (
     <div>
-      <h1 className="page-title">
-        <span className="suit black">⛳</span> Golf — Who's playing?
-      </h1>
+      <PlayHeader suit="black" icon="⛳" title="Golf" subtitle="Who's playing?" />
       <OngoingGames gameType="golf" />
 
       <GameInstructions players="2-6 players">

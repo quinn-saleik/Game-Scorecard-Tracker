@@ -11,6 +11,7 @@ import RoundHistory from "../../../components/RoundHistory";
 import TvMode from "../../../components/TvMode";
 import { recomputeTotals } from "../../../data/rounds";
 import SkeletonPage from "../../../components/Skeleton";
+import PlayHeader from "../../../components/PlayHeader";
 
 function PointsPicker({ onSelect }) {
   return (
@@ -108,10 +109,7 @@ export default function ThreePlayerPlay() {
     }
     return (
       <div>
-        <h1 className="page-title" style={{ justifyContent: "space-between" }}>
-          <span><span className="suit black">🌽</span> Euchre (3-player) — Hand complete</span>
-          <TvMode gameName="Euchre (3-player)" icon="🌽" statusLine="First to 0 wins" rows={tvRows} />
-        </h1>
+        <PlayHeader suit="black" icon="🌽" title="Euchre (3-player)" subtitle="Hand complete" tv={<TvMode gameName="Euchre (3-player)" icon="🌽" statusLine="First to 0 wins" rows={tvRows} />} />
         <div className="card-surface">
           <h2>🏆 {potentialWinners.map((p) => shortName(p)).join(" & ")} reached 0!</h2>
           <table className="score-table">
@@ -198,10 +196,7 @@ export default function ThreePlayerPlay() {
     }
     return (
       <div>
-        <h1 className="page-title" style={{ justifyContent: "space-between" }}>
-          <span><span className="suit black">🌽</span> Euchre (3-player) — Hand {rounds.length + 1}</span>
-          <TvMode gameName="Euchre (3-player)" icon="🌽" statusLine="First to 0 wins" rows={tvRows} />
-        </h1>
+        <PlayHeader suit="black" icon="🌽" title="Euchre (3-player)" subtitle={`Hand ${rounds.length + 1}`} tv={<TvMode gameName="Euchre (3-player)" icon="🌽" statusLine="First to 0 wins" rows={tvRows} />} />
         <div className="card-surface">
           <h2>Hand {rounds.length + 1} scored</h2>
           <table className="score-table">
@@ -241,10 +236,7 @@ export default function ThreePlayerPlay() {
 
   return (
     <div>
-      <h1 className="page-title" style={{ justifyContent: "space-between" }}>
-        <span><span className="suit black">🌽</span> Euchre (3-player) — Hand {rounds.length + 1}</span>
-        <TvMode gameName="Euchre (3-player)" icon="🌽" statusLine="First to 0 wins" rows={tvRows} />
-      </h1>
+      <PlayHeader suit="black" icon="🌽" title="Euchre (3-player)" subtitle={`Hand ${rounds.length + 1}`} tv={<TvMode gameName="Euchre (3-player)" icon="🌽" statusLine="First to 0 wins" rows={tvRows} />} />
       {undoButton}
       <div className="card-surface">
         <h2><PlayerDot color={currentPlayer.color} avatar={currentPlayer.avatar} photo={currentPlayer.photo} />{shortName(currentPlayer)} — what happened?</h2>

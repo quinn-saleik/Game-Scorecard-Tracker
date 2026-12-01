@@ -11,6 +11,7 @@ import RoundHistory from "../../../components/RoundHistory";
 import TvMode from "../../../components/TvMode";
 import { recomputeTotals } from "../../../data/rounds";
 import SkeletonPage from "../../../components/Skeleton";
+import PlayHeader from "../../../components/PlayHeader";
 
 const NO_PARTNER = "none"; // sentinel: bidder went alone
 
@@ -255,10 +256,7 @@ export default function PartnerPlay() {
   if (pendingFinish) {
     return (
       <div>
-        <h1 className="page-title" style={{ justifyContent: "space-between" }}>
-          <span><span className="suit black">🤝</span> Euchre (pick your partner) — Hand {rounds.length + 1}</span>
-          <TvMode gameName="Euchre (pick your partner)" icon="🤝" statusLine={`Hand ${rounds.length + 1} · first to ${threshold}`} rows={tvRows} />
-        </h1>
+        <PlayHeader suit="black" icon="🤝" title="Euchre (pick your partner)" subtitle={`Hand ${rounds.length + 1}`} tv={<TvMode gameName="Euchre (pick your partner)" icon="🤝" statusLine={`Hand ${rounds.length + 1} · first to ${threshold}`} rows={tvRows} />} />
         {conflictNotice && <div className="warning-banner">{conflictNotice}</div>}
         {scoreTable}
         <div className="card-surface">
@@ -280,15 +278,12 @@ export default function PartnerPlay() {
 
   return (
     <div>
-      <h1 className="page-title" style={{ justifyContent: "space-between" }}>
-        <span><span className="suit black">🤝</span> Euchre (pick your partner) — Hand {rounds.length + 1}</span>
-        <TvMode
+      <PlayHeader suit="black" icon="🤝" title="Euchre (pick your partner)" subtitle={`Hand ${rounds.length + 1}`} tv={<TvMode
           gameName="Euchre (pick your partner)"
           icon="🤝"
           statusLine={`Hand ${rounds.length + 1} · first to ${threshold}${trump ? ` · ${trumpDisplay(trump)}` : ""}`}
           rows={tvRows}
-        />
-      </h1>
+        />} />
       {conflictNotice && <div className="warning-banner">{conflictNotice}</div>}
       {scoreTable}
 

@@ -9,6 +9,7 @@ import OngoingGames from "../../../components/OngoingGames";
 import PlayerDot from "../../../components/PlayerDot";
 import { shortName } from "../../../data/playerNames";
 import GameInstructions from "../../../components/GameInstructions";
+import PlayHeader from "../../../components/PlayHeader";
 
 export default function CatchphraseSetup() {
   const [players, setPlayers] = useState([]);
@@ -76,9 +77,7 @@ export default function CatchphraseSetup() {
 
   return (
     <div>
-      <h1 className="page-title">
-        <span className="suit red">🎤</span> Catchphrase — Teams
-      </h1>
+      <PlayHeader suit="red" icon="🎤" title="Catchphrase" subtitle="Teams" />
       <OngoingGames gameType="catchphrase" />
 
       <GameInstructions players="2+ players (2 teams, any size)">

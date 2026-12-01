@@ -9,6 +9,7 @@ import OngoingGames from "../../../components/OngoingGames";
 import PlayerDot from "../../../components/PlayerDot";
 import { shortName } from "../../../data/playerNames";
 import GameInstructions from "../../../components/GameInstructions";
+import PlayHeader from "../../../components/PlayHeader";
 
 const MIN_PLAYERS = 3;
 
@@ -61,9 +62,7 @@ export default function PartnerSetup() {
 
   return (
     <div>
-      <h1 className="page-title">
-        <span className="suit black">🤝</span> Euchre (pick your partner) — Who's playing?
-      </h1>
+      <PlayHeader suit="black" icon="🤝" title="Euchre (pick your partner)" subtitle="Who's playing?" />
       <OngoingGames gameType="euchre-partner" />
 
       <GameInstructions players="3 or more players">

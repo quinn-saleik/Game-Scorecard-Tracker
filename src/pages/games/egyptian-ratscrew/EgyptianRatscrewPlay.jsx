@@ -11,6 +11,7 @@ import RoundHistory from "../../../components/RoundHistory";
 import TvMode from "../../../components/TvMode";
 import { recomputeTotals } from "../../../data/rounds";
 import SkeletonPage from "../../../components/Skeleton";
+import PlayHeader from "../../../components/PlayHeader";
 
 export default function EgyptianRatscrewPlay() {
   const { sessionId } = useParams();
@@ -100,10 +101,7 @@ export default function EgyptianRatscrewPlay() {
 
   return (
     <div>
-      <h1 className="page-title" style={{ justifyContent: "space-between" }}>
-        <span><span className="suit red">✋</span> Egyptian Ratscrew</span>
-        <TvMode gameName="Egyptian Ratscrew" icon="✋" statusLine={`Hand ${rounds.length + 1} · first to ${threshold}`} rows={tvRows} />
-      </h1>
+      <PlayHeader suit="red" icon="✋" title="Egyptian Ratscrew" tv={<TvMode gameName="Egyptian Ratscrew" icon="✋" statusLine={`Hand ${rounds.length + 1} · first to ${threshold}`} rows={tvRows} />} />
 
       <div className="card-surface">
         <h2>Wins (first to {threshold})</h2>

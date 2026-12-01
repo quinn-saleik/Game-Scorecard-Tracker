@@ -9,6 +9,7 @@ import OngoingGames from "../../../components/OngoingGames";
 import PlayerDot from "../../../components/PlayerDot";
 import { shortName } from "../../../data/playerNames";
 import GameInstructions from "../../../components/GameInstructions";
+import PlayHeader from "../../../components/PlayHeader";
 
 export default function ThirtyOneSetup() {
   const [players, setPlayers] = useState([]);
@@ -58,9 +59,7 @@ export default function ThirtyOneSetup() {
 
   return (
     <div>
-      <h1 className="page-title">
-        <span className="suit red">🂱</span> 31 — Who's playing?
-      </h1>
+      <PlayHeader suit="red" icon="🂱" title="31" subtitle="Who's playing?" />
       <OngoingGames gameType="thirty-one" />
 
       <GameInstructions players="2+ players">

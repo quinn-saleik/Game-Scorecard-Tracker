@@ -11,6 +11,7 @@ import RoundHistory from "../../../components/RoundHistory";
 import TvMode from "../../../components/TvMode";
 import { recomputeTotals } from "../../../data/rounds";
 import SkeletonPage from "../../../components/Skeleton";
+import PlayHeader from "../../../components/PlayHeader";
 
 function TeamNames({ players }) {
   return players.map((p, i) => (
@@ -110,10 +111,7 @@ export default function CodenamesPlay() {
 
   return (
     <div>
-      <h1 className="page-title" style={{ justifyContent: "space-between" }}>
-        <span><span className="suit black">🕵️</span> Codenames</span>
-        <TvMode gameName="Codenames" icon="🕵️" statusLine={`First to ${threshold}`} rows={tvRows} />
-      </h1>
+      <PlayHeader suit="black" icon="🕵️" title="Codenames" tv={<TvMode gameName="Codenames" icon="🕵️" statusLine={`First to ${threshold}`} rows={tvRows} />} />
 
       <div className="card-surface">
         <h2>Scores (first to {threshold})</h2>

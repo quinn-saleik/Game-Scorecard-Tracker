@@ -72,7 +72,7 @@ export default function Layout() {
       <ReactionToasts />
       <RedoWatcher />
       <main className="app-main" data-screen={pathname.includes("/play/") ? "play" : undefined}>
-        <PlayingNowBanner />
+        {!pathname.includes("/play/") && <PlayingNowBanner />}
         {/* Every route except Home is code-split (see App.jsx) — this
             fallback covers the brief gap while a game's chunk downloads.
             Top bar and nav stay put so it doesn't feel like a full reload. */}

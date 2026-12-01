@@ -10,6 +10,7 @@ import OngoingGames from "../../../components/OngoingGames";
 import PlayerDot from "../../../components/PlayerDot";
 import { shortName } from "../../../data/playerNames";
 import GameInstructions from "../../../components/GameInstructions";
+import PlayHeader from "../../../components/PlayHeader";
 
 const MIN_PLAYERS = 3;
 
@@ -72,9 +73,7 @@ export default function OhHeckSetup() {
 
   return (
     <div>
-      <h1 className="page-title">
-        <span className="suit black">🎯</span> Oh Heck! — Who's playing?
-      </h1>
+      <PlayHeader suit="black" icon="🎯" title="Oh Heck!" subtitle="Who's playing?" />
       <OngoingGames gameType="oh-heck" />
 
       <GameInstructions players="3+ players (fewer cards each if you're using one 52-card deck)">

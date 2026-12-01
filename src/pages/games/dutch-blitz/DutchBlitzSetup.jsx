@@ -9,6 +9,7 @@ import OngoingGames from "../../../components/OngoingGames";
 import PlayerDot from "../../../components/PlayerDot";
 import { shortName } from "../../../data/playerNames";
 import GameInstructions from "../../../components/GameInstructions";
+import PlayHeader from "../../../components/PlayHeader";
 
 export default function DutchBlitzSetup() {
   const [players, setPlayers] = useState([]);
@@ -56,9 +57,7 @@ export default function DutchBlitzSetup() {
 
   return (
     <div>
-      <h1 className="page-title">
-        <span className="suit red">🔺</span> Dutch Blitz — Who's playing?
-      </h1>
+      <PlayHeader suit="red" icon="🔺" title="Dutch Blitz" subtitle="Who's playing?" />
       <OngoingGames gameType="dutch-blitz" />
 
       <GameInstructions players="2-4 players">

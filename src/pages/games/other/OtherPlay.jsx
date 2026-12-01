@@ -12,6 +12,7 @@ import TvMode from "../../../components/TvMode";
 import { recomputeTotals } from "../../../data/rounds";
 import { signedValue, toggleSign, isNegative } from "../../../data/scoreInput";
 import SkeletonPage from "../../../components/Skeleton";
+import PlayHeader from "../../../components/PlayHeader";
 
 export default function OtherPlay() {
   const { sessionId } = useParams();
@@ -201,7 +202,7 @@ export default function OtherPlay() {
   if (winnerOnly) {
     return (
       <div>
-        <h1 className="page-title"><span className="suit black">{icon}</span> {gameName}</h1>
+        <PlayHeader suit="black" icon={icon} title={gameName} />
         {houseRules && (
           <div className="card-surface">
             <p style={{ margin: 0, color: "var(--muted)", fontSize: 14, lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{houseRules}</p>
@@ -238,7 +239,7 @@ export default function OtherPlay() {
   if (finishing) {
     return (
       <div>
-        <h1 className="page-title"><span className="suit black">{icon}</span> {gameName} — Finish game</h1>
+        <PlayHeader suit="black" icon={icon} title={gameName} subtitle="Finish game" />
         <div className="card-surface">
           <h2>Who won?</h2>
           <p style={{ color: "var(--muted)", fontSize: 14 }}>Tap to select — pick as many as apply (ties, teams, etc.), scores don't have to decide it.</p>
@@ -277,10 +278,7 @@ export default function OtherPlay() {
 
   return (
     <div>
-      <h1 className="page-title" style={{ justifyContent: "space-between" }}>
-        <span><span className="suit black">{icon}</span> {gameName} — Round {rounds.length + 1}</span>
-        <TvMode gameName={gameName} icon={icon} statusLine={`Round ${rounds.length + 1}${direction === "down" ? " · lowest wins" : ""}`} rows={tvRows} />
-      </h1>
+      <PlayHeader suit="black" icon={icon} title={gameName} subtitle={`Round ${rounds.length + 1}`} tv={<TvMode gameName={gameName} icon={icon} statusLine={`Round ${rounds.length + 1}${direction === "down" ? " · lowest wins" : ""}`} rows={tvRows} />} />
 
       {houseRules && (
         <div className="card-surface" style={{ paddingTop: 14, paddingBottom: showRules ? 20 : 14 }}>

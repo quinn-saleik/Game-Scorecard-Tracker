@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import { useLocation } from "react-router-dom";
 import { subscribeToInProgressSessions } from "../data/gameSessions";
 import { subscribeToPlayers } from "../data/players";
 import { GAME_LABELS } from "../data/stats";
@@ -20,10 +19,10 @@ function gameName(session) {
 // "Amy & Brad are playing Oh Heck · 🎉" — shown to signed-in players for any
 // game with action in the last 5 minutes that they're not in. One tap cheers
 // them on; "⋯" opens the other reactions. See data/playingNow.js.
-export default function PlayingNowBanner() {
+function PlayingNow({ variant }) {
   const whoamiId = useWhoamiId();
   // On a game screen it shrinks to a small chip so scoring keeps the room.
-  const onPlayScreen = useLocation().pathname.includes("/play/");
+  const onPlayScreen = variant === "chip";
   const [sessions, setSessions] = useState([]);
   const [players, setPlayers] = useState([]);
   const [tick, setTick] = useState(0);
@@ -166,4 +165,14 @@ export default function PlayingNowBanner() {
       {rows.length > MAX_ROWS && <p className="pn-more-games">+{rows.length - MAX_ROWS} more games going</p>}
     </div>
   );
+}
+
+// The full-width banner for every screen except a game screen.
+export default function PlayingNowBanner() {
+  return <PlayingNow variant="banner" />;
+}
+
+// The small "N playing" chip, shown in a game screen's header (PlayHeader).
+export function PlayingNowChip() {
+  return <PlayingNow variant="chip" />;
 }

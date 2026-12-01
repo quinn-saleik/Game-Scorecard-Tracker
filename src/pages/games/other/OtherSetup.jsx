@@ -18,6 +18,7 @@ import PlayerDot from "../../../components/PlayerDot";
 import { shortName } from "../../../data/playerNames";
 import GameInstructions from "../../../components/GameInstructions";
 import SkeletonPage from "../../../components/Skeleton";
+import PlayHeader from "../../../components/PlayHeader";
 
 const GAME_ICONS = ["🃏", "🎲", "🎯", "🀄", "♟️", "🎳", "🧩", "🎱", "🎮", "🀫", "🤴", "👑"];
 
@@ -229,9 +230,7 @@ export default function OtherSetup() {
   if (notFound) {
     return (
       <div>
-        <h1 className="page-title">
-          <span className="suit black">🃏</span> Game not found
-        </h1>
+        <PlayHeader suit="black" icon="🃏" title="Game not found" />
         <div className="card-surface">
           <p className="empty-state">This game may have been removed from the home screen.</p>
           <Link className="btn primary" to="/">Back to games</Link>
@@ -242,9 +241,7 @@ export default function OtherSetup() {
 
   return (
     <div>
-      <h1 className="page-title">
-        <span className="suit black">{icon}</span> {effectiveName ? `${effectiveName} — Set up` : "Other — Set up"}
-      </h1>
+      <PlayHeader suit="black" icon={icon} title={effectiveName || "Other"} subtitle="Set up" />
       <OngoingGames gameType="other" customName={effectiveName || undefined} />
 
       <GameInstructions players="2+ players">

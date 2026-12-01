@@ -11,6 +11,7 @@ import RoundHistory from "../../../components/RoundHistory";
 import TvMode from "../../../components/TvMode";
 import { recomputeTotals } from "../../../data/rounds";
 import SkeletonPage from "../../../components/Skeleton";
+import PlayHeader from "../../../components/PlayHeader";
 
 const DEAL_SIZE = 15;
 const TRUMP_SUITS = [
@@ -183,10 +184,7 @@ export default function Euchre15Play() {
   if (pendingFinish) {
     return (
       <div>
-        <h1 className="page-title" style={{ justifyContent: "space-between" }}>
-          <span><span className="suit black">🃏</span> Euchre (15-card) — Hand {rounds.length + 1}</span>
-          <TvMode gameName="Euchre (15-card)" icon="🃏" statusLine={`Hand ${rounds.length + 1} · first to ${threshold}`} rows={tvRows} />
-        </h1>
+        <PlayHeader suit="black" icon="🃏" title="Euchre (15-card)" subtitle={`Hand ${rounds.length + 1}`} tv={<TvMode gameName="Euchre (15-card)" icon="🃏" statusLine={`Hand ${rounds.length + 1} · first to ${threshold}`} rows={tvRows} />} />
         {conflictNotice && <div className="warning-banner">{conflictNotice}</div>}
         {scoreTable}
         <div className="card-surface">
@@ -246,10 +244,7 @@ export default function Euchre15Play() {
 
   return (
     <div>
-      <h1 className="page-title" style={{ justifyContent: "space-between" }}>
-        <span><span className="suit black">🃏</span> Euchre (15-card) — Hand {rounds.length + 1}</span>
-        <TvMode gameName="Euchre (15-card)" icon="🃏" statusLine={`Hand ${rounds.length + 1} · first to ${threshold}`} rows={tvRows} />
-      </h1>
+      <PlayHeader suit="black" icon="🃏" title="Euchre (15-card)" subtitle={`Hand ${rounds.length + 1}`} tv={<TvMode gameName="Euchre (15-card)" icon="🃏" statusLine={`Hand ${rounds.length + 1} · first to ${threshold}`} rows={tvRows} />} />
       {conflictNotice && <div className="warning-banner">{conflictNotice}</div>}
       {scoreTable}
 

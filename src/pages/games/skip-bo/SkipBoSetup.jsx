@@ -9,6 +9,7 @@ import OngoingGames from "../../../components/OngoingGames";
 import PlayerDot from "../../../components/PlayerDot";
 import { shortName } from "../../../data/playerNames";
 import GameInstructions from "../../../components/GameInstructions";
+import PlayHeader from "../../../components/PlayHeader";
 
 export default function SkipBoSetup() {
   const [players, setPlayers] = useState([]);
@@ -56,9 +57,7 @@ export default function SkipBoSetup() {
 
   return (
     <div>
-      <h1 className="page-title">
-        <span className="suit red">🔢</span> Skip-Bo — Who's playing?
-      </h1>
+      <PlayHeader suit="red" icon="🔢" title="Skip-Bo" subtitle="Who's playing?" />
       <OngoingGames gameType="skip-bo" />
 
       <GameInstructions players="2+ players">

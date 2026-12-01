@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import PlayHeader from "../../../components/PlayHeader";
 
 const VARIATIONS = [
   { icon: "👥", label: "2-Person", path: "/euchre/2p/setup", soon: false },
@@ -11,9 +12,7 @@ const VARIATIONS = [
 export default function EuchreVariationSelect() {
   return (
     <div>
-      <h1 className="page-title">
-        <span className="suit black">🌽</span> Euchre — Select variation
-      </h1>
+      <PlayHeader suit="black" icon="🌽" title="Euchre" subtitle="Select variation" />
       <div className="game-grid">
         {VARIATIONS.map((v) =>
           v.soon ? (

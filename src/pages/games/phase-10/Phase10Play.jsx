@@ -11,6 +11,7 @@ import RoundHistory from "../../../components/RoundHistory";
 import TvMode from "../../../components/TvMode";
 import { recomputeTotals } from "../../../data/rounds";
 import SkeletonPage from "../../../components/Skeleton";
+import PlayHeader from "../../../components/PlayHeader";
 
 const TOTAL_PHASES = 10;
 
@@ -190,10 +191,7 @@ export default function Phase10Play() {
   if (pendingFinish) {
     return (
       <div>
-        <h1 className="page-title" style={{ justifyContent: "space-between" }}>
-          <span><span className="suit black">🔟</span> Phase 10 — Hand {rounds.length + 1}</span>
-          <TvMode gameName="Phase 10" icon="🔟" statusLine={`Hand ${rounds.length + 1} · lowest score among finishers wins`} rows={tvRows} />
-        </h1>
+        <PlayHeader suit="black" icon="🔟" title="Phase 10" subtitle={`Hand ${rounds.length + 1}`} tv={<TvMode gameName="Phase 10" icon="🔟" statusLine={`Hand ${rounds.length + 1} · lowest score among finishers wins`} rows={tvRows} />} />
         {scoreTable}
         <div className="card-surface">
           <h2>🏆 {potentialWinners.map((p) => shortName(p)).join(" & ")} cleared all 10 phases with the lowest score!</h2>
@@ -216,10 +214,7 @@ export default function Phase10Play() {
 
   return (
     <div>
-      <h1 className="page-title" style={{ justifyContent: "space-between" }}>
-        <span><span className="suit black">🔟</span> Phase 10 — Hand {rounds.length + 1}</span>
-        <TvMode gameName="Phase 10" icon="🔟" statusLine={`Hand ${rounds.length + 1} · lowest score among finishers wins`} rows={tvRows} />
-      </h1>
+      <PlayHeader suit="black" icon="🔟" title="Phase 10" subtitle={`Hand ${rounds.length + 1}`} tv={<TvMode gameName="Phase 10" icon="🔟" statusLine={`Hand ${rounds.length + 1} · lowest score among finishers wins`} rows={tvRows} />} />
       {scoreTable}
 
       {phase === "phase" && (

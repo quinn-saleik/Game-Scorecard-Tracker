@@ -1531,8 +1531,8 @@ body { font-size: 16px; line-height: 1.4; }
 /* One primary action per screen: ghost buttons recede, the primary leads. */
 .btn.ghost { border-width: 1.5px; font-weight: 600; }
 .btn.primary { font-weight: 800; }
-[data-screen="play"] form > .btn-row:last-child > .btn.primary { flex: 2; }
-[data-screen="play"] form > .btn-row:last-child > .btn.ghost { flex: 1; }
+[data-screen="play"] form > .btn-row:last-child > .btn.primary { flex: 1 1 0; }
+[data-screen="play"] form > .btn-row:last-child > .btn.ghost { flex: 0 1 auto; }
 @media (max-width: 420px) {
   .pn-text { flex-basis: 100%; }
 }
@@ -1609,3 +1609,19 @@ body { font-size: 16px; line-height: 1.4; }
 .hof-line:first-of-type { border-top: 0; padding-top: 0; }
 .hof-line:last-child { padding-bottom: 0; }
 .hof-label { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* Game screen header (components/PlayHeader.jsx): name, then a subtitle line
+   with the "playing" chip and TV mode side by side on the right. */
+.play-head { position: relative; margin: 6px 0 12px; }
+.play-head .page-title { margin: 0 0 2px; }
+.play-head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.play-sub { margin: 0; font-size: 16px; font-weight: 700; color: var(--muted); }
+.play-head-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.pn-chip-row { position: static; margin: 0; }
+
+/* Game header: long names wrap with the icon pinned to the first line; tiny phones get a tighter action row */
+.play-head .page-title { line-height: 1.15; }
+.play-head .page-title .suit { vertical-align: top; }
+@media (max-width: 340px) {
+  [data-screen="play"] form > .btn-row:last-child > .btn { font-size: 14px; padding: 8px 6px; }
+}

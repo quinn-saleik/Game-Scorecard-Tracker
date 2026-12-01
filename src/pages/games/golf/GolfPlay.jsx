@@ -11,6 +11,7 @@ import RoundHistory from "../../../components/RoundHistory";
 import TvMode from "../../../components/TvMode";
 import { recomputeTotals } from "../../../data/rounds";
 import SkeletonPage from "../../../components/Skeleton";
+import PlayHeader from "../../../components/PlayHeader";
 
 export default function GolfPlay() {
   const { sessionId } = useParams();
@@ -134,10 +135,7 @@ export default function GolfPlay() {
 
     return (
       <div>
-        <h1 className="page-title" style={{ justifyContent: "space-between" }}>
-          <span><span className="suit black">⛳</span> Golf — Final hole complete</span>
-          <TvMode gameName="Golf" icon="⛳" statusLine="Final hole complete · lowest wins" rows={tvRows} />
-        </h1>
+        <PlayHeader suit="black" icon="⛳" title="Golf" subtitle="Final hole complete" tv={<TvMode gameName="Golf" icon="⛳" statusLine="Final hole complete · lowest wins" rows={tvRows} />} />
         {conflictNotice && <div className="warning-banner">{conflictNotice}</div>}
         <div className="card-surface">
           <h2>🏆 {winners.map((p) => shortName(p)).join(" & ")} wins!</h2>
@@ -205,10 +203,7 @@ export default function GolfPlay() {
 
   return (
     <div>
-      <h1 className="page-title" style={{ justifyContent: "space-between" }}>
-        <span><span className="suit black">⛳</span> Golf — Hole {rounds.length + 1} of {holes}</span>
-        <TvMode gameName="Golf" icon="⛳" statusLine={`Hole ${rounds.length + 1} of ${holes} · lowest wins`} rows={tvRows} />
-      </h1>
+      <PlayHeader suit="black" icon="⛳" title="Golf" subtitle={`Hole ${rounds.length + 1} of ${holes}`} tv={<TvMode gameName="Golf" icon="⛳" statusLine={`Hole ${rounds.length + 1} of ${holes} · lowest wins`} rows={tvRows} />} />
       {conflictNotice && <div className="warning-banner">{conflictNotice}</div>}
 
       <div className="card-surface">

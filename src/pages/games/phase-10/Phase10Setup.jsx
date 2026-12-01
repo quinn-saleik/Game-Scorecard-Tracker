@@ -9,6 +9,7 @@ import OngoingGames from "../../../components/OngoingGames";
 import PlayerDot from "../../../components/PlayerDot";
 import { shortName } from "../../../data/playerNames";
 import GameInstructions from "../../../components/GameInstructions";
+import PlayHeader from "../../../components/PlayHeader";
 
 export default function Phase10Setup() {
   const [players, setPlayers] = useState([]);
@@ -55,9 +56,7 @@ export default function Phase10Setup() {
 
   return (
     <div>
-      <h1 className="page-title">
-        <span className="suit black">🔟</span> Phase 10 — Who's playing?
-      </h1>
+      <PlayHeader suit="black" icon="🔟" title="Phase 10" subtitle="Who's playing?" />
       <OngoingGames gameType="phase-10" />
 
       <GameInstructions players="2+ players">

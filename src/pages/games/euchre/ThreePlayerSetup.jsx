@@ -9,6 +9,7 @@ import OngoingGames from "../../../components/OngoingGames";
 import PlayerDot from "../../../components/PlayerDot";
 import { shortName } from "../../../data/playerNames";
 import GameInstructions from "../../../components/GameInstructions";
+import PlayHeader from "../../../components/PlayHeader";
 
 export default function ThreePlayerSetup() {
   const [players, setPlayers] = useState([]);
@@ -62,9 +63,7 @@ export default function ThreePlayerSetup() {
 
   return (
     <div>
-      <h1 className="page-title">
-        <span className="suit black">🌽</span> Euchre (3-player) — Who's playing?
-      </h1>
+      <PlayHeader suit="black" icon="🌽" title="Euchre (3-player)" subtitle="Who's playing?" />
       <OngoingGames gameType="euchre-3p" />
 
       <GameInstructions players="Exactly 3 players">

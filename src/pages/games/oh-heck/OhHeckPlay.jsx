@@ -17,6 +17,7 @@ import RoundHistory from "../../../components/RoundHistory";
 import TvMode from "../../../components/TvMode";
 import { recomputeTotals } from "../../../data/rounds";
 import SkeletonPage from "../../../components/Skeleton";
+import PlayHeader from "../../../components/PlayHeader";
 
 // In-progress bidding/scoring for the CURRENT round lives on the session
 // document itself (session.live), not in this component's local state.
@@ -174,10 +175,7 @@ export default function OhHeckPlay() {
 
     return (
       <div>
-        <h1 className="page-title" style={{ justifyContent: "space-between" }}>
-          <span><span className="suit black">🎯</span> Oh Heck! — Final round complete</span>
-          <TvMode gameName="Oh Heck!" icon="🎯" statusLine="Final round complete" rows={tvRows} />
-        </h1>
+        <PlayHeader suit="black" icon="🎯" title="Oh Heck!" subtitle="Final round complete" tv={<TvMode gameName="Oh Heck!" icon="🎯" statusLine="Final round complete" rows={tvRows} />} />
         <div className="card-surface">
           <h2>🏆 {winners.map((p) => shortName(p)).join(" & ")}</h2>
           <table className="score-table">
@@ -225,10 +223,7 @@ export default function OhHeckPlay() {
       : `Round ${roundIndex + 1} of ${roundSequence.length}`;
 
   const header = (
-    <h1 className="page-title" style={{ justifyContent: "space-between" }}>
-      <span><span className="suit black">🎯</span> Oh Heck! — Round {roundIndex + 1} of {roundSequence.length} ({cardsThisRound} cards)</span>
-      <TvMode gameName="Oh Heck!" icon="🎯" statusLine={statusLine} rows={tvRows} />
-    </h1>
+    <PlayHeader suit="black" icon="🎯" title="Oh Heck!" subtitle={`Round ${roundIndex + 1} of ${roundSequence.length} (${cardsThisRound} cards)`} tv={<TvMode gameName="Oh Heck!" icon="🎯" statusLine={statusLine} rows={tvRows} />} />
   );
 
   const undoButton = rounds.length > 0 && (
