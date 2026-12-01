@@ -1603,3 +1603,9 @@ body { font-size: 16px; line-height: 1.4; }
 .skel-title { height: 28px; width: 46%; margin: 8px 0 18px; }
 .skel-tile { min-height: 100px; border-radius: 16px; }
 .skel .card-surface { box-shadow: none; }
+
+/* Hall of Fame: Winner overview lines */
+.hof-line { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-top: 1px solid var(--divider); }
+.hof-line:first-of-type { border-top: 0; padding-top: 0; }
+.hof-line:last-child { padding-bottom: 0; }
+.hof-label { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }

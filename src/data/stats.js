@@ -768,6 +768,10 @@ function topTies(items, valueOf) {
   return leaders.length ? { value: max, items: leaders } : null;
 }
 
+// The two percentage records in the Winner overview need a real sample, so a
+// 1-for-1 night doesn't crown anyone.
+export const HOF_MIN_GAMES = 10;
+
 // Each record is { players: [...], value } with EVERY player tied for the
 // lead (not just one), or null when nobody qualifies. Flip7 high score keeps
 // per-player dates, and rivalry returns every pair tied for most games.
@@ -780,6 +784,22 @@ export function computeHallOfFame(players, completedSessions) {
   if (mostGamesPlayed) mostGamesPlayed.players = mostGamesPlayed.players.map((r) => nameById.get(r.playerId));
   const mostWins = asRecord(topTies(allStats, (r) => r.wins));
   if (mostWins) mostWins.players = mostWins.players.map((r) => nameById.get(r.playerId));
+
+  // Winner overview (Hall of Fame): best win % and best weighted %, among players
+  // with at least HOF_MIN_GAMES games.
+  const qualified = allStats.filter((r) => r.gamesPlayed >= HOF_MIN_GAMES);
+  const highestWinPct = asRecord(topTies(qualified, (r) => r.winPct));
+  if (highestWinPct) highestWinPct.players = highestWinPct.players.map((r) => nameById.get(r.playerId));
+  const weightedChampion = asRecord(topTies(qualified, (r) => r.weightedWinPct || 0));
+  if (weightedChampion) weightedChampion.players = weightedChampion.players.map((r) => nameById.get(r.playerId));
+
+  // Most versatile: wins in the most different games (each custom game counts
+  // as its own game, same grouping as Stats).
+  const winGames = new Map(players.map((p) => [p.id, new Set()]));
+  for (const session of completedSessions) {
+    for (const id of session.winnerIds || []) winGames.get(id)?.add(gameGroupKey(session));
+  }
+  const mostVersatile = asRecord(topTies(players, (p) => winGames.get(p.id)?.size || 0));
 
   const longestStreakEver = asRecord(
     topTies(players, (p) => computePlayerDetail(p.id, players, completedSessions)?.longestStreak || 0)
@@ -883,5 +903,17 @@ export function computeHallOfFame(players, completedSessions) {
   const topPairs = topTies(pairs, (r) => r.gamesTogether);
   const rivalry = topPairs ? { value: topPairs.value, pairs: topPairs.items } : null;
 
-  return { mostGamesPlayed, mostWins, longestStreakEver, euchreRoyalty, flip7HighScore, tableRegular, rivalry, biggestAchiever };
+  return {
+    mostGamesPlayed,
+    mostWins,
+    highestWinPct,
+    weightedChampion,
+    mostVersatile,
+    longestStreakEver,
+    euchreRoyalty,
+    flip7HighScore,
+    tableRegular,
+    rivalry,
+    biggestAchiever,
+  };
 }

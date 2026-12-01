@@ -518,6 +518,40 @@ describe("computeHallOfFame", () => {
   });
 });
 
+describe("computeHallOfFame — winner overview and versatility", () => {
+  // p1 wins 6 of 10 two-player games; p2 wins 4.
+  const ten = Array.from({ length: 10 }, (_, i) =>
+    makeSession({ id: `w${i}`, gameType: "flip7", playerIds: ["p1", "p2"], winnerIds: [i < 6 ? "p1" : "p2"], completedAt: `2026-02-${String(i + 1).padStart(2, "0")}` })
+  );
+
+  it("needs HOF_MIN_GAMES games before crowning a win % or weighted champion", () => {
+    const few = computeHallOfFame(players, ten.slice(0, 9));
+    expect(few.highestWinPct).toBeNull();
+    expect(few.weightedChampion).toBeNull();
+    const enough = computeHallOfFame(players, ten);
+    expect(enough.highestWinPct.players.map((p) => p.id)).toEqual(["p1"]);
+    expect(enough.highestWinPct.value).toBe(60);
+    expect(enough.weightedChampion.players.map((p) => p.id)).toEqual(["p1"]);
+    expect(enough.weightedChampion.value).toBe(60); // 6 wins vs 5 expected: 50 * 1.2
+  });
+
+  it("counts the number of different games a player has won", () => {
+    const sessions = [
+      makeSession({ id: "v1", gameType: "flip7", playerIds: ["p1", "p2"], winnerIds: ["p1"], completedAt: "2026-03-01" }),
+      makeSession({ id: "v2", gameType: "flip7", playerIds: ["p1", "p2"], winnerIds: ["p1"], completedAt: "2026-03-02" }),
+      makeSession({ id: "v3", gameType: "oh-heck", playerIds: ["p1", "p2"], winnerIds: ["p1"], completedAt: "2026-03-03" }),
+      makeSession({ id: "v4", gameType: "golf", playerIds: ["p1", "p2"], winnerIds: ["p2"], completedAt: "2026-03-04" }),
+    ];
+    const hof = computeHallOfFame(players, sessions);
+    expect(hof.mostVersatile.players.map((p) => p.id)).toEqual(["p1"]);
+    expect(hof.mostVersatile.value).toBe(2); // flip7 + oh-heck, repeat wins count once
+  });
+
+  it("is null for versatility when nobody has won", () => {
+    expect(computeHallOfFame(players, []).mostVersatile).toBeNull();
+  });
+});
+
 describe("computeHallOfFame — ties", () => {
   it("lists every player tied for most games and most wins, not just one", () => {
     const sessions = [

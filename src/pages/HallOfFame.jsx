@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { subscribeToPlayers } from "../data/players";
 import { subscribeToCompletedSessions } from "../data/gameSessions";
-import { computeHallOfFame } from "../data/stats";
+import { computeHallOfFame, HOF_MIN_GAMES } from "../data/stats";
 import { useInScope, useSessionFilter } from "../data/favoriteVisibility";
 import ScopeToggle from "../components/ScopeToggle";
 import ChallengeCard from "../components/ChallengeCard";
@@ -18,6 +18,26 @@ function Trophy({ icon, title, empty, children }) {
         {icon} {title}
       </h2>
       {empty ? <p className="empty-state">Not enough games played yet.</p> : children}
+    </div>
+  );
+}
+
+// One line of the Winner overview: a small label, then who holds it and the number.
+function OverviewLine({ label, record, unit, minGames }) {
+  return (
+    <div className="hof-line">
+      <span className="hof-label">{label}</span>
+      {record ? (
+        <p style={{ margin: 0, fontSize: 15 }}>
+          <PlayerList players={record.players} /> — <strong>{record.value}</strong>
+          {unit === "%" ? "%" : ` ${unit}`}
+          {tiedEach(record.players)}
+        </p>
+      ) : (
+        <p style={{ margin: 0, fontSize: 14, color: "var(--muted)" }}>
+          {minGames ? `Needs a player with ${minGames}+ games.` : "No games yet."}
+        </p>
+      )}
     </div>
   );
 }
@@ -82,13 +102,21 @@ export default function HallOfFame() {
   const scopedSessions = sessions.filter(sessionInScope);
   // Records only name people in your circle (or everyone, with the switch).
   const scopedPlayers = players.filter((p) => playerInScope(p.id));
-  const { mostGamesPlayed, mostWins, longestStreakEver, euchreRoyalty, flip7HighScore, tableRegular, rivalry, biggestAchiever } =
+  const { mostGamesPlayed, mostWins, highestWinPct, weightedChampion, mostVersatile, longestStreakEver, euchreRoyalty, flip7HighScore, tableRegular, rivalry, biggestAchiever } =
     computeHallOfFame(scopedPlayers, scopedSessions);
 
   return (
     <div>
       <h1 className="page-title">🏆 Hall of Fame</h1>
       <ScopeToggle players={players} />
+      {scopedSessions.length > 0 && (
+        <div className="card-surface">
+          <h2>🥇 Winner overview</h2>
+          <OverviewLine label="Most wins" record={mostWins} unit="wins" />
+          <OverviewLine label="Highest win %" record={highestWinPct} unit="%" minGames={HOF_MIN_GAMES} />
+          <OverviewLine label="Weighted champion" record={weightedChampion} unit="weighted %" minGames={HOF_MIN_GAMES} />
+        </div>
+      )}
       {/* Family-wide on purpose: the challenge counts everyone's games. */}
       <ChallengeCard sessions={sessions} players={players} />
 
@@ -111,11 +139,11 @@ export default function HallOfFame() {
             )}
           </Trophy>
 
-          <Trophy icon="🥇" title="Most wins" empty={!mostWins}>
-            {mostWins && (
+          <Trophy icon="🧩" title="Most versatile" empty={!mostVersatile}>
+            {mostVersatile && (
               <p style={{ fontSize: 15 }}>
-                <PlayerList players={mostWins.players} /> — <strong>{mostWins.value}</strong> wins
-                {tiedEach(mostWins.players)}
+                <PlayerList players={mostVersatile.players} /> — won <strong>{mostVersatile.value}</strong> different games
+                {tiedEach(mostVersatile.players)}
               </p>
             )}
           </Trophy>
