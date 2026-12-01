@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { subscribeToSession, updateSession } from "../data/gameSessions";
 import { recomputeTotals } from "../data/rounds";
-import { haptic } from "../data/haptics";
 import { diffRounds } from "../data/undoRedo";
 
 const SHOW_MS = 60 * 1000;
@@ -51,7 +50,6 @@ export default function RedoWatcher() {
     try {
       const rounds = [...(session.rounds || []), redo];
       await updateSession(sessionId, { rounds, totals: recomputeTotals(session.gameType, session, rounds) });
-      haptic("tap");
       setRedo(null);
     } catch (e) {
       console.error("redo failed:", e);

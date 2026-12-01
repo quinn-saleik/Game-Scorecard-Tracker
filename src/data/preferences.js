@@ -21,10 +21,8 @@ export function getPreferences() {
   return {
     theme: stored.theme === "dark" ? "dark" : "light",
     textSize: TEXT_SIZES.includes(stored.textSize) ? stored.textSize : "normal",
-    // Feel: small animations and (where the phone supports it) vibration.
-    // On unless someone turned them off.
+    // Feel: small animations. On unless someone turned them off.
     motion: stored.motion !== false,
-    haptics: stored.haptics !== false,
   };
 }
 

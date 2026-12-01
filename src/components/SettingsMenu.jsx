@@ -80,15 +80,6 @@ export default function SettingsMenu() {
               >
                 ✨ Animations {prefs.motion ? "on" : "off"}
               </span>
-              <span
-                className={`player-chip ${prefs.haptics ? "selected" : ""}`}
-                onClick={() => update({ haptics: !prefs.haptics })}
-                style={{ padding: "6px 12px", fontSize: 13 }}
-                role="switch"
-                aria-checked={prefs.haptics}
-              >
-                📳 Vibration {prefs.haptics ? "on" : "off"}
-              </span>
             </div>
           </div>
         </>

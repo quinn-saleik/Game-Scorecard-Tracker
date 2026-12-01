@@ -3,7 +3,6 @@ import { useParams, useNavigate } from "react-router-dom";
 import confetti from "canvas-confetti";
 import { playFanfare } from "../data/fanfare";
 import WinnerReveal from "../components/WinnerReveal";
-import { haptic } from "../data/haptics";
 import { motionEnabled } from "../data/preferences";
 import { subscribeToSession, rematchSession } from "../data/gameSessions";
 import { subscribeToPlayers } from "../data/players";
@@ -104,7 +103,6 @@ export default function Recap() {
     if (reveal && (session.winnerIds || []).length) {
       setRevealOpen(true);
       playFanfare(session.winnerIds[0]);
-      haptic("success");
     }
     // canvas-confetti draws straight to <canvas>, so these need literal hex —
     // CSS custom properties don't resolve outside the DOM/CSSOM. Keep in

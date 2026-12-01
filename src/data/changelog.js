@@ -20,7 +20,7 @@ export const CHANGELOG = [
       "Home is tidier: the weekly challenge and What's new share one strip, and ongoing games fold into a dropdown.",
       "Stats: tap a column header to sort, and under each name a row of dots shows their last 8 results (gold = win).",
       "Bigger player pictures on scoreboards, Stats, the Hall of Fame and recaps.",
-      "Small animations and optional vibration, with switches in the ⚙️ menu under Feel.",
+      "Small animations, with a switch in the ⚙️ menu under Feel.",
       "Win celebrations now play a short fanfare, a different tune for each player.",
       "Weekly family challenge: a new shared goal every Monday, with a progress line on Home and trophies in the Hall of Fame. First one starts Nov 30.",
       "Wrapped is now the 🌟 in the top bar instead of a banner, and \"Tell me what you think!\" moved below the games.",
