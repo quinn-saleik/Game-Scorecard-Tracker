@@ -12,6 +12,7 @@ import TvMode from "../../../components/TvMode";
 import { recomputeTotals } from "../../../data/rounds";
 import SkeletonPage from "../../../components/Skeleton";
 import PlayHeader from "../../../components/PlayHeader";
+import ToGo from "../../../components/ToGo";
 
 function TeamNames({ players }) {
   return players.map((p, i) => (
@@ -120,11 +121,11 @@ export default function CatchphrasePlay() {
           <tbody>
             <tr>
               <td><TeamNames players={teamAPlayers} /></td>
-              <td className={teamATotal >= teamBTotal && teamATotal > 0 ? "leader" : ""}>{teamATotal}</td>
+              <td className={teamATotal >= teamBTotal && teamATotal > 0 ? "leader" : ""}>{teamATotal}<ToGo total={teamATotal} target={threshold} unit="point" /></td>
             </tr>
             <tr>
               <td><TeamNames players={teamBPlayers} /></td>
-              <td className={teamBTotal >= teamATotal && teamBTotal > 0 ? "leader" : ""}>{teamBTotal}</td>
+              <td className={teamBTotal >= teamATotal && teamBTotal > 0 ? "leader" : ""}>{teamBTotal}<ToGo total={teamBTotal} target={threshold} unit="point" /></td>
             </tr>
           </tbody>
         </table>

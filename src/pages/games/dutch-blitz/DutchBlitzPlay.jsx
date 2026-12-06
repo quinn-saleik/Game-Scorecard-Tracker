@@ -12,6 +12,7 @@ import TvMode from "../../../components/TvMode";
 import { recomputeTotals } from "../../../data/rounds";
 import SkeletonPage from "../../../components/Skeleton";
 import PlayHeader from "../../../components/PlayHeader";
+import ToGo from "../../../components/ToGo";
 
 export default function DutchBlitzPlay() {
   const { sessionId } = useParams();
@@ -140,6 +141,7 @@ export default function DutchBlitzPlay() {
                 <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={26} />{shortName(p)}</td>
                 <td className={(totals[p.id] || 0) === leaderTotal && leaderTotal > 0 ? "leader" : ""}>
                   {totals[p.id] || 0}
+                  <ToGo total={totals[p.id]} target={threshold} />
                 </td>
               </tr>
             ))}
