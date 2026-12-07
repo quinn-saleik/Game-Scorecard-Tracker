@@ -417,6 +417,7 @@ export default function Me() {
           <div className="btn-row">
             <Link className="btn ghost" to="/usage">📈 Usage</Link>
             <Link className="btn ghost" to="/feedback">💬 Feedback</Link>
+            <Link className="btn ghost" to="/errors">🛠️ Errors</Link>
           </div>
         </div>
       )}

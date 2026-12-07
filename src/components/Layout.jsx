@@ -18,6 +18,7 @@ import { installMicroMotion } from "../data/microMotion";
 import { installPlayAssist } from "../data/playAssist";
 import RedoWatcher from "./RedoWatcher";
 import SkeletonPage from "./Skeleton";
+import ErrorBoundary from "./ErrorBoundary";
 
 export default function Layout() {
   // Lazy initializer (not an effect) so it auto-opens once per device on
@@ -85,7 +86,9 @@ export default function Layout() {
             Top bar and nav stay put so it doesn't feel like a full reload. */}
         <Suspense fallback={<SkeletonPage />}>
           <div key={pathname} className="page-fade">
-            <Outlet />
+            <ErrorBoundary>
+              <Outlet />
+            </ErrorBoundary>
           </div>
         </Suspense>
       </main>

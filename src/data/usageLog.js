@@ -26,7 +26,7 @@ export function normalizePath(path) {
   return "/" + out.join("/");
 }
 
-function deviceId() {
+export function deviceId() {
   try {
     let id = localStorage.getItem(DEVICE_KEY);
     if (!id) {
@@ -39,7 +39,7 @@ function deviceId() {
   }
 }
 
-function loggingOff() {
+export function loggingOff() {
   try {
     return localStorage.getItem(OFF_KEY) === "1";
   } catch {

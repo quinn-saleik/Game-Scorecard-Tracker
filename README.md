@@ -136,3 +136,29 @@ No login for players — anyone with the site link can use it, matching a truste
 ## Adding the next game
 
 Each game gets its own folder under `src/pages/games/<game>/` with a Setup screen (who's playing + config) and a Play screen (turn-by-turn scoring), following the pattern in `src/pages/games/flip7/`. Wire new routes into `src/App.jsx` and add a tile to `src/pages/Home.jsx`. The `gameSessions` and `stats` data layers are already generic — no changes needed there for a new game, as long as it stores `players`, `totals`, and `winnerIds` the same way.
+
+## Checks, deploys and monitoring
+
+**Checks and deploys** (`.github/workflows/deploy.yml`). Every push and pull request runs lint, the tests and a build. Pushes to `main` that pass then publish `firestore.rules` and deploy the site, in that order, so the new app never runs against old rules. If a check fails, nothing is deployed.
+
+**Publishing the Firestore rules automatically** (optional, one-time):
+
+1. Firebase console → Project settings → Service accounts → Generate new private key (downloads a JSON file).
+2. Google Cloud console → IAM: give that service account the **Firebase Rules Admin** role (and **Service Usage Consumer**, which the CLI needs).
+3. GitHub repo → Settings → Secrets and variables → Actions → New repository secret named `FIREBASE_SERVICE_ACCOUNT`, with the whole JSON file as the value.
+
+Without that secret the workflow skips the rules step and says so in its log; you can still paste `firestore.rules` into the console by hand. Never commit the JSON file.
+
+**App Check** (blocks scripts that copied the public API key; optional, inert until the key is set):
+
+1. Register the site at google.com/recaptcha/admin as **reCAPTCHA v3** with your GitHub Pages domain. Copy the site key and secret key.
+2. Firebase console → App Check → your web app → reCAPTCHA v3 → paste the secret key.
+3. Add the site key as a GitHub secret named `VITE_APPCHECK_SITE_KEY` (and to `.env` for local use), then deploy.
+4. App Check → Firestore → leave it on **Monitor** for a week and check that nearly all requests show as verified (phones need to open the new version first).
+5. Only then switch it to **Enforce**. Old cached versions of the app stop working at that point until they reload.
+
+For local development, a debug token is printed in the browser console; add it under App Check → Apps → Manage debug tokens.
+
+**Error log.** If the app throws on someone's phone, one small report is written to the `scorecard_errors` collection (at most 5 per session, one per distinct crash, never while offline). The owner sees them under Me → Owner tools → Errors, grouped by problem with how often, on how many devices, the screen and the app version (the build's commit id). A crashing screen shows "Something went wrong" with Reload instead of a blank page. Add the `scorecard_errors` block from `firestore.rules` if you publish rules by hand.
+
+**Offline.** `public/sw.js` keeps the app's files on the phone: build files load from cache first, other files try the network for 3 seconds and then fall back to the cache, and fonts are cached. After one visit the app opens with no connection.

@@ -107,6 +107,25 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // ---- scorecard_errors/{errorId} (crash reports from people's phones) ----
+    // Any signed-in device can report one (the app caps this at a handful per
+    // session) and read them (the owner-only /errors page); never edited or
+    // deleted from the client. Every field is length-capped.
+    match /scorecard_errors/{errorId} {
+      allow create: if isAuthed()
+        && request.resource.data.keys().hasOnly(['message', 'stack', 'source', 'page', 'build', 'playerId', 'deviceId', 'fp', 'createdAt'])
+        && request.resource.data.message is string && request.resource.data.message.size() <= 300
+        && request.resource.data.source in ['error', 'promise', 'react']
+        && request.resource.data.fp is string && request.resource.data.fp.size() <= 20
+        && optionalField(request.resource.data, 'stack', 1500)
+        && optionalField(request.resource.data, 'page', 100)
+        && optionalField(request.resource.data, 'build', 12)
+        && optionalField(request.resource.data, 'playerId', 80)
+        && optionalField(request.resource.data, 'deviceId', 40);
+      allow read: if isAuthed();
+      allow update, delete: if false;
+    }
+
     // ---- scorecard_presence/{playerId} (who is on the app right now) ----
     // One doc per player, rewritten about once a minute while the app is open.
     // Never deleted; a stale seenAt just means "not here any more".

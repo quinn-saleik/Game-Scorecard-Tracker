@@ -5,6 +5,7 @@
 // Firebase project settings). See README.md for step-by-step setup.
 
 import { initializeApp } from "firebase/app";
+import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
 import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager } from "firebase/firestore";
 import { getAuth, signInAnonymously, onAuthStateChanged } from "firebase/auth";
 
@@ -18,6 +19,26 @@ const firebaseConfig = {
 };
 
 export const app = initializeApp(firebaseConfig);
+
+// App Check: proves a request comes from this real site (via invisible reCAPTCHA
+// v3) rather than a script that copied the public API key. Switched on only when
+// VITE_APPCHECK_SITE_KEY is set, so the app runs exactly as before until you add
+// the key. Keep Firebase's App Check in "Monitor" mode first and only "Enforce"
+// once the dashboard shows verified traffic from everyone (see README).
+// On localhost a debug token is printed in the browser console; register it under
+// App Check > Apps > Manage debug tokens.
+const appCheckSiteKey = import.meta.env.VITE_APPCHECK_SITE_KEY;
+if (appCheckSiteKey) {
+  try {
+    if (import.meta.env.DEV) self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+    initializeAppCheck(app, {
+      provider: new ReCaptchaV3Provider(appCheckSiteKey),
+      isTokenAutoRefreshEnabled: true,
+    });
+  } catch (err) {
+    console.warn("App Check unavailable:", err);
+  }
+}
 // Offline cache: games and players are kept on the phone (IndexedDB), so the app
 // opens instantly, only downloads what changed, and keeps working when the wifi
 // drops (writes queue and send themselves later; see data/writeSettle.js). If a

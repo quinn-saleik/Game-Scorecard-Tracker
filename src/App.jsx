@@ -18,6 +18,7 @@ const Recap = lazy(() => import("./pages/Recap"));
 const GameHistoryDetail = lazy(() => import("./pages/GameHistoryDetail"));
 const Feedback = lazy(() => import("./pages/Feedback"));
 const Usage = lazy(() => import("./pages/Usage"));
+const Errors = lazy(() => import("./pages/Errors"));
 const Flip7Setup = lazy(() => import("./pages/games/flip7/Flip7Setup"));
 const Flip7Play = lazy(() => import("./pages/games/flip7/Flip7Play"));
 const OhHeckSetup = lazy(() => import("./pages/games/oh-heck/OhHeckSetup"));
@@ -88,6 +89,7 @@ function App() {
         {/* Not in the nav bar on purpose — see src/pages/Feedback.jsx. */}
         <Route path="/feedback" element={<Feedback />} />
         <Route path="/usage" element={<Usage />} />
+        <Route path="/errors" element={<Errors />} />
         <Route path="/flip7/setup" element={<Flip7Setup />} />
         <Route path="/flip7/play/:sessionId" element={<Flip7Play />} />
         <Route path="/oh-heck/setup" element={<OhHeckSetup />} />

@@ -7,6 +7,11 @@ export default defineConfig({
   // Relative base so the built assets resolve correctly no matter what path
   // GitHub Pages serves the app from (e.g. https://user.github.io/repo-name/).
   base: './',
+  // Short commit id stamped into the build (set by GitHub Actions as GITHUB_SHA)
+  // so each error report says which version of the app it came from.
+  define: {
+    __BUILD_ID__: JSON.stringify((process.env.GITHUB_SHA || 'dev').slice(0, 7)),
+  },
   // Pure-logic tests (scoring math, stats aggregation) — no DOM needed, so
   // the default 'node' environment is enough and keeps runs fast.
   test: {
