@@ -6,6 +6,8 @@ import AppIcon from "./AppIcon";
 import FirstRunTour from "./FirstRunTour";
 import TvFinishWatcher from "./TvFinishWatcher";
 import JoinToast from "./JoinToast";
+import HolidayGreeting from "./HolidayGreeting";
+import { snowBurst } from "../data/winterEffects";
 import OfflinePill from "./OfflinePill";
 import WhosOnIcon from "./WhosOnIcon";
 import { usePresenceHeartbeat } from "../data/presence";
@@ -64,7 +66,7 @@ export default function Layout() {
   return (
     <>
       <div className="top-bar">
-        <Link to="/" className="brand">
+        <Link to="/" className="brand" onClick={() => document.documentElement.classList.contains("winter") && snowBurst(1200)}>
           <AppIcon size={34} />
           <span>Scorecard</span>
         </Link>
@@ -79,6 +81,7 @@ export default function Layout() {
       <TvFinishWatcher />
       <ReactionToasts />
       <JoinToast />
+      <HolidayGreeting />
       <RedoWatcher />
       <main className="app-main" data-screen={pathname.includes("/play/") ? "play" : undefined}>
         {/* Every route except Home is code-split (see App.jsx) — this

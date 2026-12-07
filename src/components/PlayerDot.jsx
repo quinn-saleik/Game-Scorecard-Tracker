@@ -1,10 +1,13 @@
 // A small identity marker shown beside a player's name — never a color or
 // emoji/photo standing in for the name itself, always alongside the text.
-export default function PlayerDot({ color, avatar, photo, size = 18 }) {
+// `hat`: marks the dot so the winter theme (src/winter.css) can put a Santa hat on it; draws
+// nothing at any other time of year.
+export default function PlayerDot({ color, avatar, photo, size = 18, hat = false }) {
+  const hatClass = hat ? "hat-host" : undefined;
   const gap = size >= 26 ? 8 : 6;
   if (photo) {
     return (
-      <span style={{ display: "inline-flex", alignItems: "center", marginRight: gap, verticalAlign: "middle" }}>
+      <span className={hatClass} style={{ display: "inline-flex", alignItems: "center", marginRight: gap, verticalAlign: "middle" }}>
         <img
           src={photo}
           alt=""
@@ -29,7 +32,7 @@ export default function PlayerDot({ color, avatar, photo, size = 18 }) {
     // image). This is what makes color+avatar feel like a deliberate
     // combo instead of two separate, disconnected markers.
     return (
-      <span style={{ display: "inline-flex", alignItems: "center", marginRight: gap, verticalAlign: "middle" }}>
+      <span className={hatClass} style={{ display: "inline-flex", alignItems: "center", marginRight: gap, verticalAlign: "middle" }}>
         <span
           aria-hidden="true"
           style={{
@@ -52,7 +55,7 @@ export default function PlayerDot({ color, avatar, photo, size = 18 }) {
   }
 
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 4, marginRight: gap, verticalAlign: "middle" }}>
+    <span className={hatClass} style={{ display: "inline-flex", alignItems: "center", gap: 4, marginRight: gap, verticalAlign: "middle" }}>
       <span
         aria-hidden="true"
         style={{

@@ -3,7 +3,7 @@
 // allowed to show, and the others wait their turn instead of stacking.
 import { useEffect, useSyncExternalStore } from "react";
 
-export const BANNER_PRIORITY = { reveal: 4, reaction: 3, redo: 2, join: 1 };
+export const BANNER_PRIORITY = { greeting: 5, reveal: 4, reaction: 3, redo: 2, join: 1 };
 
 const claims = new Map(); // id -> priority
 const listeners = new Set();

@@ -107,6 +107,8 @@ export default function Stats() {
     weighted: (p) => (p.gamesPlayed >= MIN_GAMES_FOR_RATING ? p.weightedWinPct : null),
     most: (p) => (p.gamesPlayed ? p.favoriteGame : null),
   };
+  // Whoever has the most wins (ties share it) wears the winter Santa hat.
+  const topWins = Math.max(0, ...visiblePlayerStats.map((p) => p.wins || 0));
   const tableRows = sortRows(visiblePlayerStats, sort.key, sort.dir, COLUMN_VALUE);
   const toggleSort = (key) =>
     setSort((cur) => (cur.key === key ? { key, dir: cur.dir === "asc" ? "desc" : "asc" } : { key, dir: defaultDir(key) }));
@@ -267,7 +269,7 @@ export default function Stats() {
                     <tr key={p.playerId}>
                       <td>
                         <Link to={`/players/${p.playerId}`} style={{ color: "var(--text-on-surface)", fontWeight: 600 }}>
-                          <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={28} />{shortName(p)}
+                          <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={28} hat={topWins > 0 && p.wins === topWins} />{shortName(p)}
                         </Link>
                         <FormDots results={recentForm(p.playerId, scopedSessions)} />
                       </td>

@@ -79,3 +79,41 @@ html.winter .wv-avatar { margin-top: 18px; }
 html.winter .wv-crown { font-size: 0; width: 96px; height: 64px; top: -44px; background: radial-gradient(circle at 84px 8px, #fff 0 9px, transparent 10px); }
 html.winter .wv-crown::before { content: ""; position: absolute; left: 14px; top: 4px; width: 62px; height: 44px; background: #d6142e; border: 3px solid var(--outline); border-radius: 70% 30% 6px 6px / 100% 100% 6px 6px; transform: rotate(-8deg); }
 html.winter .wv-crown::after { content: ""; position: absolute; left: 4px; top: 38px; width: 82px; height: 20px; background: #fff; border: 3px solid var(--outline); border-radius: 12px; }
+
+/* Santa hat on whoever has the most wins (PlayerDot `hat`, Stats and Hall of Fame). */
+html.winter .hat-host { position: relative; }
+html.winter .hat-host::before {
+  content: ""; position: absolute; left: -4px; top: -10px; width: 20px; height: 16px; z-index: 2; pointer-events: none;
+  background: linear-gradient(#fff, #fff) 0 100% / 100% 5px no-repeat, #d6142e;
+  border: 1.5px solid var(--outline); border-radius: 70% 30% 3px 3px / 100% 100% 3px 3px; transform: rotate(-14deg);
+}
+html.winter .hat-host::after {
+  content: ""; position: absolute; left: 12px; top: -13px; width: 7px; height: 7px; z-index: 3; pointer-events: none;
+  background: #fff; border: 1.5px solid var(--outline); border-radius: 50%;
+}
+
+/* Weekly challenge meter: candy-cane fill with a gold ornament at the leading edge. */
+html.winter .challenge-bar { height: 16px; background: #0f3a2c; border-color: #fff; }
+html.winter .challenge-bar-fill {
+  background:
+    radial-gradient(circle at calc(100% - 7px) 50%, #ffe08a 0 4px, transparent 5px),
+    repeating-linear-gradient(135deg, #d6142e 0 8px, #fff 8px 16px);
+  background-color: #d6142e;
+}
+
+/* Christmas greeting (components/HolidayGreeting.jsx). */
+html.winter .holiday-greeting {
+  position: fixed; inset: 0; z-index: 9000; display: flex; align-items: center; justify-content: center; padding: 24px;
+  background: radial-gradient(120% 70% at 50% 30%, #2a5aa8 0%, #123069 55%, #081433 100%);
+  animation: hg-in 0.35s ease both;
+}
+html.winter .hg-card { max-width: 340px; text-align: center; color: var(--on-cover); }
+html.winter .hg-tree { font-size: 72px; line-height: 1; filter: drop-shadow(0 0 18px rgba(255, 224, 138, 0.55)); }
+html.winter .hg-card h2 { margin: 14px 0 6px; font-size: 30px; line-height: 1.15; color: var(--on-cover); text-wrap: balance; }
+html.winter .hg-card p { margin: 0 0 22px; font-size: 17px; color: var(--on-cover-muted); }
+@keyframes hg-in { from { opacity: 0; } to { opacity: 1; } }
+html.winter.no-motion .holiday-greeting { animation: none; }
+@media (prefers-reduced-motion: reduce) { html.winter .holiday-greeting { animation: none; } }
+
+/* Room for the hat above the avatar in the Winner overview. */
+html.winter .hof-line p:has(.hat-host) { padding-top: 12px; }
