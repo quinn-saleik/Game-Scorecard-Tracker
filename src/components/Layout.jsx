@@ -6,6 +6,7 @@ import AppIcon from "./AppIcon";
 import FirstRunTour from "./FirstRunTour";
 import TvFinishWatcher from "./TvFinishWatcher";
 import JoinToast from "./JoinToast";
+import OfflinePill from "./OfflinePill";
 import WhosOnIcon from "./WhosOnIcon";
 import { usePresenceHeartbeat } from "../data/presence";
 import { useWhoamiId } from "../data/whoami";
@@ -72,6 +73,7 @@ export default function Layout() {
           <SettingsMenu onShowTour={() => setTourOpen(true)} />
         </div>
       </div>
+      <OfflinePill />
       {tourOpen && <FirstRunTour onClose={() => setTourOpen(false)} />}
       <TvFinishWatcher />
       <ReactionToasts />

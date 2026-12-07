@@ -21,6 +21,7 @@ import {
 } from "firebase/firestore";
 import { db, authReady } from "../firebase";
 import { onSnapshotAuthed } from "./authedSnapshot";
+import { settleWrite } from "./writeSettle";
 
 const customGamesCol = collection(db, "customGames");
 
@@ -47,15 +48,17 @@ export async function saveCustomGame(name, config, icon) {
   const trimmed = (name || "").trim();
   if (!trimmed) throw new Error("Name the game first.");
   const id = slugifyGameName(trimmed);
-  await setDoc(
-    doc(customGamesCol, id),
-    {
-      name: trimmed,
-      icon: icon || "🃏",
-      config: { ...DEFAULT_GAME_CONFIG, ...config },
-      updatedAt: serverTimestamp(),
-    },
-    { merge: true }
+  await settleWrite(
+    setDoc(
+      doc(customGamesCol, id),
+      {
+        name: trimmed,
+        icon: icon || "🃏",
+        config: { ...DEFAULT_GAME_CONFIG, ...config },
+        updatedAt: serverTimestamp(),
+      },
+      { merge: true }
+    )
   );
   return id;
 }

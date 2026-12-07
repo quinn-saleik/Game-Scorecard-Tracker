@@ -4,7 +4,7 @@
 import {
   collection,
   doc,
-  addDoc,
+  setDoc,
   updateDoc,
   deleteDoc,
   query,
@@ -15,6 +15,7 @@ import {
 import { db, authReady } from "../firebase";
 import { getInitialTotals } from "./rounds";
 import { onSnapshotAuthed } from "./authedSnapshot";
+import { settleWrite } from "./writeSettle";
 
 const sessionsCol = collection(db, "gameSessions");
 
@@ -26,7 +27,8 @@ const sessionsCol = collection(db, "gameSessions");
 // 3-player starts everyone at 15 and counts down instead of up from 0).
 export async function createSession({ gameType, gameLabel, players, config, initialTotals }) {
   await authReady;
-  const ref = await addDoc(sessionsCol, {
+  const ref = doc(sessionsCol); // id up front, so starting a game works offline too
+  await settleWrite(setDoc(ref, {
     gameType,
     gameLabel: gameLabel || gameType,
     players,
@@ -38,24 +40,26 @@ export async function createSession({ gameType, gameLabel, players, config, init
     startedAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
     completedAt: null,
-  });
+  }));
   return ref.id;
 }
 
 export async function updateSession(sessionId, partial) {
   await authReady;
   // updatedAt = last time anyone scored; the playing-now banner reads it.
-  await updateDoc(doc(sessionsCol, sessionId), { ...partial, updatedAt: serverTimestamp() });
+  await settleWrite(updateDoc(doc(sessionsCol, sessionId), { ...partial, updatedAt: serverTimestamp() }));
 }
 
 export async function completeSession(sessionId, { winnerIds, totals }) {
   await authReady;
-  await updateDoc(doc(sessionsCol, sessionId), {
-    status: "completed",
-    winnerIds,
-    totals,
-    completedAt: serverTimestamp(),
-  });
+  await settleWrite(
+    updateDoc(doc(sessionsCol, sessionId), {
+      status: "completed",
+      winnerIds,
+      totals,
+      completedAt: serverTimestamp(),
+    })
+  );
 }
 
 // "Play again" from a finished game's Recap screen: same game type, same
@@ -66,7 +70,8 @@ export async function completeSession(sessionId, { winnerIds, totals }) {
 // only has to live in one place. Skips Setup entirely.
 export async function rematchSession(session) {
   await authReady;
-  const ref = await addDoc(sessionsCol, {
+  const ref = doc(sessionsCol); // id up front, so starting a game works offline too
+  await settleWrite(setDoc(ref, {
     gameType: session.gameType,
     gameLabel: session.gameLabel || session.gameType,
     players: session.players,
@@ -78,7 +83,7 @@ export async function rematchSession(session) {
     startedAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
     completedAt: null,
-  });
+  }));
   return ref.id;
 }
 
@@ -87,7 +92,7 @@ export async function rematchSession(session) {
 // of the trash (see softDeleteSession below).
 export async function deleteSession(sessionId) {
   await authReady;
-  await deleteDoc(doc(sessionsCol, sessionId));
+  await settleWrite(deleteDoc(doc(sessionsCol, sessionId)));
 }
 
 // Soft delete for a *completed* game: marks it trashed instead of removing
@@ -97,12 +102,12 @@ export async function deleteSession(sessionId) {
 // recoverable until someone empties the trash (deleteSession).
 export async function softDeleteSession(sessionId) {
   await authReady;
-  await updateDoc(doc(sessionsCol, sessionId), { deletedAt: serverTimestamp() });
+  await settleWrite(updateDoc(doc(sessionsCol, sessionId), { deletedAt: serverTimestamp() }));
 }
 
 export async function restoreSession(sessionId) {
   await authReady;
-  await updateDoc(doc(sessionsCol, sessionId), { deletedAt: null });
+  await settleWrite(updateDoc(doc(sessionsCol, sessionId), { deletedAt: null }));
 }
 
 export function subscribeToSession(sessionId, callback) {

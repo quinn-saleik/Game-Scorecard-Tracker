@@ -12,6 +12,7 @@ import { doc, setDoc, collection, serverTimestamp } from "firebase/firestore";
 import { db, authReady } from "../firebase";
 import { onSnapshotAuthed } from "./authedSnapshot";
 import { BEAT_MS, areaFromPath } from "./presenceLogic";
+import { isOffline } from "./writeSettle";
 
 let docs = null; // null until the first snapshot
 let stopListening = null;
@@ -73,7 +74,7 @@ export function usePresenceHeartbeat(playerId, pathname) {
   path.current = pathname;
 
   function send(minGap) {
-    if (!playerId || (typeof document !== "undefined" && document.hidden)) return;
+    if (!playerId || isOffline() || (typeof document !== "undefined" && document.hidden)) return;
     const now = Date.now();
     if (now - last.current < minGap) return;
     last.current = now;

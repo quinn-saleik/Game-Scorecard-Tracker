@@ -7,10 +7,12 @@ import { db, authReady } from "../firebase";
 
 import { REACTION_TYPES } from "./reactionsLogic";
 import { onSnapshotAuthed } from "./authedSnapshot";
+import { isOffline } from "./writeSettle";
 export * from "./reactionsLogic";
 
 export async function sendReaction(session, type, fromId, fromName) {
-  if (!REACTION_TYPES.includes(type) || !fromId) return;
+  // A cheer is only worth sending now: queued offline it would pop up late.
+  if (!REACTION_TYPES.includes(type) || !fromId || isOffline()) return;
   await authReady;
   await addDoc(collection(db, "scorecard_reactions"), {
     sessionId: session.id,
@@ -24,7 +26,7 @@ export async function sendReaction(session, type, fromId, fromName) {
 
 // A reaction to one person who is on the app but not in a game (no session).
 export async function sendReactionToPlayer(toId, type, fromId, fromName) {
-  if (!REACTION_TYPES.includes(type) || !fromId || !toId) return;
+  if (!REACTION_TYPES.includes(type) || !fromId || !toId || isOffline()) return;
   await authReady;
   await addDoc(collection(db, "scorecard_reactions"), {
     sessionId: "",

@@ -1650,3 +1650,7 @@ body { font-size: 16px; line-height: 1.4; }
 /* "24 to go" under a total once a player is close to the target (components/ToGo.jsx) */
 .to-go { display: block; margin-top: 2px; font-size: 13px; font-weight: 700; line-height: 1.15; color: #8a5f00; }
 html.dark .to-go { color: var(--gold); }
+
+/* Offline bar under the top bar (components/OfflinePill.jsx) */
+.offline-pill { padding: 7px 16px; text-align: center; font-size: 14px; font-weight: 700; background: #3a2a05; color: #ffe08a; border-bottom: 2px solid rgba(255, 224, 138, 0.35); }
+.offline-pill.back { background: #0d3a24; color: #9af0c0; border-bottom-color: rgba(154, 240, 192, 0.35); }

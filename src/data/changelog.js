@@ -3,12 +3,12 @@
 // ships; `id` must be unique and is what the "NEW" dot compares against.
 export const CHANGELOG = [
   {
-    id: "2026-12-winter",
+    id: "2026-12-offline",
     date: "2026-12-07",
-    title: "Winter theme & points to go",
-    summary: "A winter theme arrives on Christmas Eve, plus how many points a player needs to win.",
+    title: "Offline scoring & points to go",
+    summary: "Keep scoring when the wifi drops, plus how many points a player needs to win.",
     items: [
-      "Coming Christmas Eve: a winter theme with snow, a string of lights, candy-cane cards and a Santa hat for the winner, through New Year's Day. You can turn it off any time in Settings.",
+      "Works offline: if the wifi drops, keep scoring. A small bar says you're offline, and everything syncs when you're back. The app also opens faster now.",
       "Points to go: in Flip7, Nertz, Dutch Blitz, Catchphrase and Skip-Bo, a small \"24 to go\" appears under a player's total once they're close to winning.",
     ],
   },

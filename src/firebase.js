@@ -5,7 +5,7 @@
 // Firebase project settings). See README.md for step-by-step setup.
 
 import { initializeApp } from "firebase/app";
-import { getFirestore } from "firebase/firestore";
+import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager } from "firebase/firestore";
 import { getAuth, signInAnonymously, onAuthStateChanged } from "firebase/auth";
 
 const firebaseConfig = {
@@ -18,7 +18,20 @@ const firebaseConfig = {
 };
 
 export const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app);
+// Offline cache: games and players are kept on the phone (IndexedDB), so the app
+// opens instantly, only downloads what changed, and keeps working when the wifi
+// drops (writes queue and send themselves later; see data/writeSettle.js). If a
+// browser won't allow it (some private modes), fall back to the plain online-only
+// database, which is how the app worked before.
+function openDb() {
+  try {
+    return initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
+  } catch (err) {
+    console.warn("Offline cache unavailable, running online-only:", err);
+    return getFirestore(app);
+  }
+}
+export const db = openDb();
 export const auth = getAuth(app);
 
 // We use silent anonymous auth (no login screen for users) purely so
