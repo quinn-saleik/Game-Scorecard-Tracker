@@ -2,9 +2,11 @@ import { describe, it, expect } from "vitest";
 import { isWinterSeason, winterActive } from "./seasonal";
 
 describe("isWinterSeason", () => {
-  it("covers December and New Year's Day only", () => {
+  it("covers Christmas Eve through New Year's Day only", () => {
     expect(isWinterSeason(new Date(2026, 10, 30))).toBe(false);
-    expect(isWinterSeason(new Date(2026, 11, 1))).toBe(true);
+    expect(isWinterSeason(new Date(2026, 11, 1))).toBe(false);
+    expect(isWinterSeason(new Date(2026, 11, 23))).toBe(false);
+    expect(isWinterSeason(new Date(2026, 11, 24))).toBe(true);
     expect(isWinterSeason(new Date(2026, 11, 25))).toBe(true);
     expect(isWinterSeason(new Date(2026, 11, 31))).toBe(true);
     expect(isWinterSeason(new Date(2027, 0, 1))).toBe(true);
