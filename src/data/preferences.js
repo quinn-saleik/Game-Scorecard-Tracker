@@ -3,6 +3,8 @@
 // different settings, and there's no per-device user account to hang a
 // synced preference off of, so localStorage is the right tool here (unlike
 // game data, this never needs to be shared or backed up).
+import { winterActive } from "./seasonal";
+
 const STORAGE_KEY = "scorecard-preferences";
 
 const TEXT_SIZES = ["normal", "large", "xlarge"];
@@ -23,6 +25,8 @@ export function getPreferences() {
     textSize: TEXT_SIZES.includes(stored.textSize) ? stored.textSize : "normal",
     // Feel: small animations. On unless someone turned them off.
     motion: stored.motion !== false,
+    // Seasonal winter look (only ever applies in December, see data/seasonal.js).
+    winter: stored.winter !== false,
   };
 }
 
@@ -42,6 +46,7 @@ export function applyPreferences(prefs) {
   const html = document.documentElement;
   html.classList.toggle("dark", prefs.theme === "dark");
   html.classList.toggle("no-motion", prefs.motion === false);
+  html.classList.toggle("winter", winterActive(prefs));
   html.classList.remove("text-lg", "text-xl");
   if (prefs.textSize === "large") html.classList.add("text-lg");
   if (prefs.textSize === "xlarge") html.classList.add("text-xl");

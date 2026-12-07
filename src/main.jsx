@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { HashRouter } from 'react-router-dom'
 import './index.css'
+import './winter.css'
 import App from './App.jsx'
 import { getPreferences, applyPreferences } from './data/preferences.js'
 

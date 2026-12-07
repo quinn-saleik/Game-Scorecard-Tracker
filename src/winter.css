@@ -1,0 +1,81 @@
+/* Winter theme: December 1 to January 1 (data/seasonal.js). Everything is scoped
+   under html.winter, which preferences.js sets, so with the class off the app is
+   exactly as before. Settings has a switch. Colors come from the same tokens the
+   rest of the app uses; the decorations are plain CSS. */
+html.winter {
+  --felt: #0e1f4a; --felt-dark: #081433; --wood: #3f78d6; --wood-dark: #081433;
+  --cream: #f4f9ff; --gold: #ffe08a; --ink: #0e1f4a; --outline: #050d26;
+  --on-cover: #f4f9ff; --on-cover-muted: #b4c9f0; --on-cover-divider: rgba(244, 249, 255, 0.2); --on-cover-border: rgba(244, 249, 255, 0.45);
+  --candy-a: #3f78d6;
+}
+/* Light cards go icy; dark mode keeps its own surface colors. */
+html.winter:not(.dark) {
+  --card-white: #f8fcff;
+  --surface-heading: #0e1f4a; --surface-muted: #566b99; --surface-divider: #dbe8f8; --surface-border: #bcd0ee; --surface-ghost: #3f78d6;
+  --fam-spade: #34507e; --fam-heart: #c8354a; --fam-diamond: #c98f2b; --fam-club: #2f8a74; --fam-party: #d9703f; --fam-deduce: #2a8fb0; --fam-custom: #7a65b8;
+}
+html.winter body { background: linear-gradient(180deg, #09163a 0%, #123069 60%, #1b4a86 100%) fixed; }
+html.winter .top-bar { background: #0a1740; }
+html.winter .nav-bar { box-shadow: 0 -3px 0 #3f78d6 inset; }
+
+/* A string of lights hanging under the top bar. */
+html.winter .top-bar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -17px; height: 18px; pointer-events: none; z-index: 12;
+  background:
+    radial-gradient(circle at 10px 11px, #ff4d5e 0 4.5px, transparent 5.5px),
+    radial-gradient(circle at 34px 13px, #ffd23f 0 4.5px, transparent 5.5px),
+    radial-gradient(circle at 58px 11px, #3ddc84 0 4.5px, transparent 5.5px),
+    radial-gradient(circle at 82px 13px, #4aa8ff 0 4.5px, transparent 5.5px);
+  background-size: 96px 18px; background-repeat: repeat-x;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.35));
+}
+html.winter .top-bar::before {
+  content: ""; position: absolute; left: -4px; right: -4px; bottom: -3px; height: 8px; pointer-events: none; z-index: 11;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.28); border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+html.winter .top-bar .brand::after { content: "🎄"; font-size: 20px; margin-left: 2px; }
+html.winter .app-main { padding-top: 14px; }
+html.winter .page-title::after { content: " ❄️"; font-size: 0.7em; }
+
+/* Candy-cane stripe along the top of cards. */
+html.winter .card-surface {
+  background-image: repeating-linear-gradient(135deg, var(--candy-a) 0 9px, #fff 9px 18px);
+  background-size: 100% 6px; background-repeat: no-repeat; background-position: 0 0;
+  padding-top: calc(var(--card-pad, 16px) + 4px);
+}
+
+/* A small snow drift in the corner of each game tile. */
+html.winter .game-tile { position: relative; }
+html.winter .game-tile::before {
+  content: ""; position: absolute; left: 0; top: 0; width: 58px; height: 26px; pointer-events: none; border-radius: 13px 0 40px 0;
+  background:
+    radial-gradient(ellipse 34px 20px at 4px 0, #fff 60%, transparent 62%),
+    radial-gradient(ellipse 22px 14px at 34px 0, #fff 60%, transparent 62%);
+}
+
+/* Snow: a light fall over everything, never in the way of taps. */
+html.winter body::after {
+  content: ""; position: fixed; left: 0; right: 0; top: -240px; bottom: 0; pointer-events: none; z-index: 40; opacity: 0.9;
+  background-image:
+    radial-gradient(2.5px 2.5px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 90px 80px, #fff, transparent),
+    radial-gradient(3px 3px at 150px 20px, #fff, transparent),
+    radial-gradient(2px 2px at 60px 150px, #fff, transparent),
+    radial-gradient(3px 3px at 200px 120px, #fff, transparent),
+    radial-gradient(2px 2px at 260px 60px, #fff, transparent),
+    radial-gradient(2.5px 2.5px at 310px 170px, #fff, transparent),
+    radial-gradient(2px 2px at 120px 210px, #fff, transparent);
+  background-size: 340px 240px;
+  animation: winter-snow 16s linear infinite;
+}
+@keyframes winter-snow { to { transform: translateY(240px); } }
+html.winter.no-motion body::after { animation: none; top: 0; }
+@media (prefers-reduced-motion: reduce) { html.winter body::after { animation: none; top: 0; } }
+
+/* Winner moment: a Santa hat in place of the crown. */
+html.winter .winner-reveal { background: radial-gradient(120% 70% at 50% 30%, #2a5aa8 0%, #123069 55%, #081433 100%); }
+html.winter .wv-glow { background: radial-gradient(circle, rgba(255, 224, 138, 0.4), transparent 68%); }
+html.winter .wv-avatar { margin-top: 18px; }
+html.winter .wv-crown { font-size: 0; width: 96px; height: 64px; top: -44px; background: radial-gradient(circle at 84px 8px, #fff 0 9px, transparent 10px); }
+html.winter .wv-crown::before { content: ""; position: absolute; left: 14px; top: 4px; width: 62px; height: 44px; background: #d6142e; border: 3px solid var(--outline); border-radius: 70% 30% 6px 6px / 100% 100% 6px 6px; transform: rotate(-8deg); }
+html.winter .wv-crown::after { content: ""; position: absolute; left: 4px; top: 38px; width: 82px; height: 20px; background: #fff; border: 3px solid var(--outline); border-radius: 12px; }

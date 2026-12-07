@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { getPreferences, savePreferences, applyPreferences } from "../data/preferences";
+import { isWinterSeason } from "../data/seasonal";
 
 const TEXT_SIZE_LABELS = { normal: "Normal", large: "Large", xlarge: "Extra large" };
 
@@ -81,6 +82,22 @@ export default function SettingsMenu({ onShowTour }) {
                 ✨ Animations {prefs.motion ? "on" : "off"}
               </span>
             </div>
+            {isWinterSeason() && (
+              <>
+                <p style={{ fontSize: 13, color: "var(--muted)", margin: "12px 0 6px" }}>Season</p>
+                <div className="chip-row">
+                  <span
+                    className={`player-chip ${prefs.winter ? "selected" : ""}`}
+                    onClick={() => update({ winter: !prefs.winter })}
+                    style={{ padding: "6px 12px", fontSize: 13 }}
+                    role="switch"
+                    aria-checked={prefs.winter}
+                  >
+                    ❄️ Winter theme {prefs.winter ? "on" : "off"}
+                  </span>
+                </div>
+              </>
+            )}
             {onShowTour && (
               <button
                 type="button"

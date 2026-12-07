@@ -3,6 +3,16 @@
 // ships; `id` must be unique and is what the "NEW" dot compares against.
 export const CHANGELOG = [
   {
+    id: "2026-12-winter",
+    date: "2026-12-07",
+    title: "Winter theme & points to go",
+    summary: "Snow and lights through New Year's Day, plus how many points a player needs to win.",
+    items: [
+      "Winter theme: snow, a string of lights, candy-cane cards and a Santa hat for the winner, through New Year's Day. You can turn it off any time in Settings.",
+      "Points to go: in Flip7, Nertz, Dutch Blitz, Catchphrase and Skip-Bo, a small \"24 to go\" appears under a player's total once they're close to winning.",
+    ],
+  },
+  {
     id: "2026-12-cheers-challenges",
     date: "2026-12-01",
     title: "Cheers, challenges & winner moments",
