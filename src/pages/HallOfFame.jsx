@@ -5,6 +5,8 @@ import { subscribeToCompletedSessions } from "../data/gameSessions";
 import { computeHallOfFame, HOF_MIN_GAMES } from "../data/stats";
 import { useInScope, useSessionFilter } from "../data/favoriteVisibility";
 import ScopeToggle from "../components/ScopeToggle";
+import PeriodToggle from "../components/PeriodToggle";
+import { filterByPeriod, useHofPeriod } from "../data/hofPeriod";
 import ChallengeCard from "../components/ChallengeCard";
 import PlayerDot from "../components/PlayerDot";
 import { formatLastPlayed } from "../data/format";
@@ -94,12 +96,15 @@ export default function HallOfFame() {
 
   const sessionInScope = useSessionFilter(players);
   const playerInScope = useInScope(players);
+  const [period] = useHofPeriod();
 
   if (loading) {
     return <SkeletonPage />;
   }
 
-  const scopedSessions = sessions.filter(sessionInScope);
+  // Records cover the chosen window (last 3 months or all time).
+  const periodSessions = filterByPeriod(sessions, period);
+  const scopedSessions = periodSessions.filter(sessionInScope);
   // Records only name people in your circle (or everyone, with the switch).
   const scopedPlayers = players.filter((p) => playerInScope(p.id));
   const { mostGamesPlayed, mostWins, highestWinPct, weightedChampion, mostVersatile, longestStreakEver, euchreRoyalty, flip7HighScore, tableRegular, rivalry, biggestAchiever } =
@@ -108,7 +113,10 @@ export default function HallOfFame() {
   return (
     <div>
       <h1 className="page-title">🏆 Hall of Fame</h1>
-      <ScopeToggle players={players} />
+      <div className="hof-toggles">
+        <PeriodToggle />
+        <ScopeToggle players={players} />
+      </div>
       {scopedSessions.length > 0 && (
         <div className="card-surface">
           <h2>🥇 Winner overview</h2>
@@ -125,7 +133,9 @@ export default function HallOfFame() {
           <p className="empty-state">
             {sessions.length === 0
               ? "No games logged yet — finish a game to start filling this in."
-              : "No games yet among your favorites — finish one to start filling this in."}
+              : periodSessions.length === 0
+                ? "No games in the last 3 months — finish one, or switch to All time."
+                : "No games yet among your favorites — finish one to start filling this in."}
           </p>
         </div>
       ) : (
@@ -148,7 +158,7 @@ export default function HallOfFame() {
             )}
           </Trophy>
 
-          <Trophy icon="🔥" title="Longest win streak ever" empty={!longestStreakEver}>
+          <Trophy icon="🔥" title={period === "all" ? "Longest win streak ever" : "Longest win streak"} empty={!longestStreakEver}>
             {longestStreakEver && (
               <p style={{ fontSize: 15 }}>
                 <PlayerList players={longestStreakEver.players} /> — <strong>{longestStreakEver.value}</strong> games in a row

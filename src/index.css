@@ -1662,3 +1662,6 @@ html.dark .to-go { color: var(--gold); }
 .error-row summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 700; }
 .error-stack { margin: 0; padding: 10px; max-height: 240px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.4; border-radius: 8px; background: rgba(0, 0, 0, 0.06); }
 html.dark .error-stack { background: rgba(255, 255, 255, 0.08); }
+
+/* Hall of Fame: period + scope switches side by side, wrapping on narrow phones */
+.hof-toggles { display: flex; flex-wrap: wrap; gap: 0 10px; }

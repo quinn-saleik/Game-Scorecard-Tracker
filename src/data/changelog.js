@@ -3,6 +3,15 @@
 // ships; `id` must be unique and is what the "NEW" dot compares against.
 export const CHANGELOG = [
   {
+    id: "2026-12-hof-period",
+    date: "2026-12-19",
+    title: "Hall of Fame: last 3 months",
+    summary: "The Hall of Fame now shows the last 3 months by default, so records change hands.",
+    items: [
+      "Hall of Fame records now cover the last 3 months by default, so new names get their turn at the top. Tap \"All time\" to see the all-time greats.",
+    ],
+  },
+  {
     id: "2026-12-offline",
     date: "2026-12-07",
     title: "Offline scoring & points to go",
