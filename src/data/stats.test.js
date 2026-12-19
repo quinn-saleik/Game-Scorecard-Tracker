@@ -432,6 +432,15 @@ describe("computeHallOfFame", () => {
     expect(hof.biggestAchiever).toBeNull();
   });
 
+  it("lets the caller lower the minimum games for win % records", () => {
+    const sessions = [1, 2, 3, 4, 5].map((n) =>
+      makeSession({ id: `m${n}`, gameType: "flip7", playerIds: ["p1", "p2"], winnerIds: ["p1"], completedAt: `2026-01-0${n}` })
+    );
+    expect(computeHallOfFame(players, sessions).highestWinPct).toBeNull();
+    const hof = computeHallOfFame(players, sessions, { minGames: 5 });
+    expect(hof.highestWinPct.players.map((p) => p.id)).toEqual(["p1"]);
+  });
+
   it("finds the longest win streak across all players, not just the top scorer", () => {
     const sessions = [
       makeSession({ id: "s1", gameType: "flip7", playerIds: ["p1"], winnerIds: ["p1"], completedAt: "2026-01-01" }),

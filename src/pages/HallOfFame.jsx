@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { subscribeToPlayers } from "../data/players";
 import { subscribeToCompletedSessions } from "../data/gameSessions";
-import { computeHallOfFame, HOF_MIN_GAMES } from "../data/stats";
+import { computeHallOfFame, HOF_MIN_GAMES, HOF_MIN_GAMES_RECENT } from "../data/stats";
 import { useInScope, useSessionFilter } from "../data/favoriteVisibility";
 import ScopeToggle from "../components/ScopeToggle";
 import PeriodToggle from "../components/PeriodToggle";
@@ -105,10 +105,11 @@ export default function HallOfFame() {
   // Records cover the chosen window (last 3 months or all time).
   const periodSessions = filterByPeriod(sessions, period);
   const scopedSessions = periodSessions.filter(sessionInScope);
+  const minGames = period === "all" ? HOF_MIN_GAMES : HOF_MIN_GAMES_RECENT;
   // Records only name people in your circle (or everyone, with the switch).
   const scopedPlayers = players.filter((p) => playerInScope(p.id));
   const { mostGamesPlayed, mostWins, highestWinPct, weightedChampion, mostVersatile, longestStreakEver, euchreRoyalty, flip7HighScore, tableRegular, rivalry, biggestAchiever } =
-    computeHallOfFame(scopedPlayers, scopedSessions);
+    computeHallOfFame(scopedPlayers, scopedSessions, { minGames });
 
   return (
     <div>
@@ -121,8 +122,8 @@ export default function HallOfFame() {
         <div className="card-surface">
           <h2>🥇 Winner overview</h2>
           <OverviewLine label="Most wins" record={mostWins} unit="wins" hat />
-          <OverviewLine label="Highest win %" record={highestWinPct} unit="%" minGames={HOF_MIN_GAMES} />
-          <OverviewLine label="Weighted champion" record={weightedChampion} unit="weighted %" minGames={HOF_MIN_GAMES} />
+          <OverviewLine label="Highest win %" record={highestWinPct} unit="%" minGames={minGames} />
+          <OverviewLine label="Weighted champion" record={weightedChampion} unit="weighted %" minGames={minGames} />
         </div>
       )}
       {/* Family-wide on purpose: the challenge counts everyone's games. */}

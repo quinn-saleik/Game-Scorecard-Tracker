@@ -771,11 +771,13 @@ function topTies(items, valueOf) {
 // The two percentage records in the Winner overview need a real sample, so a
 // 1-for-1 night doesn't crown anyone.
 export const HOF_MIN_GAMES = 10;
+// Lower bar for the Hall of Fame's "Last 3 months" view.
+export const HOF_MIN_GAMES_RECENT = 5;
 
 // Each record is { players: [...], value } with EVERY player tied for the
 // lead (not just one), or null when nobody qualifies. Flip7 high score keeps
 // per-player dates, and rivalry returns every pair tied for most games.
-export function computeHallOfFame(players, completedSessions) {
+export function computeHallOfFame(players, completedSessions, { minGames = HOF_MIN_GAMES } = {}) {
   const nameById = new Map(players.map((p) => [p.id, p]));
   const asRecord = (top) => (top ? { value: top.value, players: top.items } : null);
 
@@ -786,8 +788,8 @@ export function computeHallOfFame(players, completedSessions) {
   if (mostWins) mostWins.players = mostWins.players.map((r) => nameById.get(r.playerId));
 
   // Winner overview (Hall of Fame): best win % and best weighted %, among players
-  // with at least HOF_MIN_GAMES games.
-  const qualified = allStats.filter((r) => r.gamesPlayed >= HOF_MIN_GAMES);
+  // with at least minGames games (HOF_MIN_GAMES unless the caller lowers it).
+  const qualified = allStats.filter((r) => r.gamesPlayed >= minGames);
   const highestWinPct = asRecord(topTies(qualified, (r) => r.winPct));
   if (highestWinPct) highestWinPct.players = highestWinPct.players.map((r) => nameById.get(r.playerId));
   const weightedChampion = asRecord(topTies(qualified, (r) => r.weightedWinPct || 0));
