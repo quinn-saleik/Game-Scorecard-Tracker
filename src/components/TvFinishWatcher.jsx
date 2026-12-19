@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import BadgeArt from "./BadgeArt";
 import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
 import { subscribeToSession, subscribeToCompletedSessions } from "../data/gameSessions";
@@ -82,7 +83,7 @@ export default function TvFinishWatcher() {
               <span className="tv-finish-badge-list">
                 {badges.map((b) => (
                   <span key={b.id} className="tv-finish-badge">
-                    {b.emoji} {b.label}
+                    <BadgeArt badge={b} size={24} /> {b.label}
                   </span>
                 ))}
               </span>

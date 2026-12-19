@@ -227,7 +227,7 @@ export default function PartnerPlay() {
           {session.players.map((p) => (
             <tr key={p.id}>
               <td>
-                <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />{shortName(p)}
+                <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />{shortName(p)}
                 {noTrumpUsedIds.has(p.id) && (
                   <span title="Already used their one Hi-No/Lo-No call this game"> 🌀</span>
                 )}
@@ -297,7 +297,7 @@ export default function PartnerPlay() {
                 className="player-chip"
                 onClick={() => { setBidderId(p.id); setPhase("trump"); }}
               >
-                <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />
+                <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />
                 {shortName(p)}
                 {noTrumpUsedIds.has(p.id) && " 🌀"}
               </span>
@@ -311,7 +311,7 @@ export default function PartnerPlay() {
 
       {phase === "trump" && bidder && (
         <div className="card-surface">
-          <h2>What did <PlayerDot color={bidder.color} avatar={bidder.avatar} photo={bidder.photo} />{shortName(bidder)} call?</h2>
+          <h2>What did <PlayerDot color={bidder.color} avatar={bidder.avatar} photo={bidder.photo} pid={bidder.id} />{shortName(bidder)} call?</h2>
           {noTrumpUsedIds.has(bidderId) && (
             <p style={{ color: "var(--muted)", fontSize: 13 }}>
               {shortName(bidder)} already used their one Hi-No/Lo-No call this game — suits only.
@@ -343,7 +343,7 @@ export default function PartnerPlay() {
 
       {phase === "bid" && bidder && (
         <div className="card-surface">
-          <h2>How much did <PlayerDot color={bidder.color} avatar={bidder.avatar} photo={bidder.photo} />{shortName(bidder)} bid?</h2>
+          <h2>How much did <PlayerDot color={bidder.color} avatar={bidder.avatar} photo={bidder.photo} pid={bidder.id} />{shortName(bidder)} bid?</h2>
           <p style={{ color: "var(--muted)", fontSize: 13 }}>Trump: {trumpDisplay(trump)}</p>
           <div className="field">
             <input
@@ -369,7 +369,7 @@ export default function PartnerPlay() {
 
       {phase === "tricks" && bidder && (
         <div className="card-surface">
-          <h2>How many tricks did <PlayerDot color={bidder.color} avatar={bidder.avatar} photo={bidder.photo} />{shortName(bidder)} actually get?</h2>
+          <h2>How many tricks did <PlayerDot color={bidder.color} avatar={bidder.avatar} photo={bidder.photo} pid={bidder.id} />{shortName(bidder)} actually get?</h2>
           <p style={{ color: "var(--muted)", fontSize: 13 }}>
             {bid}+ scores that many tricks; short of {bid} scores -{bidVal} instead.
           </p>
@@ -397,7 +397,7 @@ export default function PartnerPlay() {
 
       {phase === "partner" && bidder && (
         <div className="card-surface">
-          <h2>Who was <PlayerDot color={bidder.color} avatar={bidder.avatar} photo={bidder.photo} />{shortName(bidder)}'s partner?</h2>
+          <h2>Who was <PlayerDot color={bidder.color} avatar={bidder.avatar} photo={bidder.photo} pid={bidder.id} />{shortName(bidder)}'s partner?</h2>
           <p style={{ color: "var(--muted)", fontSize: 13 }}>The partner gets the same score as {shortName(bidder)}.</p>
           <div className="chip-row">
             <span className="player-chip" onClick={() => choosePartner(NO_PARTNER)}>
@@ -405,7 +405,7 @@ export default function PartnerPlay() {
             </span>
             {partnerOptions.map((p) => (
               <span key={p.id} className="player-chip" onClick={() => choosePartner(p.id)}>
-                <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />
+                <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />
                 {shortName(p)}
               </span>
             ))}
@@ -452,20 +452,20 @@ export default function PartnerPlay() {
             <thead><tr><th>Player</th><th>Result</th><th>Score</th></tr></thead>
             <tbody>
               <tr>
-                <td><PlayerDot color={bidder.color} avatar={bidder.avatar} photo={bidder.photo} />{shortName(bidder)} (bid {bidVal}, {trumpDisplay(trump)})</td>
+                <td><PlayerDot color={bidder.color} avatar={bidder.avatar} photo={bidder.photo} pid={bidder.id} />{shortName(bidder)} (bid {bidVal}, {trumpDisplay(trump)})</td>
                 <td>{tricksVal} tricks — {bidderMadeIt ? "made it" : "didn't make it"}</td>
                 <td>{bidderDelta >= 0 ? `+${bidderDelta}` : bidderDelta}</td>
               </tr>
               {partner && (
                 <tr>
-                  <td><PlayerDot color={partner.color} avatar={partner.avatar} photo={partner.photo} />{shortName(partner)} (partner)</td>
+                  <td><PlayerDot color={partner.color} avatar={partner.avatar} photo={partner.photo} pid={partner.id} />{shortName(partner)} (partner)</td>
                   <td>—</td>
                   <td>{bidderDelta >= 0 ? `+${bidderDelta}` : bidderDelta}</td>
                 </tr>
               )}
               {othersPlayers.map((p) => (
                 <tr key={p.id}>
-                  <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={26} />{shortName(p)}</td>
+                  <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} size={26} />{shortName(p)}</td>
                   <td>—</td>
                   <td>{othersVal >= 0 ? `+${othersVal}` : othersVal}</td>
                 </tr>
@@ -504,7 +504,7 @@ function TeamList({ players }) {
   return players.map((p, i) => (
     <span key={p.id}>
       {i > 0 && " & "}
-      <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />{shortName(p)}
+      <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />{shortName(p)}
     </span>
   ));
 }

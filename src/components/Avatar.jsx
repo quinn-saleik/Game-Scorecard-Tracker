@@ -1,7 +1,20 @@
+import { Wear } from "./ItemArt";
+
 // A big round avatar: photo, else emoji on the player's color, else their
 // initial. For spots where the small PlayerDot is too small to matter (the win
 // reveal, banners). `ring` draws the gold outline used across the app.
-export default function Avatar({ player, size = 96, ring = true, className = "" }) {
+// `look`: { hat, frame } to dress it (My look). A frame replaces the gold outline.
+export default function Avatar({ player, size = 96, ring = true, className = "", look }) {
+  const face = <AvatarFace player={player} size={size} ring={ring && !look?.frame} className={className} />;
+  if (!look || (!look.hat && !look.frame)) return face;
+  return (
+    <Wear hat={look.hat} frame={look.frame} ring={9}>
+      {face}
+    </Wear>
+  );
+}
+
+function AvatarFace({ player, size, ring, className }) {
   const { photo, avatar, color, name, firstName } = player || {};
   const initial = (firstName || name || "?").trim().charAt(0).toUpperCase();
   const base = {

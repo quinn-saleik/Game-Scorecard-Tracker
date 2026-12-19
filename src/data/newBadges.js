@@ -8,6 +8,8 @@
 // session yet (callers wait), otherwise an array — possibly empty — of
 // { player, badge } in lineup order.
 import { computeAchievements } from "./stats";
+import { computeNewUnlocks } from "./unlockables";
+import { dropLive } from "./seasonal";
 
 export function computeNewBadges(session, players, completedSessions) {
   if (!session || !(completedSessions || []).some((s) => s.id === session.id)) return null;
@@ -24,6 +26,12 @@ export function computeNewBadges(session, players, completedSessions) {
       if (b.earned && !had.has(b.id)) {
         out.push({ player, badge: { id: b.id, emoji: b.emoji, label: b.label, description: b.description, short: b.short } });
       }
+    }
+  }
+  // Hats and frames this game unlocked ride along with the achievements (from the Christmas Eve drop on).
+  if (dropLive()) {
+    for (const { player, item } of computeNewUnlocks(session, players, completedSessions) || []) {
+      out.push({ player, badge: { id: `item:${item.id}`, emoji: "", art: { kind: item.kind, id: item.id }, label: `New ${item.kind}: ${item.label}`, description: item.how, short: item.how } });
     }
   }
   return out;

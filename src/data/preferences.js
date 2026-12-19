@@ -3,7 +3,7 @@
 // different settings, and there's no per-device user account to hang a
 // synced preference off of, so localStorage is the right tool here (unlike
 // game data, this never needs to be shared or backed up).
-import { winterActive } from "./seasonal";
+import { winterActive, dropLive } from "./seasonal";
 
 const STORAGE_KEY = "scorecard-preferences";
 
@@ -47,6 +47,8 @@ export function applyPreferences(prefs) {
   html.classList.toggle("dark", prefs.theme === "dark");
   html.classList.toggle("no-motion", prefs.motion === false);
   html.classList.toggle("winter", winterActive(prefs));
+  // Christmas Eve 2026 drop: the gold leader row on scoreboards (index.css "drop-live").
+  html.classList.toggle("drop-live", dropLive());
   html.classList.remove("text-lg", "text-xl");
   if (prefs.textSize === "large") html.classList.add("text-lg");
   if (prefs.textSize === "xlarge") html.classList.add("text-xl");

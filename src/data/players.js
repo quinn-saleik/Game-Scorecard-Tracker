@@ -199,3 +199,9 @@ export function subscribeToPlayers(callback) {
     }
   );
 }
+
+// What this person wears (data/unlockables.js): a hat id and a frame id, or null for none.
+export async function setPlayerLook(playerId, { hat = null, frame = null }) {
+  await authReady;
+  await updateDoc(doc(playersCol, playerId), { hat, frame });
+}

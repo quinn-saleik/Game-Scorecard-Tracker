@@ -89,7 +89,7 @@ export default function WhosOnIcon() {
                 <div className="pn-pop-who">
                   <span className="pn-faces" aria-hidden="true">
                     {(s.players || []).slice(0, 3).map((p) => (
-                      <PlayerDot key={p.id} color={p.color} avatar={p.avatar} photo={p.photo} size={26} />
+                      <PlayerDot key={p.id} color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} size={26} />
                     ))}
                   </span>
                   <span>
@@ -123,7 +123,7 @@ export default function WhosOnIcon() {
             {shownAlso.map((a) => (
               <div key={a.id} className="pn-pop-game">
                 <div className="pn-pop-who">
-                  <PlayerDot color={a.player.color} avatar={a.player.avatar} photo={a.player.photo} size={26} />
+                  <PlayerDot color={a.player.color} avatar={a.player.avatar} photo={a.player.photo} pid={a.player.id} size={26} />
                   <span>
                     <strong>{shortName(a.player)}</strong> · {areaText(a.area)}
                   </span>

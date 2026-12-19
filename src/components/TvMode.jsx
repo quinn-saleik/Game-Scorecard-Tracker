@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useParams } from "react-router-dom";
 import { setTvWatch } from "../data/tvWatch";
-import PlayerDot from "./PlayerDot";
+import { useLook } from "../data/looks";
+import { dropLive } from "../data/seasonal";
+import { Wear } from "./ItemArt";
 
 // A fullscreen, always-dark, oversized scoreboard meant to be read from
 // across a room — the idea being one phone stays in someone's hands doing
@@ -34,7 +36,7 @@ import PlayerDot from "./PlayerDot";
 //
 // Optional per-row extras (all structured, so layout stays consistent
 // instead of cramming text into the name):
-//   dealer: true                yellow card pin on the top-right of the avatar
+//   dealer: true                yellow card chip to the left of the avatar
 //   badges: [{ text, tone? }]  small pills by the name ("🃏 Dealer",
 //                               "Bidding…"); tone: "accent" | "good"
 //   pips:   [{ label, done, current? }]  a checklist strip under the name
@@ -51,31 +53,54 @@ import PlayerDot from "./PlayerDot";
 // sparse than two half-empty ones.
 const TWO_COL_THRESHOLD = 5;
 
-function TvAvatar({ color, avatar, photo }) {
+function TvAvatar({ color, avatar, photo, pid }) {
+  const look = useLook(pid);
+  let face = null;
   if (photo) {
-    return <img className="tv-avatar" src={photo} alt="" aria-hidden="true" style={{ borderColor: color || "rgba(255,255,255,0.35)" }} />;
-  }
-  if (avatar || color) {
-    return (
+    face = <img className="tv-avatar" src={photo} alt="" aria-hidden="true" style={{ borderColor: color || "rgba(255,255,255,0.35)" }} />;
+  } else if (avatar || color) {
+    face = (
       <span className="tv-avatar" aria-hidden="true" style={{ background: color || "rgba(255,255,255,0.15)" }}>
-        {avatar}
+        {avatar || (look ? look.initial : null)}
       </span>
     );
   }
-  return null;
+  if (!face || !look) return face;
+  return (
+    <Wear hat={look.hat} frame={look.frame} ring={8}>
+      {face}
+    </Wear>
+  );
 }
 
-// Avatar (or, for team rows with none, just the rank) with a small rank
-// pin in the corner — crown for the leader. Keeps rank visible without
-// spending a whole column of width on it.
-function TvMarker({ rank, leader, dealer, color, avatar, photo }) {
+// Avatar (or, for team rows with none, just the rank) with a small rank pin
+// in the corner. The leader is shown by the gold bar on the whole row, which
+// leaves the top of the avatar free for the hat people earned. The dealer
+// gets a chip to the LEFT of the avatar for the same reason.
+function TvMarker({ rank, leader, dealer, color, avatar, photo, pid }) {
   const hasAvatar = !!(color || avatar || photo);
+  if (!dropLive()) {
+    // Before the Christmas Eve drop: the original crown pin and corner dealer pin.
+    return (
+      <span className={`tv-marker ${hasAvatar ? "" : "no-avatar"}`}>
+        {hasAvatar && <TvAvatar color={color} avatar={avatar} photo={photo} />}
+        <span className={`tv-rankpin ${leader ? "leader" : ""}`}>{leader ? "👑" : rank}</span>
+        {dealer && <span className="tv-dealerpin" title="Dealer" role="img" aria-label="Dealer">🃏</span>}
+      </span>
+    );
+  }
   return (
-    <span className={`tv-marker ${hasAvatar ? "" : "no-avatar"}`}>
-      {hasAvatar && <TvAvatar color={color} avatar={avatar} photo={photo} />}
-      <span className={`tv-rankpin ${leader ? "leader" : ""}`}>{leader ? "👑" : rank}</span>
-      {dealer && <span className="tv-dealerpin" title="Dealer" role="img" aria-label="Dealer">🃏</span>}
-    </span>
+    <>
+      {dealer && (
+        <span className="tv-dealerchip" title="Dealer" role="img" aria-label="Dealer">
+          🃏
+        </span>
+      )}
+      <span className={`tv-marker ${hasAvatar ? "" : "no-avatar"}`}>
+        {hasAvatar && <TvAvatar color={color} avatar={avatar} photo={photo} pid={pid} />}
+        <span className={`tv-rankpin ${leader ? "leader" : ""}`}>{rank}</span>
+      </span>
+    </>
   );
 }
 
@@ -147,7 +172,7 @@ export default function TvMode({ gameName, icon, statusLine, rows, unitLabel }) 
                       "--score-len": Math.max(String(r.score ?? "").length, 1),
                     }}
                   >
-                    <TvMarker rank={i + 1} leader={r.isLeader} dealer={r.dealer} color={r.color} avatar={r.avatar} photo={r.photo} />
+                    <TvMarker rank={i + 1} leader={r.isLeader} dealer={r.dealer} color={r.color} avatar={r.avatar} photo={r.photo} pid={r.pid ?? r.key} />
                     <div className="tv-mode-id">
                       <span className="tv-mode-name">{r.label}</span>
                       {extras && (

@@ -117,7 +117,7 @@ export default function OhHeckSetup() {
                   onClick={() => toggle(p.id)}
                 >
                   {seatNum > -1 ? `${seatNum + 1}. ` : ""}
-                  <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />
+                  <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />
                   {shortName(p)}
                 </span>
               );

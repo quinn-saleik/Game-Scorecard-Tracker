@@ -129,7 +129,7 @@ export default function ThirtyOnePlay() {
               return (
                 <tr key={p.id}>
                   <td style={out ? { opacity: 0.5 } : undefined}>
-                    <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />{shortName(p)}{out ? " — out" : ""}
+                    <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />{shortName(p)}{out ? " — out" : ""}
                   </td>
                   <td className={!out && lives === maxLives ? "leader" : ""}>{"❤️".repeat(Math.max(0, lives)) || "—"}</td>
                 </tr>
@@ -190,7 +190,7 @@ export default function ThirtyOnePlay() {
               className={`player-chip ${lostIds.includes(p.id) ? "selected" : ""}`}
               onClick={() => toggleLost(p.id)}
             >
-              <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />
+              <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />
               {shortName(p)}
             </span>
           ))}

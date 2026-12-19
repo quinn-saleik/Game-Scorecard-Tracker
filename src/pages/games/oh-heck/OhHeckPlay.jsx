@@ -12,6 +12,8 @@ import {
   getForbiddenBid,
 } from "./ohHeckLogic";
 import PlayerDot from "../../../components/PlayerDot";
+import DealerChip from "../../../components/DealerChip";
+import { dropLive } from "../../../data/seasonal";
 import { shortName } from "../../../data/playerNames";
 import RoundHistory from "../../../components/RoundHistory";
 import TvMode from "../../../components/TvMode";
@@ -188,7 +190,7 @@ export default function OhHeckPlay() {
                 .sort((a, b) => (totals[b.id] || 0) - (totals[a.id] || 0))
                 .map((p) => (
                   <tr key={p.id}>
-                    <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={26} />{shortName(p)}</td>
+                    <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} size={26} />{shortName(p)}</td>
                     <td className={(totals[p.id] || 0) === maxTotal ? "leader" : ""}>{totals[p.id] || 0}</td>
                   </tr>
                 ))}
@@ -242,7 +244,7 @@ export default function OhHeckPlay() {
         <tbody>
           {session.players.map((p) => (
             <tr key={p.id}>
-              <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={26} />{shortName(p)}{p.id === dealer.id ? " 🃏" : ""}</td>
+              <td>{dropLive() && p.id === dealer.id && <DealerChip />}<PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} size={26} />{shortName(p)}{!dropLive() && p.id === dealer.id ? " 🃏" : ""}</td>
               <td>{totals[p.id] || 0}</td>
             </tr>
           ))}
@@ -267,7 +269,7 @@ export default function OhHeckPlay() {
         {header}
         {undoButton}
         <div className="card-surface">
-          <h2>Bidding — <PlayerDot color={currentBidder.color} avatar={currentBidder.avatar} photo={currentBidder.photo} />{shortName(currentBidder)}{currentBidder.id === dealer.id ? " (dealer)" : ""}</h2>
+          <h2>Bidding — <PlayerDot color={currentBidder.color} avatar={currentBidder.avatar} photo={currentBidder.photo} pid={currentBidder.id} />{shortName(currentBidder)}{currentBidder.id === dealer.id ? " (dealer)" : ""}</h2>
           <p style={{ color: "var(--muted)", fontSize: 13, marginTop: -4 }}>
             Bid order (left of the dealer goes first, dealer bids last):
           </p>
@@ -281,7 +283,7 @@ export default function OhHeckPlay() {
                   className={`player-chip ${isCurrent ? "selected" : ""}`}
                   style={bidValue === undefined && !isCurrent ? { opacity: 0.5 } : undefined}
                 >
-                  <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />
+                  <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />
                   {shortName(p)}
                   {bidValue !== undefined ? ` — bid ${bidValue}` : isCurrent ? " — bidding now" : ""}
                 </span>
@@ -349,7 +351,7 @@ export default function OhHeckPlay() {
             <thead><tr><th>Player</th><th>Bid</th></tr></thead>
             <tbody>
               {bidOrder.map((p) => (
-                <tr key={p.id}><td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={26} />{shortName(p)}</td><td>{bids[p.id]}</td></tr>
+                <tr key={p.id}><td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} size={26} />{shortName(p)}</td><td>{bids[p.id]}</td></tr>
               ))}
             </tbody>
           </table>
@@ -416,7 +418,7 @@ export default function OhHeckPlay() {
               <thead><tr><th>Player</th><th>Tricks won</th></tr></thead>
               <tbody>
                 {bidOrder.map((p) => (
-                  <tr key={p.id}><td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={26} />{shortName(p)}</td><td>{results[p.id]?.tricksWon ?? 0}</td></tr>
+                  <tr key={p.id}><td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} size={26} />{shortName(p)}</td><td>{results[p.id]?.tricksWon ?? 0}</td></tr>
                 ))}
               </tbody>
             </table>
@@ -449,7 +451,7 @@ export default function OhHeckPlay() {
       <div>
         {header}
         <div className="card-surface">
-          <h2><PlayerDot color={currentScorer.color} avatar={currentScorer.avatar} photo={currentScorer.photo} />{shortName(currentScorer)} bid {theirBid}. What did they get?</h2>
+          <h2><PlayerDot color={currentScorer.color} avatar={currentScorer.avatar} photo={currentScorer.photo} pid={currentScorer.id} />{shortName(currentScorer)} bid {theirBid}. What did they get?</h2>
           <div className="chip-row" style={{ marginBottom: 10 }}>
             {bidOrder.map((p) => {
               const scored = results[p.id];
@@ -460,7 +462,7 @@ export default function OhHeckPlay() {
                   className={`player-chip ${isCurrent ? "selected" : ""}`}
                   style={!scored && !isCurrent ? { opacity: 0.5 } : undefined}
                 >
-                  <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />
+                  <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />
                   {shortName(p)}
                   {scored ? ` — got ${scored.tricksWon}` : isCurrent ? " — scoring now" : ` — bid ${bids[p.id]}`}
                 </span>

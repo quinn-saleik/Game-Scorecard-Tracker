@@ -7,6 +7,8 @@ import FirstRunTour from "./FirstRunTour";
 import TvFinishWatcher from "./TvFinishWatcher";
 import JoinToast from "./JoinToast";
 import HolidayGreeting from "./HolidayGreeting";
+import LookIntro from "./LookIntro";
+import PreviewStrip from "./PreviewStrip";
 import { snowBurst } from "../data/winterEffects";
 import OfflinePill from "./OfflinePill";
 import WhosOnIcon from "./WhosOnIcon";
@@ -77,11 +79,13 @@ export default function Layout() {
         </div>
       </div>
       <OfflinePill />
+      <PreviewStrip />
       {tourOpen && <FirstRunTour onClose={() => setTourOpen(false)} />}
       <TvFinishWatcher />
       <ReactionToasts />
       <JoinToast />
       <HolidayGreeting />
+      <LookIntro />
       <RedoWatcher />
       <main className="app-main" data-screen={pathname.includes("/play/") ? "play" : undefined}>
         {/* Every route except Home is code-split (see App.jsx) — this

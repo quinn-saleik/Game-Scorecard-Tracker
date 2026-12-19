@@ -158,7 +158,7 @@ export default function GameHistoryDetail() {
                   className={`player-chip ${selectedWinners.includes(p.id) ? "selected" : ""}`}
                   onClick={() => toggleWinner(p.id)}
                 >
-                  <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />
+                  <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />
                   {shortName(p)}{winnerOnly ? "" : ` (${totals[p.id] || 0})`}
                 </span>
               ))}
@@ -194,7 +194,7 @@ export default function GameHistoryDetail() {
               .sort((a, b) => (totals[b.id] || 0) - (totals[a.id] || 0))
               .map((p) => (
                 <tr key={p.id}>
-                  <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />{shortName(p)}</td>
+                  <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />{shortName(p)}</td>
                   {winnerOnly ? (
                     <td className={(session.winnerIds || []).includes(p.id) ? "leader" : ""}>{(session.winnerIds || []).includes(p.id) ? "🏆" : ""}</td>
                   ) : (
@@ -219,7 +219,7 @@ export default function GameHistoryDetail() {
                   <th>#</th>
                   {players.map((p) => (
                     <th key={p.id}>
-                      <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />{shortName(p)}
+                      <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />{shortName(p)}
                     </th>
                   ))}
                 </tr>

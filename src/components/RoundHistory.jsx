@@ -32,7 +32,7 @@ export default function RoundHistory({ session, rounds, gameType, unitLabel = "R
                   const bid = showBids ? round.bids?.[p.id] : undefined;
                   return (
                     <span key={p.id} style={{ marginRight: 10, whiteSpace: "nowrap" }}>
-                      <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />
+                      <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />
                       {shortName(p)} {d >= 0 ? `+${d}` : d}
                       {bid != null && (
                         <span style={{ color: "var(--muted)" }}> (bid {bid})</span>

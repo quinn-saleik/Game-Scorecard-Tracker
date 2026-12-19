@@ -115,7 +115,7 @@ export default function EgyptianRatscrewPlay() {
           <tbody>
             {session.players.map((p) => (
               <tr key={p.id}>
-                <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={26} />{shortName(p)}</td>
+                <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} size={26} />{shortName(p)}</td>
                 <td className={(totals[p.id] || 0) === leaderTotal && leaderTotal > 0 ? "leader" : ""}>
                   {totals[p.id] || 0}
                 </td>
@@ -149,7 +149,7 @@ export default function EgyptianRatscrewPlay() {
                 onClick={() => !saving && recordWinner(p.id)}
                 style={{ cursor: saving ? "default" : "pointer", opacity: saving ? 0.6 : 1 }}
               >
-                <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />
+                <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />
                 {shortName(p)}
               </span>
             ))}

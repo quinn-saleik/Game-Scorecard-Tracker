@@ -14,7 +14,9 @@ import {
 import FavoritesPicker from "../components/FavoritesPicker";
 import { PLAYER_COLORS } from "../data/playerColors";
 import { PLAYER_AVATARS } from "../data/playerAvatars";
+import PhotoCropper from "../components/PhotoCropper";
 import { fileToPlayerPhoto } from "../data/photo";
+import { dropLive } from "../data/seasonal";
 import PlayerDot from "../components/PlayerDot";
 import { formatLastPlayed } from "../data/format";
 import { shortName } from "../data/playerNames";
@@ -23,6 +25,7 @@ import SkeletonPage from "../components/Skeleton";
 export default function Players() {
   const [players, setPlayers] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [crop, setCrop] = useState(null); // { playerId, file } while the crop pop-up is open
   const [newFirstName, setNewFirstName] = useState("");
   const [newLastName, setNewLastName] = useState("");
   const [busy, setBusy] = useState(false);
@@ -126,10 +129,15 @@ export default function Players() {
     }
   }
 
-  async function pickPhoto(playerId, file) {
+  // Picking a photo opens the crop pop-up first; saving happens from there.
+  function pickPhoto(playerId, file) {
+    if (dropLive()) setCrop({ playerId, file });
+    else fileToPlayerPhoto(file).then((url) => savePhoto(playerId, url), (err) => alert(err.message));
+  }
+  async function savePhoto(playerId, dataUrl) {
+    setCrop(null);
     setBusy(true);
     try {
-      const dataUrl = await fileToPlayerPhoto(file);
       await setPlayerPhoto(playerId, dataUrl);
     } catch (err) {
       alert(err.message);
@@ -156,6 +164,7 @@ export default function Players() {
 
   return (
     <div>
+      {crop && <PhotoCropper file={crop.file} onDone={(url) => savePhoto(crop.playerId, url)} onCancel={() => setCrop(null)} />}
       <h1 className="page-title">
         <span className="suit black">♣</span> Manage players
       </h1>

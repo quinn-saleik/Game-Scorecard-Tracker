@@ -44,7 +44,7 @@ export default function PlayerDetail() {
   return (
     <div>
       <h1 className="page-title">
-        <PlayerDot color={detail.color} avatar={detail.avatar} photo={detail.photo} />
+        <PlayerDot color={detail.color} avatar={detail.avatar} photo={detail.photo} pid={detail.id} />
         {detail.name}
       </h1>
 

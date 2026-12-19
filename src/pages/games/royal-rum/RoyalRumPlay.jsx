@@ -158,7 +158,7 @@ export default function RoyalRumPlay() {
             const done = checklists[p.id];
             return (
               <tr key={p.id}>
-                <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={26} />{shortName(p)}</td>
+                <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} size={26} />{shortName(p)}</td>
                 <td style={{ fontSize: 13, letterSpacing: 1 }}>
                   {GOALS.map((g) => (
                     <span key={g} style={{ opacity: done.has(g) ? 1 : 0.3, marginRight: 4 }}>
@@ -223,7 +223,7 @@ export default function RoyalRumPlay() {
             return (
               <div key={p.id} style={{ marginBottom: 14 }}>
                 <p style={{ margin: "0 0 6px", fontWeight: 600 }}>
-                  <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />{shortName(p)}
+                  <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />{shortName(p)}
                 </p>
                 <div className="chip-row">
                   <span
@@ -261,7 +261,7 @@ export default function RoyalRumPlay() {
           {session.players.map((p) => (
             <div className="field" key={p.id}>
               <label htmlFor={`pts-${p.id}`}>
-                <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />{shortName(p)}
+                <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />{shortName(p)}
                 {goalPicks[p.id] ? ` — checked off ${goalPicks[p.id]}` : ""}
               </label>
               <input
@@ -294,7 +294,7 @@ export default function RoyalRumPlay() {
                 const pts = Number(pointsInput[p.id]) || 0;
                 return (
                   <tr key={p.id}>
-                    <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={26} />{shortName(p)}</td>
+                    <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} size={26} />{shortName(p)}</td>
                     <td>{g ? `✅ ${g}` : "—"}</td>
                     <td>{pts}</td>
                   </tr>

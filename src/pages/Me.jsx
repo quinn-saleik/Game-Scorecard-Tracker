@@ -4,7 +4,7 @@
 // everyone" admin view is still reachable from here for the rare edit of
 // someone else — see the link at the bottom.
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   addPlayer,
   setPlayerColor,
@@ -23,6 +23,7 @@ import { useWhoamiId, setWhoamiId } from "../data/whoami";
 import { trophiesHelped } from "../data/weeklyChallenge";
 import { PLAYER_COLORS } from "../data/playerColors";
 import { PLAYER_AVATARS } from "../data/playerAvatars";
+import PhotoCropper from "../components/PhotoCropper";
 import { fileToPlayerPhoto } from "../data/photo";
 import PlayerDot from "../components/PlayerDot";
 import WeightedWinBadge from "../components/WeightedWinBadge";
@@ -31,6 +32,15 @@ import { shortName } from "../data/playerNames";
 import { wrappedYears } from "../data/wrappedGate";
 import { isOwnerPlayer, readOwnerFlag } from "../data/ownerLogic";
 import SkeletonPage from "../components/Skeleton";
+import { HatIcon } from "../components/ItemArt";
+import { dropLive, previewOn, setPreview } from "../data/seasonal";
+import { useLook } from "../data/looks";
+
+// The Look tile shows the hat being worn, else a hat outline to invite a first pick.
+function LookTileFace({ playerId }) {
+  const look = useLook(playerId);
+  return <HatIcon id={look?.hat || "crown"} size={34} style={look?.hat ? undefined : { opacity: 0.45 }} />;
+}
 
 // One of the three big Identity tiles: tap the circle to set/change it,
 // "Remove" appears underneath once it's set. The photo tile is a <label>
@@ -58,6 +68,8 @@ function IdTile({ label, active, onClick, htmlFor, onRemove, removeLabel = "Remo
 }
 
 export default function Me() {
+  const navigate = useNavigate();
+  const [cropFile, setCropFile] = useState(null);
   const whoamiId = useWhoamiId();
   const [players, setPlayers] = useState([]);
   const [sessions, setSessions] = useState([]);
@@ -136,10 +148,15 @@ export default function Me() {
     }
   }
 
-  async function pickPhoto(file) {
+  // Picking a photo opens the crop pop-up first; saving happens from there.
+  function pickPhoto(file) {
+    if (dropLive()) setCropFile(file);
+    else fileToPlayerPhoto(file).then(savePhoto, (err) => alert(err.message));
+  }
+  async function savePhoto(dataUrl) {
+    setCropFile(null);
     setBusy(true);
     try {
-      const dataUrl = await fileToPlayerPhoto(file);
       await setPlayerPhoto(me.id, dataUrl);
     } catch (err) {
       alert(err.message);
@@ -163,7 +180,7 @@ export default function Me() {
             <div className="chip-row">
               {active.map((p) => (
                 <span key={p.id} className="player-chip" onClick={() => setWhoamiId(p.id)}>
-                  <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />
+                  <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />
                   {shortName(p)}
                 </span>
               ))}
@@ -207,10 +224,11 @@ export default function Me() {
   return (
     <div className="me-page">
       <h1 className="page-title">
-        <PlayerDot color={me.color} avatar={me.avatar} photo={me.photo} />
+        <PlayerDot color={me.color} avatar={me.avatar} photo={me.photo} pid={me.id} />
         {me.name}
       </h1>
 
+      {cropFile && <PhotoCropper file={cropFile} onDone={savePhoto} onCancel={() => setCropFile(null)} />}
       {favOpen && <FavoritesPopup player={me} players={players} onClose={() => setFavOpen(false)} />}
 
       {wrappedYears().length > 0 && (
@@ -283,6 +301,11 @@ export default function Me() {
             <span className="id-emoji">⭐</span>
             {favCount > 0 && <span className="id-count">{favCount}</span>}
           </IdTile>
+          {dropLive() && (
+            <IdTile label="Look" onClick={() => navigate("/look")} busy={busy} filled>
+              <LookTileFace playerId={me.id} />
+            </IdTile>
+          )}
           <input
             id="me-photo-input"
             type="file"
@@ -418,6 +441,27 @@ export default function Me() {
             <Link className="btn ghost" to="/usage">📈 Usage</Link>
             <Link className="btn ghost" to="/feedback">💬 Feedback</Link>
             <Link className="btn ghost" to="/errors">🛠️ Errors</Link>
+            <button
+              type="button"
+              className="btn ghost"
+              onClick={() => {
+                const on = !previewOn();
+                setPreview(on);
+                if (on) {
+                  // Let the greeting and the "new" pop-up show again for this preview.
+                  try {
+                    localStorage.removeItem("scorecard:holiday-greeting");
+                    localStorage.removeItem("scorecard:look-intro");
+                  } catch {
+                    /* no storage */
+                  }
+                }
+                window.location.hash = "#/";
+                window.location.reload();
+              }}
+            >
+              {previewOn() ? "🎁 End preview" : "🎁 Preview drop"}
+            </button>
           </div>
         </div>
       )}

@@ -120,7 +120,7 @@ export default function TraditionalSetup() {
                   onClick={() => toggle(p.id)}
                 >
                   {onA ? "① " : onB ? "② " : ""}
-                  <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />
+                  <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />
                   {shortName(p)}
                 </span>
               );
@@ -136,7 +136,7 @@ export default function TraditionalSetup() {
             ? teamAPlayers.map((p, i) => (
                 <span key={p.id}>
                   {i > 0 && " & "}
-                  <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />{shortName(p)}
+                  <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />{shortName(p)}
                 </span>
               ))
             : "—"}
@@ -147,7 +147,7 @@ export default function TraditionalSetup() {
             ? teamBPlayers.map((p, i) => (
                 <span key={p.id}>
                   {i > 0 && " & "}
-                  <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />{shortName(p)}
+                  <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />{shortName(p)}
                 </span>
               ))
             : "—"}

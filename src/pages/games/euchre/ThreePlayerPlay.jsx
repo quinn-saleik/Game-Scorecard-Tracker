@@ -117,7 +117,7 @@ export default function ThreePlayerPlay() {
             <tbody>
               {session.players.slice().sort((a, b) => (totals[a.id] ?? 0) - (totals[b.id] ?? 0)).map((p) => (
                 <tr key={p.id}>
-                  <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={26} />{shortName(p)}</td>
+                  <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} size={26} />{shortName(p)}</td>
                   <td className={(totals[p.id] ?? 0) <= 0 ? "leader" : ""}>{totals[p.id] ?? 0}</td>
                 </tr>
               ))}
@@ -153,7 +153,7 @@ export default function ThreePlayerPlay() {
         <tbody>
           {session.players.map((p) => (
             <tr key={p.id}>
-              <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={26} />{shortName(p)}</td>
+              <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} size={26} />{shortName(p)}</td>
               <td className={(totals[p.id] ?? 0) === lowestTotal ? "leader" : ""}>{totals[p.id] ?? 0}</td>
             </tr>
           ))}
@@ -204,7 +204,7 @@ export default function ThreePlayerPlay() {
             <tbody>
               {session.players.map((p) => (
                 <tr key={p.id}>
-                  <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={26} />{shortName(p)}</td>
+                  <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} size={26} />{shortName(p)}</td>
                   <td>{results[p.id]?.type === "set" ? "SET (+5)" : `${results[p.id]?.value ?? 0} pts`}</td>
                 </tr>
               ))}
@@ -239,7 +239,7 @@ export default function ThreePlayerPlay() {
       <PlayHeader suit="black" icon="🌽" title="Euchre (3-player)" subtitle={`Hand ${rounds.length + 1}`} tv={<TvMode gameName="Euchre (3-player)" icon="🌽" statusLine="First to 0 wins" rows={tvRows} />} />
       {undoButton}
       <div className="card-surface">
-        <h2><PlayerDot color={currentPlayer.color} avatar={currentPlayer.avatar} photo={currentPlayer.photo} />{shortName(currentPlayer)} — what happened?</h2>
+        <h2><PlayerDot color={currentPlayer.color} avatar={currentPlayer.avatar} photo={currentPlayer.photo} pid={currentPlayer.id} />{shortName(currentPlayer)} — what happened?</h2>
         <div className="btn-row" style={{ marginBottom: 14 }}>
           <button
             className="btn danger"

@@ -25,7 +25,7 @@ function TeamNames({ players }) {
   return players.map((p, i) => (
     <span key={p.id}>
       {i > 0 && " & "}
-      <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />{shortName(p)}
+      <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />{shortName(p)}
     </span>
   ));
 }

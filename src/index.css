@@ -1665,3 +1665,64 @@ html.dark .error-stack { background: rgba(255, 255, 255, 0.08); }
 
 /* Hall of Fame: period + scope switches side by side, wrapping on narrow phones */
 .hof-toggles { display: flex; flex-wrap: wrap; gap: 0 10px; }
+
+/* ---- Christmas Eve 2026 drop (html.drop-live, see data/seasonal.js) ---- */
+/* Gold bar behind whoever is winning: every scoreboard table marks the leading score cell. */
+html.drop-live table.score-table tr:has(> td.leader) > td { background: rgba(242, 193, 78, 0.24); }
+html.drop-live table.score-table tr:has(> td.leader) > td:first-child { border-radius: 10px 0 0 10px; }
+html.drop-live table.score-table tr:has(> td.leader) > td:last-child { border-radius: 0 10px 10px 0; }
+.dealer-chip {
+  display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-right: 6px;
+  border-radius: 7px; background: #ffd23f; border: 1.5px solid var(--outline, #0a1330); font-size: 14px; line-height: 1; vertical-align: middle;
+}
+html.drop-live .tv-mode-row.leader {
+  background: linear-gradient(90deg, rgba(255, 210, 63, 0.36), rgba(255, 210, 63, 0.12));
+  border-color: #ffd23f;
+  box-shadow: 0 0 24px rgba(255, 210, 63, 0.22);
+  animation: lead-in 0.7s ease;
+}
+@keyframes lead-in { from { box-shadow: 0 0 0 6px rgba(255, 210, 63, 0.6); } to { box-shadow: 0 0 24px rgba(255, 210, 63, 0.22); } }
+html.no-motion .tv-mode-row.leader { animation: none; }
+@media (prefers-reduced-motion: reduce) { html.drop-live .tv-mode-row.leader { animation: none; } }
+.tv-dealerchip {
+  flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+  width: clamp(22px, 22cqh, 44px); height: clamp(22px, 22cqh, 44px); border-radius: 8px;
+  background: #ffd23f; border: 2px solid #0a1330; font-size: clamp(14px, 14cqh, 26px); line-height: 1;
+}
+/* Room above dressed avatars in scoreboard rows. */
+table.score-table td:has(> span > .wear) { padding-top: 12px; }
+
+/* My look (pages/MyLook.jsx) */
+.look-hero { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.look-name { margin: 6px 0 0; font-size: 22px; font-weight: 800; }
+.look-count { margin: 0; font-size: 14px; color: var(--muted); }
+.look-meter { width: 100%; max-width: 280px; height: 10px; border-radius: 5px; background: var(--ghost-border); overflow: hidden; }
+.look-meter > div { height: 100%; background: var(--gold); border-radius: 5px; }
+.look-tabs { display: flex; width: 100%; }
+.look-tabs button { flex: 1 1 0; color: var(--on-cover); }
+.look-tabs button.on { color: #1a1a1a; }
+.look-page > .card-note { color: var(--on-cover-muted); }
+.look-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.look-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px;
+  min-height: 132px; padding: 12px 6px; border-radius: 16px; border: 2px solid var(--ghost-border);
+  background: var(--card-white); color: inherit; font: inherit; cursor: pointer;
+}
+.look-tile.on { border: 3px solid var(--gold); box-shadow: 0 0 0 3px rgba(242, 193, 78, 0.25); }
+.look-tile.locked { border-style: dashed; cursor: default; opacity: 0.7; }
+.look-tile.locked .look-art { filter: grayscale(1); opacity: 0.4; }
+.look-art { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; }
+.look-none { font-size: 30px; color: var(--muted); }
+.look-label { font-size: 15px; font-weight: 800; text-align: center; line-height: 1.2; }
+.look-state { font-size: 13px; color: var(--muted); text-align: center; line-height: 1.25; }
+.look-tile.on .look-state { color: var(--gold-text, var(--red-suit)); font-weight: 800; }
+.preview-strip {
+  display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+  padding: 4px 12px; background: #ffd23f; color: #1a1a1a; font-size: 14px; font-weight: 700;
+}
+.preview-strip .btn { color: #1a1a1a; border-color: #1a1a1a; }
+/* Photo crop pop-up (components/PhotoCropper.jsx) */
+.crop-view { position: relative; margin: 0 auto 12px; border-radius: 50%; overflow: hidden; background: #10161f; touch-action: none; cursor: grab; user-select: none; box-shadow: 0 0 0 3px var(--gold); }
+.crop-view:active { cursor: grabbing; }
+.crop-zoom { display: flex; align-items: center; gap: 10px; margin: 0 4px 14px; font-size: 15px; font-weight: 700; }
+.crop-zoom input { flex: 1; min-height: 44px; }

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import BadgeArt from "../components/BadgeArt";
 import { useParams, useNavigate } from "react-router-dom";
 import confetti from "canvas-confetti";
 import { playFanfare } from "../data/fanfare";
@@ -241,7 +242,7 @@ export default function Recap() {
           return (
             <div key={w.id} style={{ marginBottom: 10 }}>
               <p style={{ fontWeight: 700 }}>
-                <PlayerDot color={w.color} avatar={w.avatar} photo={w.photo} size={32} />
+                <PlayerDot color={w.color} avatar={w.avatar} photo={w.photo} pid={w.id} size={32} />
                 {shortName(w)}
               </p>
               {callouts.map((c, i) => (
@@ -258,12 +259,12 @@ export default function Recap() {
           {groupBadgesByPlayer(newBadges).map(({ player, badges }) => (
             <div key={player.id} style={{ marginBottom: 10 }}>
               <p style={{ fontWeight: 700, margin: "0 0 4px" }}>
-                <PlayerDot color={player.color} avatar={player.avatar} photo={player.photo} size={26} />
+                <PlayerDot color={player.color} avatar={player.avatar} photo={player.photo} pid={player.id} size={26} />
                 {shortName(player)}
               </p>
               {badges.map((b) => (
                 <p key={b.id} style={{ margin: "2px 0 2px 20px" }}>
-                  {b.emoji} <strong>{b.label}</strong>
+                  <BadgeArt badge={b} size={22} /> <strong>{b.label}</strong>
                   <span style={{ color: "var(--muted)" }}> — {b.short || b.description}</span>
                 </p>
               ))}
@@ -279,7 +280,7 @@ export default function Recap() {
             {session.players.map((p, k) => (
               <span key={p.id}>
                 {k > 0 && "  •  "}
-                <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />
+                <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />
                 {shortName(p)}
                 {session.winnerIds.includes(p.id) ? " 🏆" : ""}
               </span>
@@ -297,7 +298,7 @@ export default function Recap() {
               .sort((a, b) => (totals[b.id] ?? 0) - (totals[a.id] ?? 0))
               .map((p) => (
                 <tr key={p.id}>
-                  <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />{shortName(p)}</td>
+                  <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />{shortName(p)}</td>
                   <td className={session.winnerIds.includes(p.id) ? "leader" : ""}>{totals[p.id] ?? 0}</td>
                 </tr>
               ))}

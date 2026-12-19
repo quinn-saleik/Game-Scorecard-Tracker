@@ -5,7 +5,9 @@ import { shortName } from "../data/playerNames";
 import { useWhoamiId } from "../data/whoami";
 import { useBannerSlot, BANNER_PRIORITY } from "../data/bannerSlot";
 import { getPreferences } from "../data/preferences";
-import { greetingToShow } from "../data/seasonal";
+import { useNavigate } from "react-router-dom";
+import { greetingToShow, seasonNow, dropLive } from "../data/seasonal";
+import { useUnlockCount, markLookIntroSeen } from "../data/looks";
 import { snowBurst } from "../data/winterEffects";
 
 const SEEN_KEY = "scorecard:holiday-greeting";
@@ -34,7 +36,7 @@ export default function HolidayGreeting() {
   const { pathname } = useLocation();
   const whoamiId = useWhoamiId();
   const [players, setPlayers] = useState([]);
-  const [info] = useState(() => greetingToShow(getPreferences(), new Date(), readSeen()));
+  const [info] = useState(() => greetingToShow(getPreferences(), seasonNow(), readSeen()));
   const [closed, setClosed] = useState(false);
   const [waited, setWaited] = useState(false);
 
@@ -45,7 +47,11 @@ export default function HolidayGreeting() {
     return () => clearTimeout(t);
   }, [info]);
 
+  const navigate = useNavigate();
   const me = players.find((p) => p.id === whoamiId);
+  // From the Christmas Eve drop on, the greeting also carries the news about hats and frames.
+  const withNews = !!info && dropLive() && !!me;
+  const unlocked = useUnlockCount(me?.id, withNews);
   const nameReady = !whoamiId || !!me || waited;
   const wanted = !!info && !closed && nameReady && !pathname.includes("/play/");
   const show = useBannerSlot("greeting", BANNER_PRIORITY.greeting, wanted);
@@ -53,10 +59,11 @@ export default function HolidayGreeting() {
   useEffect(() => {
     if (!show) return undefined;
     markSeen(info.key);
+    if (withNews) markLookIntroSeen();
     snowBurst(3000);
-    const t = setTimeout(() => setClosed(true), AUTO_CLOSE_MS);
+    const t = setTimeout(() => setClosed(true), withNews ? AUTO_CLOSE_MS + 6000 : AUTO_CLOSE_MS);
     return () => clearTimeout(t);
-  }, [show, info]);
+  }, [show, info]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!show) return null;
   const close = () => setClosed(true);
@@ -68,10 +75,31 @@ export default function HolidayGreeting() {
           {info.text}
           {me ? `, ${shortName(me)}` : ""}!
         </h2>
-        <p>Wishing you a great game night.</p>
-        <button type="button" className="btn primary" onClick={close}>
-          Let's play
-        </button>
+        {withNews ? (
+          <p>
+            New: earn hats and frames.{unlocked ? ` You have ${unlocked}.` : ""}
+          </p>
+        ) : (
+          <p>Wishing you a great game night.</p>
+        )}
+        <div className="btn-row" style={{ justifyContent: "center" }}>
+          {withNews && (
+            <button
+              type="button"
+              className="btn primary"
+              onClick={(e) => {
+                e.stopPropagation();
+                close();
+                navigate("/look");
+              }}
+            >
+              See my look
+            </button>
+          )}
+          <button type="button" className={withNews ? "btn ghost" : "btn primary"} style={withNews ? { color: "var(--on-cover)" } : undefined} onClick={close}>
+            Let's play
+          </button>
+        </div>
       </div>
     </div>
   );

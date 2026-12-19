@@ -100,7 +100,7 @@ export default function OngoingGames({ gameType, customName }) {
               {ranked.map((p, i) => (
                 <span key={p.id}>
                   {i > 0 && "  •  "}
-                  <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={24} />{shortName(p)}{session.config?.winnerOnly ? "" : `: ${totals[p.id] ?? 0}`}
+                  <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} size={24} />{shortName(p)}{session.config?.winnerOnly ? "" : `: ${totals[p.id] ?? 0}`}
                 </span>
               ))}
             </p>

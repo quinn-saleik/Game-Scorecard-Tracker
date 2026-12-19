@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import BadgeArt from "./BadgeArt";
 import PlayerDot from "./PlayerDot";
 import { shortName } from "../data/playerNames";
 import { groupBadgesByPlayer } from "../data/newBadges";
@@ -43,12 +44,12 @@ export default function BadgePopup({ items, onClose }) {
         {groups.map(({ player, badges }) => (
           <div key={player.id} style={{ margin: "14px 0" }}>
             <p style={{ fontWeight: 700, margin: "0 0 6px" }}>
-              <PlayerDot color={player.color} avatar={player.avatar} photo={player.photo} />
+              <PlayerDot color={player.color} avatar={player.avatar} photo={player.photo} pid={player.id} />
               {shortName(player)}
             </p>
             {badges.map((b) => (
               <p key={b.id} style={{ margin: "4px 0 4px 22px", fontSize: 15 }}>
-                <span style={{ fontSize: 20 }}>{b.emoji}</span> <strong>{b.label}</strong>
+                <span style={{ fontSize: 20 }}><BadgeArt badge={b} size={24} /></span> <strong>{b.label}</strong>
                 <span style={{ color: "var(--muted)" }}> — {b.short || b.description}</span>
               </p>
             ))}

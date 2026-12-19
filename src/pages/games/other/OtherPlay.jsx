@@ -220,7 +220,7 @@ export default function OtherPlay() {
                 className={`player-chip ${selectedWinners.includes(p.id) ? "selected" : ""}`}
                 onClick={() => toggleWinner(p.id)}
               >
-                <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />
+                <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />
                 {shortName(p)}
               </span>
             ))}
@@ -250,7 +250,7 @@ export default function OtherPlay() {
                 className={`player-chip ${selectedWinners.includes(p.id) ? "selected" : ""}`}
                 onClick={() => toggleWinner(p.id)}
               >
-                <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />
+                <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />
                 {shortName(p)} ({totals[p.id] || 0})
               </span>
             ))}
@@ -325,7 +325,7 @@ export default function OtherPlay() {
           <tbody>
             {session.players.map((p) => (
               <tr key={p.id}>
-                <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={26} />{shortName(p)}</td>
+                <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} size={26} />{shortName(p)}</td>
                 <td className={(totals[p.id] || 0) === leaderTotal && leaderTotal != null ? "leader" : ""}>
                   {totals[p.id] || 0}
                 </td>
@@ -340,7 +340,7 @@ export default function OtherPlay() {
         <form onSubmit={submitRound}>
           {session.players.map((p) => (
             <div className="field" key={p.id}>
-              <label htmlFor={`pt-${p.id}`}><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />{shortName(p)}</label>
+              <label htmlFor={`pt-${p.id}`}><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />{shortName(p)}</label>
               <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
                 <input
                   id={`pt-${p.id}`}

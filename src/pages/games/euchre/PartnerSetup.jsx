@@ -101,7 +101,7 @@ export default function PartnerSetup() {
                 className={`player-chip ${selected.includes(p.id) ? "selected" : ""}`}
                 onClick={() => toggle(p.id)}
               >
-                <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />
+                <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />
                 {shortName(p)}
               </span>
             ))}

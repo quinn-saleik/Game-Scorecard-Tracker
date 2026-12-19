@@ -6,6 +6,8 @@ import {
   completeSession,
 } from "../../../data/gameSessions";
 import PlayerDot from "../../../components/PlayerDot";
+import DealerChip from "../../../components/DealerChip";
+import { dropLive } from "../../../data/seasonal";
 import { shortName } from "../../../data/playerNames";
 import RoundHistory from "../../../components/RoundHistory";
 import TvMode from "../../../components/TvMode";
@@ -178,7 +180,7 @@ export default function TwoPlayerPlay() {
           <tbody>
             {session.players.map((p) => (
               <tr key={p.id}>
-                <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={26} />{shortName(p)}{!pendingFinish && p.id === dealer.id ? " 🃏" : ""}</td>
+                <td>{dropLive() && !pendingFinish && p.id === dealer.id && <DealerChip />}<PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} size={26} />{shortName(p)}{!dropLive() && !pendingFinish && p.id === dealer.id ? " 🃏" : ""}</td>
                 <td className={(totals[p.id] || 0) === leaderTotal && leaderTotal > 0 ? "leader" : ""}>
                   {totals[p.id] || 0}
                 </td>
@@ -214,7 +216,7 @@ export default function TwoPlayerPlay() {
                     className="player-chip"
                     onClick={() => { setCallerId(p.id); setPhase("points"); }}
                   >
-                    <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />
+                    <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />
                     {shortName(p)}
                   </span>
                 ))}
@@ -224,7 +226,7 @@ export default function TwoPlayerPlay() {
 
           {phase === "points" && caller && (
             <div className="card-surface">
-              <h2>How many of the {TOTAL_POINTS} did <PlayerDot color={caller.color} avatar={caller.avatar} photo={caller.photo} />{shortName(caller)} take?</h2>
+              <h2>How many of the {TOTAL_POINTS} did <PlayerDot color={caller.color} avatar={caller.avatar} photo={caller.photo} pid={caller.id} />{shortName(caller)} take?</h2>
               <p style={{ color: "var(--muted)", fontSize: 13 }}>
                 {shortName(caller)} called trump, so needs at least {MIN_MADE_POINTS} to make it —
                 {" "}{MIN_MADE_POINTS}+ banks that many points, anything less is a flat -{SET_PENALTY}.{" "}
@@ -261,13 +263,13 @@ export default function TwoPlayerPlay() {
                 <thead><tr><th>Player</th><th>Result</th><th>Score</th></tr></thead>
                 <tbody>
                   <tr>
-                    <td><PlayerDot color={caller.color} avatar={caller.avatar} photo={caller.photo} />{shortName(caller)} (called trump)</td>
+                    <td><PlayerDot color={caller.color} avatar={caller.avatar} photo={caller.photo} pid={caller.id} />{shortName(caller)} (called trump)</td>
                     <td>{rawPoints} pts — {callerMadeIt ? "made it" : "didn't make it"}</td>
                     <td>{callerDelta >= 0 ? `+${callerDelta}` : callerDelta}</td>
                   </tr>
                   {otherPlayer && (
                     <tr>
-                      <td><PlayerDot color={otherPlayer.color} avatar={otherPlayer.avatar} photo={otherPlayer.photo} />{shortName(otherPlayer)}</td>
+                      <td><PlayerDot color={otherPlayer.color} avatar={otherPlayer.avatar} photo={otherPlayer.photo} pid={otherPlayer.id} />{shortName(otherPlayer)}</td>
                       <td>{otherDelta} pts</td>
                       <td>+{otherDelta}</td>
                     </tr>

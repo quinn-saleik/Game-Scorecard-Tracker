@@ -71,7 +71,7 @@ function centralDayKey(date) {
 // Group/label by that name (case-insensitively) instead of the flat
 // "other" bucket, so "Poker" and "Yahtzee" show up as distinct games in
 // stats rather than being lumped together.
-function gameGroupKey(session) {
+export function gameGroupKey(session) {
   if (session.gameType === "other") {
     return `other:${slug(session.config?.customName)}`;
   }

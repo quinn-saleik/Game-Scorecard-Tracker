@@ -269,7 +269,7 @@ export default function Stats() {
                     <tr key={p.playerId}>
                       <td>
                         <Link to={`/players/${p.playerId}`} style={{ color: "var(--text-on-surface)", fontWeight: 600 }}>
-                          <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={28} hat={topWins > 0 && p.wins === topWins} />{shortName(p)}
+                          <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} size={28} hat={topWins > 0 && p.wins === topWins} />{shortName(p)}
                         </Link>
                         <FormDots results={recentForm(p.playerId, scopedSessions)} />
                       </td>

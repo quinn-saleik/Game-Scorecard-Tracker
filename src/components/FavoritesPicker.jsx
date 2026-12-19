@@ -41,7 +41,7 @@ export default function FavoritesPicker({ player, players }) {
             className={`player-chip ${current.includes(p.id) ? "selected" : ""}`}
             onClick={() => !busy && toggle(p.id)}
           >
-            <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />
+            <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />
             {shortName(p)}
           </span>
         ))}

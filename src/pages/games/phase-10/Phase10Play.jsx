@@ -6,6 +6,8 @@ import {
   completeSession,
 } from "../../../data/gameSessions";
 import PlayerDot from "../../../components/PlayerDot";
+import DealerChip from "../../../components/DealerChip";
+import { dropLive } from "../../../data/seasonal";
 import { shortName } from "../../../data/playerNames";
 import RoundHistory from "../../../components/RoundHistory";
 import TvMode from "../../../components/TvMode";
@@ -163,7 +165,7 @@ export default function Phase10Play() {
             const done = doneCounts[p.id];
             return (
               <tr key={p.id}>
-                <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={26} />{shortName(p)}{!pendingFinish && p.id === dealer.id ? " 🃏" : ""}</td>
+                <td>{dropLive() && !pendingFinish && p.id === dealer.id && <DealerChip />}<PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} size={26} />{shortName(p)}{!dropLive() && !pendingFinish && p.id === dealer.id ? " 🃏" : ""}</td>
                 <td>{done >= TOTAL_PHASES ? "✅ Done" : `${done + 1} of ${TOTAL_PHASES}`}</td>
                 <td className={(totals[p.id] ?? 0) === lowestTotal ? "leader" : ""}>{totals[p.id] ?? 0}</td>
               </tr>
@@ -226,7 +228,7 @@ export default function Phase10Play() {
                 className={`player-chip ${completedPicks[p.id] ? "selected" : ""}`}
                 onClick={() => setCompletedPicks((prev) => ({ ...prev, [p.id]: !prev[p.id] }))}
               >
-                <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />
+                <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />
                 {shortName(p)} — phase {doneCounts[p.id] + 1}
                 {completedPicks[p.id] ? " ✅" : ""}
               </span>
@@ -248,7 +250,7 @@ export default function Phase10Play() {
           {session.players.map((p) => (
             <div className="field" key={p.id}>
               <label htmlFor={`pts-${p.id}`}>
-                <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} />{shortName(p)}
+                <PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} />{shortName(p)}
                 {completedPicks[p.id] ? " — completed their phase" : ""}
               </label>
               <input
@@ -280,7 +282,7 @@ export default function Phase10Play() {
                 const pts = Number(pointsInput[p.id]) || 0;
                 return (
                   <tr key={p.id}>
-                    <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} size={26} />{shortName(p)}</td>
+                    <td><PlayerDot color={p.color} avatar={p.avatar} photo={p.photo} pid={p.id} size={26} />{shortName(p)}</td>
                     <td>{completedPicks[p.id] ? "✅ Completed" : "—"}</td>
                     <td>{pts}</td>
                   </tr>
