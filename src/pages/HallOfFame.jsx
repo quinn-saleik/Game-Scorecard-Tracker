@@ -25,13 +25,13 @@ function Trophy({ icon, title, empty, children }) {
 }
 
 // One line of the Winner overview: a small label, then who holds it and the number.
-function OverviewLine({ label, record, unit, minGames, hat }) {
+function OverviewLine({ label, record, unit, minGames }) {
   return (
     <div className="hof-line">
       <span className="hof-label">{label}</span>
       {record ? (
         <p style={{ margin: 0, fontSize: 15 }}>
-          <PlayerList players={record.players} hat={hat} /> — <strong>{record.value}</strong>
+          <PlayerList players={record.players} /> — <strong>{record.value}</strong>
           {unit === "%" ? "%" : ` ${unit}`}
           {tiedEach(record.players)}
         </p>
@@ -48,21 +48,21 @@ function OverviewLine({ label, record, unit, minGames, hat }) {
 // Suffix for a shared record: " each" when more than one player holds it.
 const tiedEach = (players) => (players.length > 1 ? " each" : "");
 
-function PlayerLink({ player, hat }) {
+function PlayerLink({ player }) {
   return (
     <Link to={`/players/${player.id}`} style={{ color: "var(--text-on-surface)", fontWeight: 600 }}>
-      <PlayerDot color={player.color} avatar={player.avatar} photo={player.photo} pid={player.id} size={26} hat={hat} />
+      <PlayerDot color={player.color} avatar={player.avatar} photo={player.photo} pid={player.id} size={26} />
       {shortName(player)}
     </Link>
   );
 }
 
 // "A", "A & B", or "A, B & C" — every player tied for a record is shown.
-function PlayerList({ players, hat }) {
+function PlayerList({ players }) {
   return players.map((p, i) => (
     <span key={p.id}>
       {i > 0 && (i === players.length - 1 ? " & " : ", ")}
-      <PlayerLink player={p} hat={hat} />
+      <PlayerLink player={p} />
     </span>
   ));
 }
@@ -121,7 +121,7 @@ export default function HallOfFame() {
       {scopedSessions.length > 0 && (
         <div className="card-surface">
           <h2>🥇 Winner overview</h2>
-          <OverviewLine label="Most wins" record={mostWins} unit="wins" hat />
+          <OverviewLine label="Most wins" record={mostWins} unit="wins" />
           <OverviewLine label="Highest win %" record={highestWinPct} unit="%" minGames={minGames} />
           <OverviewLine label="Weighted champion" record={weightedChampion} unit="weighted %" minGames={minGames} />
         </div>

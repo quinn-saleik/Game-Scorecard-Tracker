@@ -80,18 +80,6 @@ html.winter .wv-crown { font-size: 0; width: 96px; height: 64px; top: -44px; bac
 html.winter .wv-crown::before { content: ""; position: absolute; left: 14px; top: 4px; width: 62px; height: 44px; background: #d6142e; border: 3px solid var(--outline); border-radius: 70% 30% 6px 6px / 100% 100% 6px 6px; transform: rotate(-8deg); }
 html.winter .wv-crown::after { content: ""; position: absolute; left: 4px; top: 38px; width: 82px; height: 20px; background: #fff; border: 3px solid var(--outline); border-radius: 12px; }
 
-/* Santa hat on whoever has the most wins (PlayerDot `hat`, Stats and Hall of Fame). */
-html.winter .hat-host { position: relative; }
-html.winter .hat-host::before {
-  content: ""; position: absolute; left: -4px; top: -10px; width: 20px; height: 16px; z-index: 2; pointer-events: none;
-  background: linear-gradient(#fff, #fff) 0 100% / 100% 5px no-repeat, #d6142e;
-  border: 1.5px solid var(--outline); border-radius: 70% 30% 3px 3px / 100% 100% 3px 3px; transform: rotate(-14deg);
-}
-html.winter .hat-host::after {
-  content: ""; position: absolute; left: 12px; top: -13px; width: 7px; height: 7px; z-index: 3; pointer-events: none;
-  background: #fff; border: 1.5px solid var(--outline); border-radius: 50%;
-}
-
 /* Weekly challenge meter: candy-cane fill with a gold ornament at the leading edge. */
 html.winter .challenge-bar { height: 16px; background: #0f3a2c; border-color: #fff; }
 html.winter .challenge-bar-fill {
@@ -115,5 +103,3 @@ html.winter .hg-card p { margin: 0 0 22px; font-size: 17px; color: var(--on-cove
 html.winter.no-motion .holiday-greeting { animation: none; }
 @media (prefers-reduced-motion: reduce) { html.winter .holiday-greeting { animation: none; } }
 
-/* Room for the hat above the avatar in the Winner overview. */
-html.winter .hof-line p:has(.hat-host) { padding-top: 12px; }
