@@ -33,7 +33,6 @@ export default function Stats() {
   const [busyId, setBusyId] = useState(null);
   const [sort, setSort] = useState({ key: null, dir: "desc" });
   // Keep the first look simple: four columns, the latest games, no delete buttons.
-  const [moreCols, setMoreCols] = useState(false);
   const [showAllGames, setShowAllGames] = useState(false);
   const [editGames, setEditGames] = useState(false);
   const RECENT_LIMIT = 8;
@@ -231,7 +230,6 @@ export default function Stats() {
                     <SortTh k="played">Played</SortTh>
                     <SortTh k="winPct">Win %</SortTh>
                     <SortTh k="weighted" extra={<WeightedInfo />}>Weighted %</SortTh>
-                    {moreCols && <SortTh k="most">Most played</SortTh>}
                   </tr>
                 </thead>
                 <tbody>
@@ -253,21 +251,15 @@ export default function Stats() {
                       <td>
                         <WeightedWinBadge player={p} />
                       </td>
-                      {moreCols && <td>{p.favoriteGame}</td>}
                     </tr>
                   ))}
                 </tbody>
               </table>
             )}
             {visiblePlayerStats.length > 0 && (
-              <>
-                <p className="card-note">
-                  Dots under a name are the last 5 games (gold = win).
-                </p>
-                <button type="button" className="btn ghost small" onClick={() => setMoreCols((v) => !v)}>
-                  {moreCols ? "Fewer columns" : "More columns"}
-                </button>
-              </>
+              <p className="card-note">
+                Dots under a name are the last 8 games, oldest to newest (gold = win).
+              </p>
             )}
           </div>
 

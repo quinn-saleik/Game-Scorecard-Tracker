@@ -682,8 +682,8 @@ const BADGE_DEFS = [
     id: "camera-ready",
     emoji: "📸",
     label: "Camera Ready",
-    description: "Set a color, avatar and photo",
-    earned: (d) => Boolean(d.color && d.avatar && d.photo),
+    description: "Set a color and a face (emoji or photo)",
+    earned: (d) => Boolean(d.color && (d.avatar || d.photo)),
   },
 ];
 

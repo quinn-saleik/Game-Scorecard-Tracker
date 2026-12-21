@@ -1,13 +1,12 @@
 // "Me" replaces the old Players nav tab: your own stats front and center,
 // plus the identity bits that used to live on a shared roster page (name,
-// color, avatar, photo, and favorite players). A lightweight "manage
+// face = emoji or photo, and favorite players; color lives in My look). A lightweight "manage
 // everyone" admin view is still reachable from here for the rare edit of
 // someone else — see the link at the bottom.
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   addPlayer,
-  setPlayerColor,
   setPlayerAvatar,
   setPlayerPhoto,
   updatePlayerName,
@@ -21,7 +20,6 @@ import { subscribeToCustomGames } from "../data/customGames";
 import { computePlayerDetail, computeAchievements, MIN_GAMES_FOR_RATING } from "../data/stats";
 import { useWhoamiId, setWhoamiId } from "../data/whoami";
 import { trophiesHelped } from "../data/weeklyChallenge";
-import { PLAYER_COLORS } from "../data/playerColors";
 import { PLAYER_AVATARS } from "../data/playerAvatars";
 import PhotoCropper from "../components/PhotoCropper";
 import { fileToPlayerPhoto } from "../data/photo";
@@ -42,7 +40,7 @@ function LookTileFace({ playerId }) {
   return <HatIcon id={look?.hat || "crown"} size={34} style={look?.hat ? undefined : { opacity: 0.45 }} />;
 }
 
-// One of the three big Identity tiles: tap the circle to set/change it,
+// One of the big Identity tiles: tap the circle to set/change it,
 // "Remove" appears underneath once it's set. The photo tile is a <label>
 // for the hidden file input instead of a button.
 function IdTile({ label, active, onClick, htmlFor, onRemove, removeLabel = "Remove", busy, filled, children }) {
@@ -82,7 +80,7 @@ export default function Me() {
   const [nameEditing, setNameEditing] = useState(false);
   const [editFirstName, setEditFirstName] = useState("");
   const [editLastName, setEditLastName] = useState("");
-  const [pickerOpen, setPickerOpen] = useState(null); // "color" | "avatar" | null
+  const [pickerOpen, setPickerOpen] = useState(null); // "face" | null
   const [favOpen, setFavOpen] = useState(false);
 
   useEffect(() => {
@@ -128,20 +126,23 @@ export default function Me() {
     }
   }
 
-  async function pickColor(hex) {
+  // Face is one choice: an emoji or a photo. Picking one clears the other.
+  async function pickAvatar(emoji) {
     setBusy(true);
     try {
-      await setPlayerColor(me.id, hex);
+      await setPlayerAvatar(me.id, emoji);
+      if (me.photo) await setPlayerPhoto(me.id, null);
     } finally {
       setBusy(false);
       setPickerOpen(null);
     }
   }
 
-  async function pickAvatar(emoji) {
+  async function clearFace() {
     setBusy(true);
     try {
-      await setPlayerAvatar(me.id, emoji);
+      if (me.photo) await setPlayerPhoto(me.id, null);
+      if (me.avatar) await setPlayerAvatar(me.id, null);
     } finally {
       setBusy(false);
       setPickerOpen(null);
@@ -158,6 +159,8 @@ export default function Me() {
     setBusy(true);
     try {
       await setPlayerPhoto(me.id, dataUrl);
+      if (me.avatar) await setPlayerAvatar(me.id, null);
+      setPickerOpen(null);
     } catch (err) {
       alert(err.message);
     } finally {
@@ -231,17 +234,15 @@ export default function Me() {
       {cropFile && <PhotoCropper file={cropFile} onDone={savePhoto} onCancel={() => setCropFile(null)} />}
       {favOpen && <FavoritesPopup player={me} players={players} onClose={() => setFavOpen(false)} />}
 
-      {wrappedYears().length > 0 && (
-        <div className="card-surface">
-          <h2>🎁 Scorecard Wrapped</h2>
-          <p className="card-note">Your year of games, in review.</p>
-          <div className="btn-row">
-            {wrappedYears().map((y) => (
-              <Link key={y} className="btn primary" to={`/wrapped/${y}`}>{y} Wrapped →</Link>
-            ))}
-          </div>
-        </div>
-      )}
+      {wrappedYears().map((y) => (
+        <Link key={y} className="wrapped-tab" to={`/wrapped/${y}`}>
+          <span className="wt-text">
+            <span className="wt-title">🎁 {y} Scorecard Wrapped</span>
+            <span className="wt-sub">Your year of games, in review.</span>
+          </span>
+          <span className="wt-arrow" aria-hidden="true">›</span>
+        </Link>
+      ))}
 
       <div className="card-surface">
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
@@ -261,33 +262,20 @@ export default function Me() {
 
         <div className="id-tiles">
           <IdTile
-            label="Color"
-            active={pickerOpen === "color"}
-            onClick={() => setPickerOpen(pickerOpen === "color" ? null : "color")}
-            onRemove={me.color ? () => pickColor(null) : null}
+            label="Face"
+            active={pickerOpen === "face"}
+            onClick={() => setPickerOpen(pickerOpen === "face" ? null : "face")}
+            onRemove={me.photo || me.avatar ? clearFace : null}
             busy={busy}
-            filled={!!me.color}
+            filled={!!(me.photo || me.avatar)}
           >
-            {me.color ? <span className="id-fill" style={{ background: me.color }} /> : <span className="id-empty">🎨</span>}
-          </IdTile>
-          <IdTile
-            label="Avatar"
-            active={pickerOpen === "avatar"}
-            onClick={() => setPickerOpen(pickerOpen === "avatar" ? null : "avatar")}
-            onRemove={me.avatar ? () => pickAvatar(null) : null}
-            busy={busy}
-            filled={!!me.avatar}
-          >
-            {me.avatar ? <span className="id-emoji">{me.avatar}</span> : <span className="id-empty">🙂</span>}
-          </IdTile>
-          <IdTile
-            label="Photo"
-            htmlFor="me-photo-input"
-            onRemove={me.photo ? () => setPlayerPhoto(me.id, null) : null}
-            busy={busy}
-            filled={!!me.photo}
-          >
-            {me.photo ? <img src={me.photo} alt="" className="id-photo" /> : <span className="id-empty">📷</span>}
+            {me.photo ? (
+              <img src={me.photo} alt="" className="id-photo" />
+            ) : me.avatar ? (
+              <span className="id-fill id-face" style={{ background: me.color || undefined }}><span className="id-emoji">{me.avatar}</span></span>
+            ) : (
+              <span className="id-empty">🙂</span>
+            )}
           </IdTile>
           <IdTile
             label="Favorites"
@@ -320,50 +308,25 @@ export default function Me() {
           />
         </div>
 
-        {pickerOpen === "color" && (
-          <div className="chip-row" style={{ padding: "10px 4px" }}>
-            {PLAYER_COLORS.map((c) => {
-              const takenBy = active.find((other) => other.id !== me.id && other.color === c.hex);
-              return (
+        {pickerOpen === "face" && (
+          <div className="face-picker">
+            <p className="card-note" style={{ margin: "0 0 6px" }}>Pick an emoji or use a photo. Your color lives in My look.</p>
+            <div className="chip-row">
+              <label htmlFor="me-photo-input" className={`face-opt face-photo ${me.photo ? "on" : ""}`} aria-label={me.photo ? "Change photo" : "Use a photo"}>
+                {me.photo ? <img src={me.photo} alt="" /> : "📷"}
+              </label>
+              {PLAYER_AVATARS.map((emoji) => (
                 <button
                   type="button"
-                  key={c.hex}
-                  onClick={() => pickColor(c.hex)}
+                  key={emoji}
+                  className={`face-opt ${!me.photo && me.avatar === emoji ? "on" : ""}`}
+                  onClick={() => pickAvatar(emoji)}
                   disabled={busy}
-                  title={takenBy ? `${c.name} — used by ${takenBy.name}` : c.name}
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    gap: 4,
-                    background: "none",
-                    border: me.color === c.hex ? "2px solid var(--ghost-border)" : "2px solid transparent",
-                    borderRadius: 10,
-                    padding: 6,
-                    cursor: "pointer",
-                  }}
                 >
-                  <span style={{ width: 22, height: 22, borderRadius: "50%", background: c.hex, border: "1px solid rgba(0,0,0,0.15)" }} />
-                  <span style={{ fontSize: 13, color: "var(--muted)" }}>{takenBy ? `${c.name} (${shortName(takenBy)})` : c.name}</span>
+                  {emoji}
                 </button>
-              );
-            })}
-          </div>
-        )}
-
-        {pickerOpen === "avatar" && (
-          <div className="chip-row" style={{ padding: "10px 4px" }}>
-            {PLAYER_AVATARS.map((emoji) => (
-              <button
-                type="button"
-                key={emoji}
-                onClick={() => pickAvatar(emoji)}
-                disabled={busy}
-                style={{ background: "none", border: me.avatar === emoji ? "2px solid var(--ghost-border)" : "2px solid transparent", borderRadius: 10, padding: 6, fontSize: 20, cursor: "pointer" }}
-              >
-                {emoji}
-              </button>
-            ))}
+              ))}
+            </div>
           </div>
         )}
 

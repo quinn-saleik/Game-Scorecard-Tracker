@@ -34,11 +34,11 @@ export default function ChallengeCard({ sessions, players = [] }) {
   const trophies = challengeHistory(sessions).filter((w) => w.done).length;
   const pct = Math.round((c.progress / c.goal) * 100);
   return (
-    <div className="card-surface">
-      <h2>
-        {c.challenge.emoji} This week's family challenge
+    <div className="card-surface challenge-hero">
+      <span className="ch-ribbon">Weekly family challenge</span>
+      <h2 className="ch-title">
+        <span aria-hidden="true">{c.challenge.emoji}</span> {c.challenge.title}
       </h2>
-      <p style={{ margin: "0 0 2px", fontWeight: 700 }}>{c.challenge.title}</p>
       <p style={{ margin: "0 0 10px", color: "var(--muted)", fontSize: 14 }}>{c.challenge.desc}</p>
       <div className="challenge-bar" role="progressbar" aria-valuemin={0} aria-valuemax={c.goal} aria-valuenow={c.progress}>
         <div className="challenge-bar-fill" style={{ width: `${pct}%` }} />

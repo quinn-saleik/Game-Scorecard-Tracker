@@ -349,12 +349,18 @@ describe("computeAchievements", () => {
     expect(computeAchievements("p1", players, justOneWin).find((b) => b.id === "clean-sweep").earned).toBe(false);
   });
 
-  it("awards Camera Ready only when a color, avatar, AND photo are all set", () => {
+  it("awards Camera Ready when a color and a face (emoji or photo) are set", () => {
     const fullyDressed = [{ id: "p1", name: "Marsha", color: "#a12e2e", avatar: "🦄", photo: "data:image/png;base64,xyz" }];
     expect(computeAchievements("p1", fullyDressed, []).find((b) => b.id === "camera-ready").earned).toBe(true);
 
-    const missingPhoto = [{ id: "p1", name: "Marsha", color: "#a12e2e", avatar: "🦄" }];
-    expect(computeAchievements("p1", missingPhoto, []).find((b) => b.id === "camera-ready").earned).toBe(false);
+    const emojiFace = [{ id: "p1", name: "Marsha", color: "#a12e2e", avatar: "🦄" }];
+    expect(computeAchievements("p1", emojiFace, []).find((b) => b.id === "camera-ready").earned).toBe(true);
+
+    const photoFace = [{ id: "p1", name: "Marsha", color: "#a12e2e", photo: "data:image/png;base64,xyz" }];
+    expect(computeAchievements("p1", photoFace, []).find((b) => b.id === "camera-ready").earned).toBe(true);
+
+    const noColor = [{ id: "p1", name: "Marsha", avatar: "🦄" }];
+    expect(computeAchievements("p1", noColor, []).find((b) => b.id === "camera-ready").earned).toBe(false);
   });
 });
 

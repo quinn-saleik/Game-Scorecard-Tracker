@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
-import { subscribeToPlayers, setPlayerLook } from "../data/players";
+import { subscribeToPlayers, setPlayerLook, setPlayerColor } from "../data/players";
+import { PLAYER_COLORS } from "../data/playerColors";
 import { subscribeToCompletedSessions } from "../data/gameSessions";
 import { useWhoamiId } from "../data/whoami";
 import { shortName } from "../data/playerNames";
@@ -11,13 +12,14 @@ import Avatar from "../components/Avatar";
 import { HatIcon, FrameIcon } from "../components/ItemArt";
 import SkeletonPage from "../components/Skeleton";
 
-// "My look": pick one hat and one frame from what you've earned. Locked ones
-// show how to earn them. Saving is instant (tap a tile).
+// "My look": your color, plus one hat and one frame from what you've earned.
+// Locked ones show how to earn them. Saving is instant (tap a tile).
 export default function MyLook() {
   const whoamiId = useWhoamiId();
   const [players, setPlayers] = useState(null);
   const [sessions, setSessions] = useState(null);
   const [tab, setTab] = useState("hat");
+  const [colorDraft, setColorDraft] = useState(undefined); // shows a color pick right away
   const [draft, setDraft] = useState(null); // shows a pick right away, before the save comes back
   const preview = previewOn();
 
@@ -59,12 +61,21 @@ export default function MyLook() {
     else setPlayerLook(me.id, next).catch((e) => console.error("setPlayerLook failed:", e));
   }
 
+  const color = colorDraft === undefined ? me.color || null : colorDraft;
+  const shownPlayer = { ...me, color };
+  function pickColor(hex) {
+    const next = color === hex ? null : hex;
+    setColorDraft(next);
+    setPlayerColor(me.id, next).catch((e) => console.error("setPlayerColor failed:", e));
+  }
+  const active = players.filter((p) => p.active && p.id !== me.id);
+
   return (
     <div className="look-page">
       <h1 className="page-title">My look</h1>
 
       <div className="card-surface look-hero" style={{ paddingTop: 80 }}>
-        <Avatar player={me} size={112} look={current} />
+        <Avatar player={shownPlayer} size={112} look={current} />
         <p className="look-name">{shortName(me)}</p>
         <p className="look-count">
           {have} of {total} unlocked
@@ -74,10 +85,11 @@ export default function MyLook() {
         </div>
       </div>
 
-      <div className="scope-toggle look-tabs" role="tablist" aria-label="Hats or frames">
+      <div className="scope-toggle look-tabs" role="tablist" aria-label="Hats, frames or color">
         {[
           ["hat", "Hats"],
           ["frame", "Frames"],
+          ["color", "Color"],
         ].map(([k, label]) => (
           <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>
             {label}
@@ -85,6 +97,29 @@ export default function MyLook() {
         ))}
       </div>
 
+      {tab === "color" ? (
+        <div className="look-grid look-colors">
+          {PLAYER_COLORS.map((c) => {
+            const takenBy = active.find((o) => o.color === c.hex);
+            const on = color === c.hex;
+            return (
+              <button
+                key={c.hex}
+                type="button"
+                className={`look-tile ${on ? "on" : ""}`}
+                aria-label={`${c.name}${on ? ", wearing" : ""}${takenBy ? `, also ${shortName(takenBy)}'s` : ""}`}
+                onClick={() => pickColor(c.hex)}
+              >
+                <span className="look-art" aria-hidden="true">
+                  <span className="look-swatch" style={{ background: c.hex }} />
+                </span>
+                <span className="look-label">{c.name}</span>
+                <span className="look-state">{on ? "Wearing" : takenBy ? shortName(takenBy) : ""}</span>
+              </button>
+            );
+          })}
+        </div>
+      ) : (
       <div className="look-grid">
         <button type="button" className={`look-tile ${!current[tab] ? "on" : ""}`} onClick={() => current[tab] && wear(tab, current[tab])}>
           <span className="look-art look-none" aria-hidden="true">∅</span>
@@ -115,7 +150,10 @@ export default function MyLook() {
           );
         })}
       </div>
-      <p className="card-note" style={{ textAlign: "center" }}>Tap to wear it. It shows wherever your avatar does.</p>
+      )}
+      <p className="card-note" style={{ textAlign: "center" }}>
+        {tab === "color" ? "Your color rings your photo or fills behind your emoji. Tap again to clear it." : "Tap to wear it. It shows wherever your avatar does."}
+      </p>
     </div>
   );
 }

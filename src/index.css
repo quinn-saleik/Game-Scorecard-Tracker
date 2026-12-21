@@ -1716,3 +1716,80 @@ table.score-table td:has(> span > .wear) { padding-top: 12px; }
 .crop-view:active { cursor: grabbing; }
 .crop-zoom { display: flex; align-items: center; gap: 10px; margin: 0 4px 14px; font-size: 15px; font-weight: 700; }
 .crop-zoom input { flex: 1; min-height: 44px; }
+
+/* Hall of Fame: the weekly challenge leads in its own gold "ticket" so it doesn't
+   read as another record card (components/ChallengeCard.jsx). */
+.challenge-hero {
+  position: relative;
+  padding-top: 26px;
+  margin-top: 8px;
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--gold) 45%, transparent) 0, transparent 55%),
+    linear-gradient(135deg, color-mix(in srgb, var(--gold) 30%, var(--card-white)), color-mix(in srgb, var(--gold) 12%, var(--card-white)));
+  box-shadow: 4px 4px 0 var(--gold), 4px 4px 0 2.5px var(--outline);
+  overflow: visible;
+}
+.ch-ribbon {
+  position: absolute; top: -12px; left: 14px;
+  padding: 3px 12px; border-radius: 99px;
+  background: var(--felt); color: var(--gold); border: 2px solid var(--outline);
+  font: 700 13px/1.2 var(--font-display); text-transform: uppercase; letter-spacing: 0.06em;
+}
+.ch-title { margin: 0 0 2px; font-size: 21px; }
+.challenge-hero .challenge-bar { background: var(--card-white); }
+.challenge-hero .challenge-bar-fill { background: linear-gradient(90deg, #ff9f1c, var(--gold)); }
+.challenge-hero + .hof-toggles { margin-top: 4px; }
+
+/* Hall of Fame record cards: each gets a tone (inline --tone) for its tint, icon badge and shadow. */
+.hof-card {
+  --tone: var(--wood);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--tone) 24%, var(--card-white)) 0, var(--card-white) 75%);
+  box-shadow: 4px 4px 0 var(--tone), 4px 4px 0 2.5px var(--outline);
+}
+.hof-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.hof-icon {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 12px; font-size: 22px; line-height: 1;
+  background: var(--tone); border: 2px solid var(--outline); transform: rotate(-6deg);
+}
+.hof-card:nth-of-type(even) .hof-icon { transform: rotate(5deg); }
+.hof-card p:last-child { margin-bottom: 0; }
+.hof-overview .hof-line { border-top-color: color-mix(in srgb, var(--tone) 40%, var(--divider)); }
+
+/* Me: Wrapped is one gold tab; the whole tab is the link. */
+.wrapped-tab {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 64px; padding: 12px 16px; margin-bottom: 10px;
+  border-radius: var(--card-radius); border: 2.5px solid var(--outline); box-shadow: var(--shadow);
+  background: var(--gold); color: #0f1b3d; text-decoration: none;
+}
+.wrapped-tab:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--outline); }
+.wt-text { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.wt-title { font: 600 18px/1.2 var(--font-display); }
+.wt-sub { font-size: 14px; font-weight: 600; opacity: 0.8; }
+.wt-arrow { flex: none; font: 600 34px/1 var(--font-display); }
+
+/* Achievements: the "Locked" toggle keeps its 44px tap height without the negative
+   margins the shared summary rule gives it (those let the grid ride up over it). */
+.ach-locked > summary { margin: 0 0 10px; padding: 6px 16px; }
+.ach-locked { margin-top: 12px; }
+.ach-grid { align-items: stretch; }
+.ach-tile { min-height: 96px; justify-content: flex-start; }
+.ach-tile.locked { opacity: 1; border-style: dashed; background: transparent; }
+.ach-tile.locked .ach-emoji { filter: grayscale(1); opacity: 0.45; }
+.ach-tile.locked .ach-label { color: var(--muted); }
+.challenge-detail > summary { margin: 0; display: flex; align-items: center; }
+
+/* Me: one Face picker (emoji or photo); color moved to My look */
+.id-face { display: flex; align-items: center; justify-content: center; }
+.face-picker { padding: 10px 4px 2px; }
+.face-opt {
+  display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0;
+  border-radius: 50%; border: 2px solid transparent; background: none; font-size: 22px; cursor: pointer; overflow: hidden;
+}
+.face-opt.on { border-color: var(--gold); box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 35%, transparent); }
+.face-photo { border: 2px dashed var(--ghost-border); }
+.face-photo img { width: 100%; height: 100%; object-fit: cover; }
+.look-swatch { width: 40px; height: 40px; border-radius: 50%; border: 2.5px solid var(--outline); }
+/* Look tiles are ivory surfaces: use the card text colors, not the cover's. */
+.look-tile { --muted: var(--surface-muted); color: var(--surface-text); }

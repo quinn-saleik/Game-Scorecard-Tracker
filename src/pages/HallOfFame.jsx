@@ -13,11 +13,14 @@ import { formatLastPlayed } from "../data/format";
 import { shortName } from "../data/playerNames";
 import SkeletonPage from "../components/Skeleton";
 
-function Trophy({ icon, title, empty, children }) {
+// Each record card gets its own accent color (tone) so the page reads as a
+// wall of trophies rather than a stack of identical cards.
+function Trophy({ icon, title, tone, empty, children }) {
   return (
-    <div className="card-surface">
-      <h2>
-        {icon} {title}
+    <div className="card-surface hof-card" style={{ "--tone": tone }}>
+      <h2 className="hof-head">
+        <span className="hof-icon" aria-hidden="true">{icon}</span>
+        <span>{title}</span>
       </h2>
       {empty ? <p className="empty-state">Not enough games played yet.</p> : children}
     </div>
@@ -114,20 +117,23 @@ export default function HallOfFame() {
   return (
     <div>
       <h1 className="page-title">🏆 Hall of Fame</h1>
+      {/* Family-wide on purpose: the challenge counts everyone's games, so it sits above the switches. */}
+      <ChallengeCard sessions={sessions} players={players} />
       <div className="hof-toggles">
         <PeriodToggle />
         <ScopeToggle players={players} />
       </div>
       {scopedSessions.length > 0 && (
-        <div className="card-surface">
-          <h2>🥇 Winner overview</h2>
+        <div className="card-surface hof-card hof-overview" style={{ "--tone": "var(--gold)" }}>
+          <h2 className="hof-head">
+            <span className="hof-icon" aria-hidden="true">🥇</span>
+            <span>Winner overview</span>
+          </h2>
           <OverviewLine label="Most wins" record={mostWins} unit="wins" />
           <OverviewLine label="Highest win %" record={highestWinPct} unit="%" minGames={minGames} />
           <OverviewLine label="Weighted champion" record={weightedChampion} unit="weighted %" minGames={minGames} />
         </div>
       )}
-      {/* Family-wide on purpose: the challenge counts everyone's games. */}
-      <ChallengeCard sessions={sessions} players={players} />
 
       {scopedSessions.length === 0 ? (
         <div className="card-surface">
@@ -141,7 +147,7 @@ export default function HallOfFame() {
         </div>
       ) : (
         <>
-          <Trophy icon="🃏" title="Most games played" empty={!mostGamesPlayed}>
+          <Trophy icon="🃏" tone="var(--fam-spade)" title="Most games played" empty={!mostGamesPlayed}>
             {mostGamesPlayed && (
               <p style={{ fontSize: 15 }}>
                 <PlayerList players={mostGamesPlayed.players} /> — <strong>{mostGamesPlayed.value}</strong> games
@@ -150,7 +156,7 @@ export default function HallOfFame() {
             )}
           </Trophy>
 
-          <Trophy icon="🧩" title="Most versatile" empty={!mostVersatile}>
+          <Trophy icon="🧩" tone="var(--fam-custom)" title="Most versatile" empty={!mostVersatile}>
             {mostVersatile && (
               <p style={{ fontSize: 15 }}>
                 <PlayerList players={mostVersatile.players} /> — won <strong>{mostVersatile.value}</strong> different games
@@ -159,7 +165,7 @@ export default function HallOfFame() {
             )}
           </Trophy>
 
-          <Trophy icon="🔥" title={period === "all" ? "Longest win streak ever" : "Longest win streak"} empty={!longestStreakEver}>
+          <Trophy icon="🔥" tone="var(--fam-party)" title={period === "all" ? "Longest win streak ever" : "Longest win streak"} empty={!longestStreakEver}>
             {longestStreakEver && (
               <p style={{ fontSize: 15 }}>
                 <PlayerList players={longestStreakEver.players} /> — <strong>{longestStreakEver.value}</strong> games in a row
@@ -168,7 +174,7 @@ export default function HallOfFame() {
             )}
           </Trophy>
 
-          <Trophy icon="♦️" title="Euchre Royalty" empty={!euchreRoyalty}>
+          <Trophy icon="♦️" tone="var(--fam-heart)" title="Euchre Royalty" empty={!euchreRoyalty}>
             {euchreRoyalty && (
               <p style={{ fontSize: 15 }}>
                 <PlayerList players={euchreRoyalty.players} /> — <strong>{euchreRoyalty.value}</strong> wins across every Euchre variant combined
@@ -177,7 +183,7 @@ export default function HallOfFame() {
             )}
           </Trophy>
 
-          <Trophy icon="💥" title="Flip7 High Score" empty={!flip7HighScore}>
+          <Trophy icon="💥" tone="var(--fam-diamond)" title="Flip7 High Score" empty={!flip7HighScore}>
             {flip7HighScore && (
               <>
                 <p style={{ fontSize: 15, margin: "0 0 6px" }}>
@@ -194,7 +200,7 @@ export default function HallOfFame() {
             )}
           </Trophy>
 
-          <Trophy icon="🍻" title="Table Regular" empty={!tableRegular}>
+          <Trophy icon="🍻" tone="var(--fam-club)" title="Table Regular" empty={!tableRegular}>
             {tableRegular && (
               <p style={{ fontSize: 15 }}>
                 <PlayerList players={tableRegular.players} /> — played with <strong>{tableRegular.value}</strong> different people
@@ -203,7 +209,7 @@ export default function HallOfFame() {
             )}
           </Trophy>
 
-          <Trophy icon="⚔️" title="Rivalry" empty={!rivalry}>
+          <Trophy icon="⚔️" tone="var(--fam-deduce)" title="Rivalry" empty={!rivalry}>
             {rivalry &&
               rivalry.pairs.map((r) => (
                 <p key={`${r.playerA.id}|${r.playerB.id}`} style={{ fontSize: 15, margin: "4px 0 8px" }}>
@@ -213,7 +219,7 @@ export default function HallOfFame() {
               ))}
           </Trophy>
 
-          <Trophy icon="🏆" title="Biggest Achiever" empty={!biggestAchiever}>
+          <Trophy icon="🏆" tone="var(--wood)" title="Biggest Achiever" empty={!biggestAchiever}>
             {biggestAchiever && (
               <p style={{ fontSize: 15 }}>
                 <PlayerList players={biggestAchiever.players} /> — <strong>{biggestAchiever.value}</strong> badges unlocked
