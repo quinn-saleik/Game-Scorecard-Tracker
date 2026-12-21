@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 // Small ⓘ next to the "Weighted %" column header on Stats. Tapping it opens
 // the weighted % explainer as a popup, so it takes no space on the page.
+// The popup is portaled to <body> so it doesn't inherit the header's
+// uppercase, bold, nowrap styling.
 export default function WeightedInfo() {
   const [open, setOpen] = useState(false);
 
@@ -19,7 +22,8 @@ export default function WeightedInfo() {
       <button type="button" className="th-info" aria-label="What is weighted %?" onClick={() => setOpen(true)}>
         ⓘ
       </button>
-      {open && (
+      {open &&
+        createPortal(
         <div role="dialog" aria-modal="true" aria-label="What is weighted %?" className="info-popup" onClick={() => setOpen(false)}>
           <div className="card-surface par-explainer-body info-popup-card" onClick={(e) => e.stopPropagation()}>
             <h2>What is weighted %?</h2>
@@ -51,8 +55,9 @@ export default function WeightedInfo() {
               </button>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body,
+        )}
     </>
   );
 }
