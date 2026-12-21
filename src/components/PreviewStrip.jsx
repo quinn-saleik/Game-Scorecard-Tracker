@@ -5,7 +5,7 @@ export default function PreviewStrip() {
   if (!previewOn()) return null;
   return (
     <div className="preview-strip" role="status">
-      <span>Preview of the Dec 24 winter theme, all items unlocked (only you see this)</span>
+      <span>Preview of the Dec 24 drop (only you see this)</span>
       <button
         type="button"
         className="btn ghost small"

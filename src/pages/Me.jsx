@@ -423,7 +423,7 @@ export default function Me() {
                 window.location.reload();
               }}
             >
-              {previewOn() ? "🎁 End preview" : "🎄 Preview winter"}
+              {previewOn() ? "🎁 End preview" : "🎁 Preview drop"}
             </button>
           </div>
         </div>
