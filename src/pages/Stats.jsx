@@ -13,6 +13,7 @@ import { subscribeToCustomGames } from "../data/customGames";
 import { useVisiblePlayers, useInScope, useSessionFilter } from "../data/favoriteVisibility";
 import ScopeToggle from "../components/ScopeToggle";
 import WeightedWinBadge from "../components/WeightedWinBadge";
+import WeightedInfo from "../components/WeightedInfo";
 import FormDots from "../components/FormDots";
 import { recentForm } from "../data/form";
 import { sortRows, defaultDir } from "../data/tableSort";
@@ -110,12 +111,13 @@ export default function Stats() {
   const tableRows = sortRows(visiblePlayerStats, sort.key, sort.dir, COLUMN_VALUE);
   const toggleSort = (key) =>
     setSort((cur) => (cur.key === key ? { key, dir: cur.dir === "asc" ? "desc" : "asc" } : { key, dir: defaultDir(key) }));
-  const SortTh = ({ k, children }) => (
+  const SortTh = ({ k, children, extra }) => (
     <th aria-sort={sort.key === k ? (sort.dir === "asc" ? "ascending" : "descending") : "none"}>
       <button type="button" className="th-sort" onClick={() => toggleSort(k)}>
         {children}
         <span className="th-arrow" aria-hidden="true">{sort.key === k ? (sort.dir === "asc" ? "▲" : "▼") : ""}</span>
       </button>
+      {extra}
     </th>
   );
 
@@ -160,36 +162,6 @@ export default function Stats() {
         <span className="suit red">♦</span> Stats
       </h1>
       <ScopeToggle players={players} />
-      <details className="card-surface par-explainer">
-        <summary>
-          <span aria-hidden="true">⚖️</span>
-          <span>What is “weighted %”?</span>
-        </summary>
-        <div className="par-explainer-body">
-          <p>
-            <strong>Win %</strong> is how often you win. But it isn’t fair across games: luck alone wins you about half
-            of 2-player games, and only 1 in 10 in a 10-player game.
-          </p>
-          <p>
-            <strong>Weighted %</strong> fixes that by counting table size, so a win against a big table counts for
-            more.
-          </p>
-          <ul>
-            <li><strong>50%</strong> means you win exactly as often as luck predicts.</li>
-            <li><strong>75%</strong> means you win one and a half times as often as luck.</li>
-            <li><strong>100%</strong> means twice as often as luck, or more (the scale stops there).</li>
-            <li><strong>25%</strong> means you win half as often as luck, so there’s room to grow.</li>
-          </ul>
-          <p>
-            A green <span className="par-good">▲</span> means you’re beating luck. It shows once you’ve played 5 games.
-          </p>
-          <h3>Example</h3>
-          <p>
-            Winning 2 of 5 games is 40% either way. In a 10-player game of Oh Heck that’s far better than luck (weighted
-            100%). In Euchre it’s a little under luck (weighted 40%).
-          </p>
-        </div>
-      </details>
 
       {loading ? (
         <SkeletonPage />
@@ -258,7 +230,7 @@ export default function Stats() {
                     <SortTh k="name">Player</SortTh>
                     <SortTh k="played">Played</SortTh>
                     <SortTh k="winPct">Win %</SortTh>
-                    <SortTh k="weighted">Weighted %</SortTh>
+                    <SortTh k="weighted" extra={<WeightedInfo />}>Weighted %</SortTh>
                     {moreCols && <SortTh k="most">Most played</SortTh>}
                   </tr>
                 </thead>
@@ -290,7 +262,7 @@ export default function Stats() {
             {visiblePlayerStats.length > 0 && (
               <>
                 <p className="card-note">
-                  Dots under a name are the last 5 games (gold = win). Weighted %: 50 is what luck predicts.
+                  Dots under a name are the last 5 games (gold = win).
                 </p>
                 <button type="button" className="btn ghost small" onClick={() => setMoreCols((v) => !v)}>
                   {moreCols ? "Fewer columns" : "More columns"}

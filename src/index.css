@@ -1038,22 +1038,7 @@ table.score-table td.leader {
 
 
 /* Stats: collapsible "What is weighted %?" explainer */
-.par-explainer { padding: 0; }
-.par-explainer > summary {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  font-weight: 700;
-  font-size: 14px;
-  color: var(--text-on-surface);
-  cursor: pointer;
-  list-style: none;
-}
-.par-explainer > summary::-webkit-details-marker { display: none; }
-.par-explainer > summary::after { content: "▾"; margin-left: auto; color: var(--muted); transition: transform 0.15s ease; }
-.par-explainer[open] > summary::after { transform: rotate(180deg); }
-.par-explainer-body { padding: 0 14px 14px; font-size: 14px; line-height: 1.5; color: var(--text-on-surface); }
+.par-explainer-body { font-size: 14px; line-height: 1.5; color: var(--text-on-surface); }
 .par-explainer-body p, .par-explainer-body ul { margin: 0 0 10px; }
 .par-explainer-body ul { padding-left: 20px; }
 .par-explainer-body li { margin-bottom: 3px; }
@@ -1420,6 +1405,11 @@ html.no-motion *, html.no-motion *::before, html.no-motion *::after { animation:
 /* Stats: sortable headers + form dots */
 .th-sort { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; text-align: left; }
 .th-arrow { font-size: 13px; min-width: 9px; }
+/* ⓘ beside a column header (components/WeightedInfo.jsx) */
+.th-info { font: inherit; font-size: 15px; line-height: 1; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; vertical-align: middle; }
+.info-popup { position: fixed; inset: 0; z-index: 9998; background: rgba(16, 22, 31, 0.72); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.info-popup-card { max-width: 420px; width: 100%; margin: 0; max-height: 85vh; overflow-y: auto; overscroll-behavior: contain; text-align: left; font-weight: 400; }
+.info-popup-card h2 { margin-top: 0; }
 .form-dots { display: flex; gap: 3px; align-items: center; margin-top: 4px; }
 .form-dots > span { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 .fd-win { background: var(--gold); border: 1.5px solid var(--outline); }
@@ -1525,7 +1515,7 @@ body { font-size: 16px; line-height: 1.4; }
 .more-ongoing > summary,
 .challenge-detail > summary,
 .ach-locked > summary,
-.par-explainer > summary { min-height: 44px; display: flex; align-items: center; }
+.th-info { min-width: 44px; min-height: 44px; margin: -12px -14px -12px -10px; }
 .nav-bar a { min-height: 56px; }
 
 /* One primary action per screen: ghost buttons recede, the primary leads. */
