@@ -32,7 +32,9 @@ describe("computeNewBadges", () => {
     const g2 = game("g2", "p1", 2);
     const sessions = [g2, g1]; // newest first, like the live feed
     const first = computeNewBadges(g1, players, [g1]);
-    expect(first.map((x) => `${x.player.id}:${x.badge.id}`)).toEqual(["p1:first-win"]);
+    // Achievements only: hats/frames (item:*) also ride along once the drop is live.
+    const achievements = first.filter((x) => !x.badge.id.startsWith("item:"));
+    expect(achievements.map((x) => `${x.player.id}:${x.badge.id}`)).toEqual(["p1:first-win"]);
     // second win: nothing new (first-win already held before g2)
     const second = computeNewBadges(g2, players, sessions);
     expect(second.find((x) => x.badge.id === "first-win")).toBeUndefined();

@@ -1,11 +1,13 @@
 // Seasonal look. The winter theme runs Christmas Eve (December 24) through January 1 (device
 // local time) and switches itself off after that; anyone can turn it off in
 // Settings (preference `winter`, on by default). See src/winter.css.
-// The Christmas Eve drop (hats and frames, the gold leader bar): live from Dec 24 2026, local time.
-export const DROP_START = new Date(2026, 11, 24);
+// The drop (hats, frames, My look, photo crop, the gold leader bar): Quinn moved it up to
+// Dec 21 2026, local time. The winter theme and greeting still wait for Christmas Eve.
+export const DROP_START = new Date(2026, 11, 21);
+export const WINTER_START = new Date(2026, 11, 24);
 
 // Owner-only preview (Me > Owner tools): this device acts as if it were Christmas Eve, so the
-// winter theme, greeting and the drop can be tried early. Nobody else is affected.
+// winter theme and greeting can be tried early. Nobody else is affected.
 export const PREVIEW_KEY = "scorecard:preview-drop";
 export function previewOn() {
   try {
@@ -25,7 +27,7 @@ export function setPreview(on) {
 
 // "Now" for seasonal features: in preview, Christmas Eve 2026 at the current time of day.
 export function seasonNow(real = new Date(), preview = previewOn()) {
-  if (!preview || real >= DROP_START) return real;
+  if (!preview || real >= WINTER_START) return real;
   const d = new Date(real);
   d.setFullYear(2026, 11, 24);
   return d;

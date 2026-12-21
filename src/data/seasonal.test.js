@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { isWinterSeason, winterActive, holidayGreetingText, greetingKey, greetingToShow } from "./seasonal";
+import { dropLive, seasonNow, isWinterSeason, winterActive, holidayGreetingText, greetingKey, greetingToShow } from "./seasonal";
 
 describe("isWinterSeason", () => {
   it("covers Christmas Eve through New Year's Day only", () => {
@@ -45,5 +45,18 @@ describe("holiday greeting", () => {
   it("respects the Settings switch and the season", () => {
     expect(greetingToShow({ winter: false }, new Date(2026, 11, 24), [])).toBe(null);
     expect(greetingToShow({}, new Date(2026, 6, 24), [])).toBe(null);
+  });
+});
+
+describe("drop vs winter theme", () => {
+  it("the drop is live from Dec 21 2026", () => {
+    expect(dropLive(new Date(2026, 11, 20, 23, 59))).toBe(false);
+    expect(dropLive(new Date(2026, 11, 21))).toBe(true);
+  });
+  it("the winter theme still waits for Christmas Eve, except in preview", () => {
+    const dec21 = new Date(2026, 11, 21, 10);
+    expect(isWinterSeason(seasonNow(dec21, false))).toBe(false);
+    expect(isWinterSeason(seasonNow(dec21, true))).toBe(true);
+    expect(seasonNow(new Date(2026, 11, 26), true).getDate()).toBe(26);
   });
 });

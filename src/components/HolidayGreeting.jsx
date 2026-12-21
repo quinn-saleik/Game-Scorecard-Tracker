@@ -7,7 +7,7 @@ import { useBannerSlot, BANNER_PRIORITY } from "../data/bannerSlot";
 import { getPreferences } from "../data/preferences";
 import { useNavigate } from "react-router-dom";
 import { greetingToShow, seasonNow, dropLive } from "../data/seasonal";
-import { useUnlockCount, markLookIntroSeen } from "../data/looks";
+import { useUnlockCount, markLookIntroSeen, lookIntroSeen } from "../data/looks";
 import { snowBurst } from "../data/winterEffects";
 
 const SEEN_KEY = "scorecard:holiday-greeting";
@@ -49,8 +49,9 @@ export default function HolidayGreeting() {
 
   const navigate = useNavigate();
   const me = players.find((p) => p.id === whoamiId);
-  // From the Christmas Eve drop on, the greeting also carries the news about hats and frames.
-  const withNews = !!info && dropLive() && !!me;
+  // The greeting also carries the news about hats and frames, unless this device already saw it.
+  const [newsUnseen] = useState(() => !lookIntroSeen());
+  const withNews = !!info && dropLive() && !!me && newsUnseen;
   const unlocked = useUnlockCount(me?.id, withNews);
   const nameReady = !whoamiId || !!me || waited;
   const wanted = !!info && !closed && nameReady && !pathname.includes("/play/");

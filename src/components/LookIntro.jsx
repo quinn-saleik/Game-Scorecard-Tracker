@@ -8,7 +8,7 @@ import { HatIcon } from "./ItemArt";
 
 // The surprise reveal for hats and frames: once per device, the first time
 // someone who has picked who they are opens the app after the drop. On Dec 24
-// and 25 the holiday greeting carries this news instead (and marks it seen).
+// and 25 the holiday greeting carries this news instead (and marks it seen), unless it was already seen.
 export default function LookIntro() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
