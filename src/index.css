@@ -1793,3 +1793,5 @@ table.score-table td:has(> span > .wear) { padding-top: 12px; }
 .look-swatch { width: 40px; height: 40px; border-radius: 50%; border: 2.5px solid var(--outline); }
 /* Look tiles are ivory surfaces: use the card text colors, not the cover's. */
 .look-tile { --muted: var(--surface-muted); color: var(--surface-text); }
+.look-wearing { margin-top: auto; padding: 2px 10px; border-radius: 99px; background: var(--gold); color: #1a1a1a; border: 1.5px solid var(--outline); font-size: 13px; font-weight: 800; }
+.look-tile.on .look-state { color: var(--muted); font-weight: 400; }

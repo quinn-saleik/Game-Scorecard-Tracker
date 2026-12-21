@@ -114,7 +114,8 @@ export default function MyLook() {
                   <span className="look-swatch" style={{ background: c.hex }} />
                 </span>
                 <span className="look-label">{c.name}</span>
-                <span className="look-state">{on ? "Wearing" : takenBy ? shortName(takenBy) : ""}</span>
+                {takenBy && <span className="look-state">{shortName(takenBy)}</span>}
+                {on && <span className="look-wearing">Wearing</span>}
               </button>
             );
           })}
@@ -124,7 +125,7 @@ export default function MyLook() {
         <button type="button" className={`look-tile ${!current[tab] ? "on" : ""}`} onClick={() => current[tab] && wear(tab, current[tab])}>
           <span className="look-art look-none" aria-hidden="true">∅</span>
           <span className="look-label">None</span>
-          {!current[tab] && <span className="look-state">Wearing</span>}
+          {!current[tab] && <span className="look-wearing">Wearing</span>}
         </button>
         {shown.map((item) => {
           const open = earned.has(item.id);
@@ -135,7 +136,7 @@ export default function MyLook() {
               type="button"
               className={`look-tile ${on ? "on" : ""} ${open ? "" : "locked"}`}
               disabled={!open}
-              aria-label={open ? `${item.label}${on ? ", wearing" : ""}` : `${item.label}, locked: ${item.how}`}
+              aria-label={open ? `${item.label}${on ? ", wearing" : ""}: ${item.how}` : `${item.label}, locked: ${item.how}`}
               onClick={() => wear(tab, item.id)}
             >
               <span className="look-art" aria-hidden="true">
@@ -145,7 +146,9 @@ export default function MyLook() {
                 {!open && "🔒 "}
                 {item.label}
               </span>
-              <span className="look-state">{on ? "Wearing" : open ? "" : item.how}</span>
+              {/* How it was earned stays visible after unlocking. */}
+              <span className="look-state">{item.how}</span>
+              {on && <span className="look-wearing">Wearing</span>}
             </button>
           );
         })}
