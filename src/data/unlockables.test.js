@@ -63,8 +63,8 @@ describe("earnedItemIds", () => {
     expect(earnedItemIds("a", wins(25), NOW)).toEqual(["bronze", "silver"]);
     expect(earnedItemIds("a", wins(50), NOW)).toEqual(["crown", "bronze", "silver"]);
     const played = Array.from({ length: 100 }, () => game({ winners: ["b"] }));
-    expect(earnedItemIds("a", played, NOW)).toEqual(["visor"]);
-    expect(earnedItemIds("b", played, NOW)).toEqual(["crown", "visor", "bronze", "silver", "gold"]);
+    expect(earnedItemIds("a", played, NOW)).toEqual(["tiara"]);
+    expect(earnedItemIds("b", played, NOW)).toEqual(["crown", "tiara", "bronze", "silver", "gold"]);
   });
 
   it("Rainbow needs wins in 5 different games (custom games count separately)", () => {

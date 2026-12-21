@@ -47,9 +47,19 @@ const HATS = {
       </>
     ),
   },
-  visor: {
-    viewBox: "0 0 100 50", w: 96, left: 2, top: -8, rot: 0,
-    body: <path d="M6 38 C20 8 80 8 94 38 L82 44 C70 24 30 24 18 44 Z" fill="#1FA36A" stroke="#0E6B43" strokeWidth="4" strokeLinejoin="round" />,
+  tiara: {
+    viewBox: "0 0 100 60", w: 80, left: 10, top: -30, rot: 0,
+    body: (
+      <>
+        <path d="M8 52 C22 40 36 36 50 36 C64 36 78 40 92 52" fill="none" stroke="#C9D3E6" strokeWidth="7" strokeLinecap="round" />
+        <path d="M18 44 C20 30 28 24 34 30 C38 22 44 10 50 6 C56 10 62 22 66 30 C72 24 80 30 82 44" fill="none" stroke="#C9D3E6" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" />
+        <path d="M30 40 C34 32 40 28 44 32 M70 40 C66 32 60 28 56 32" fill="none" stroke="#9AA8C2" strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M50 14 L57 24 L50 34 L43 24 Z" fill="#E2559B" stroke="#9E2F68" strokeWidth="2.5" strokeLinejoin="round" />
+        <circle cx="34" cy="30" r="4" fill="#5BC0EB" stroke="#2E7DA8" strokeWidth="2" />
+        <circle cx="66" cy="30" r="4" fill="#5BC0EB" stroke="#2E7DA8" strokeWidth="2" />
+        <circle cx="50" cy="6" r="3.5" fill="#FFFFFF" stroke="#9AA8C2" strokeWidth="2" />
+      </>
+    ),
   },
   nightcap: {
     viewBox: "0 0 100 72", w: 86, left: -6, top: -46, rot: -14,

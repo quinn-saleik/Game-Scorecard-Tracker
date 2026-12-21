@@ -94,7 +94,7 @@ export const ITEMS = [
       return [...n.values()].some((c) => c >= 3);
     } },
   { id: "crown", kind: "hat", label: "Crown", how: "Win 50 games", drop: 1, earned: (f) => f.wins >= 50 },
-  { id: "visor", kind: "hat", label: "Card-shark visor", how: "Play 100 games", drop: 1, earned: (f) => f.games >= 100 },
+  { id: "tiara", kind: "hat", label: "Tiara", how: "Play 100 games", drop: 1, earned: (f) => f.games >= 100 },
   { id: "nightcap", kind: "hat", label: "Nightcap", how: "Finish a game after 11 PM", drop: 1,
     earned: (f) => f.dates.some((p) => isLate(p.h)) },
   { id: "pilgrim", kind: "hat", label: "Pilgrim hat", how: "Finish a game on Thanksgiving", drop: 2,
