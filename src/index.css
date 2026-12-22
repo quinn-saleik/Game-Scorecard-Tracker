@@ -1512,9 +1512,11 @@ body { font-size: 16px; line-height: 1.4; }
 .redo-pill .btn.small { min-height: 44px; }
 .rp-x { min-width: 44px; min-height: 44px; font-size: 22px; }
 .more-games > summary,
+.ach-locked > summary { min-height: 44px; }
 .more-ongoing > summary,
-.challenge-detail > summary,
-.ach-locked > summary,
+.challenge-detail > summary { min-height: 44px; display: flex; align-items: center; }
+/* Negative margins let the small ⓘ keep a 44px tap area without stretching its table header.
+   Only for .th-info: on a summary they pull the title out of its card. */
 .th-info { min-width: 44px; min-height: 44px; margin: -12px -14px -12px -10px; }
 .nav-bar a { min-height: 56px; }
 
@@ -1769,8 +1771,7 @@ table.score-table td:has(> span > .wear) { padding-top: 12px; }
 .wt-sub { font-size: 14px; font-weight: 600; opacity: 0.8; }
 .wt-arrow { flex: none; font: 600 34px/1 var(--font-display); }
 
-/* Achievements: the "Locked" toggle keeps its 44px tap height without the negative
-   margins the shared summary rule gives it (those let the grid ride up over it). */
+/* Achievements: the "Locked" toggle keeps its 44px tap height, with a gap above the grid. */
 .ach-locked > summary { margin: 0 0 10px; padding: 6px 16px; }
 .ach-locked { margin-top: 12px; }
 .ach-grid { align-items: stretch; }

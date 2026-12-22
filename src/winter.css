@@ -43,6 +43,8 @@ html.winter .card-surface {
   background-size: 100% 6px; background-repeat: no-repeat; background-position: 0 0;
   padding-top: calc(var(--card-pad, 16px) + 4px);
 }
+/* The ongoing-games row is slim: just clear the stripe so its title stays centred. */
+html.winter .more-ongoing { padding-top: 6px; }
 
 /* A small snow drift in the corner of each game tile. */
 html.winter .game-tile { position: relative; }
